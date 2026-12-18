@@ -1,0 +1,93 @@
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from pipeline import finance, fmt, qa_models, qa_numbers, script  # noqa: E402
+from pipeline.transcribe import align  # noqa: E402
+
+EP = Path(__file__).resolve().parent.parent / "episodes" / "2026-12-22-200-a-day-20-years"
+SIP = dict(daily_amount=200, days_per_month=30, monthly_rate=0.01, months=240, timing="start")
+
+
+@pytest.mark.parametrize("x,s", [(0, "₹0"), (999, "₹999"), (1000, "₹1,000"), (149905, "₹1,49,905"),
+                                 (1440000, "₹14,40,000"), (14940000, "₹1,49,40,000"),
+                                 (5994887.51, "₹59,94,888"), (-25000, "-₹25,000")])
+def test_inr_grouping(x, s):
+    assert fmt.inr(x) == s
+
+
+def test_lakh_crore_pct():
+    assert fmt.lakh(1440000, 1) == "₹14.4 lakh"
+    assert fmt.lakh(5994887.5, 0) == "₹60 lakh"
+    assert fmt.crore(12500000, 2) == "₹1.25 crore"
+    assert fmt.compact(150000000) == "₹15 crore"
+    assert fmt.pct(0.01) == "1%" and fmt.pct(0.126825, 1) == "12.7%"
+    assert fmt.multiple(4.1631) == "4.2×"
+
+
+def test_sip_against_hand_calculation():
+    f = finance.sip(SIP)
+    # 6000 * ((1.01^240 - 1) / 0.01) * 1.01
+    assert f["future_value"] == pytest.approx(6000 * ((1.01 ** 240 - 1) / 0.01) * 1.01)
+    assert f["invested"] == 1_440_000
+    assert round(f["future_value"]) == 59_94_888
+
+
+def test_models_agree():
+    a, b = finance.sip(SIP), qa_models.sip(SIP)
+    for k in ("future_value", "value_at_half", "gain", "multiple", "annual_effective_rate"):
+        assert a[k] == pytest.approx(b[k], rel=1e-12)
+    assert a["series_value"] == pytest.approx(b["series_value"], rel=1e-12)
+    end = dict(SIP, timing="end")
+    assert finance.sip(end)["future_value"] == pytest.approx(qa_models.sip(end)["future_value"], rel=1e-12)
+
+
+def test_template_and_literal_digits():
+    facts = finance.sip(SIP)
+    shown, used = fmt.render_template("{daily_amount:inr} × {days_per_month} days", facts)
+    assert shown == "₹200 × 30 days" and len(used) == 2
+    assert fmt.literal_digits("{daily_amount:inr} for 20 years") == ["20"]
+    with pytest.raises(KeyError):
+        fmt.render_template("{nope:inr}", facts)
+
+
+def test_number_reader():
+    n = qa_numbers.parse("about ₹13.9 lakh and ₹6,000 at 1% for 20 years, 4.2×")
+    kinds = [(x["kind"], round(x["value"], 4)) for x in n]
+    assert kinds == [("currency", 1390000.0), ("currency", 6000.0), ("percent", 0.01),
+                     ("plain", 20.0), ("multiple", 4.2)]
+    assert not qa_numbers.parse("₹1,440,000")[0]["grouping_ok"]      # western grouping rejected
+    facts = qa_models.sip(SIP)
+    assert qa_numbers.match_any(qa_numbers.parse("₹60 lakh")[0], facts, "sip") == ["future_value"]
+    assert qa_numbers.match_any(qa_numbers.parse("₹61 lakh")[0], facts, "sip") == []
+
+
+def test_alignment_flags_skips_and_changes():
+    ep = script.load(EP)
+    words, t = [], 0.0
+    for tok in ep.tokens:
+        if tok.sentence == 2:          # reader skipped the 3rd sentence
+            continue
+        w = tok.text
+        if tok.sentence == 4 and tok.norm == "have":
+            w = "get"
+        words.append({"word": w, "start": t, "end": t + 0.3})
+        t += 0.35
+    al = align(ep, words)
+    st = {i: s["status"] for i, s in enumerate(al["sentences"])}
+    assert st[2] == "skipped"
+    assert st[0] == "ok"
+    assert all(v is not None for v in al["scene_starts"].values())
+    assert al["substitutions"] == [{"script": "have", "heard": "get", "at": al["substitutions"][0]["at"]}]
+    assert any(c.get("substituted") and c["text"] == "have" for c in al["captions"])
+
+
+def test_merge_split_numbers():
+    from pipeline.transcribe import merge_split_numbers
+    ws = [{"word": "13", "start": 0, "end": 1}, {"word": ".9", "start": 1, "end": 2},
+          {"word": "lakh", "start": 2, "end": 3}, {"word": "1", "start": 3, "end": 4},
+          {"word": "%", "start": 4, "end": 5}]
+    assert [w["word"] for w in merge_split_numbers(ws)] == ["13.9", "lakh", "1%"]

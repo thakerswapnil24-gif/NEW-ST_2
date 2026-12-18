@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+episodes/*/out/
+episodes/*/voice.*
+music/*
+!music/README.md
+!music/tracks.yaml
+.cache/

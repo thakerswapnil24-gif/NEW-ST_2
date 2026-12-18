@@ -1,0 +1,21 @@
+PY ?= python3
+EP ?= episodes/2026-12-22-200-a-day-20-years
+
+.PHONY: setup test preview test-voice episode sample
+
+setup:            ## install Python deps (needs ffmpeg + cairo installed on the system)
+	$(PY) -m pip install -r requirements.txt
+
+test:             ## unit tests: INR formatting, maths, number parsing, alignment
+	$(PY) -m pytest -q tests
+
+preview:          ## still frames of every scene, no voice needed
+	$(PY) tools/preview.py $(EP)
+
+test-voice:       ## synthetic test voice for EP (never overwrites a real recording)
+	$(PY) tools/make_test_voice.py $(EP)
+
+episode:          ## full build of one episode: make episode EP=episodes/...
+	$(PY) -m pipeline build $(EP)
+
+sample: test-voice episode   ## Phase 1 sample end to end
