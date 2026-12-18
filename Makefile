@@ -1,5 +1,6 @@
 PY ?= python3
 EP ?= episodes/2026-12-22-200-a-day-20-years
+VOICE ?= norman-medium
 
 .PHONY: setup test preview test-voice episode sample
 
@@ -12,8 +13,8 @@ test:             ## unit tests: INR formatting, maths, number parsing, alignmen
 preview:          ## still frames of every scene, no voice needed
 	$(PY) tools/preview.py $(EP)
 
-test-voice:       ## synthetic test voice for EP (never overwrites a real recording)
-	$(PY) tools/make_test_voice.py $(EP)
+test-voice:       ## synthetic test voice (Piper); replaces only an earlier TEST voice, never a recording
+	$(PY) tools/make_test_voice.py $(EP) --voice $(VOICE) --force
 
 episode:          ## full build of one episode: make episode EP=episodes/...
 	$(PY) -m pipeline build $(EP)

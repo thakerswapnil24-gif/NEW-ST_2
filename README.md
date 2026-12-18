@@ -28,10 +28,16 @@ episodes/2026-12-22-200-a-day-20-years/
 ```bash
 make episode EP=episodes/2026-12-22-200-a-day-20-years
 make preview EP=...            # stills of every scene, no voice needed
-make test-voice EP=...         # synthetic test voice (refuses to overwrite a recording)
+make test-voice EP=... VOICE=norman-medium   # neural test voice; never overwrites a real recording
 ```
 
 Exit code is 0 for QA PASS and 2 for FAIL.
+
+### Test voices
+
+`tools/make_test_voice.py --list` shows the Piper voices. Only voices whose model card allows
+commercial use are offered (public domain, CC0, CC BY, Apache-2.0); samples are in `samples/voices/`.
+A test voice is tagged in the file, and QA warns until you swap in your own recording.
 
 ### Outputs in `out/`
 

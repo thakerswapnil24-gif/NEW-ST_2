@@ -4,7 +4,6 @@
 
 ## Warnings (do not fail the build)
 
-- **Words heard as written**: captions use the script word; check the recording: “earns” heard as “turns” at 9.8s
 - **Real voice recording**: voice file is the synthetic TEST voice; replace with your recording before upload
 - **Background music from music/**: no track tagged 'calm' in music/ — rendered without music
 - **Product link set**: product URL in channel.yaml is still a placeholder
@@ -20,14 +19,13 @@
 | voice | No script lines skipped | PASS | all lines read |
 | voice | Lines read as written | PASS | all lines match |
 | voice | Every scene found in the recording | PASS | ok |
-| voice | Words heard as written | WARN | captions use the script word; check the recording: “earns” heard as “turns” at 9.8s |
 | captions | Max 2 lines per caption | PASS | 12 cues |
 | captions | Caption spelling (script-verified words) | PASS | every caption word comes from the approved script |
 | video | Resolution | PASS | 1080×1920 |
 | video | Frame rate | PASS | 30.00 fps |
 | video | Duration | PASS | 35.3 s (allowed 20–45 s) |
 | audio | Integrated loudness -14 LUFS (±1) | PASS | -14.0 LUFS |
-| audio | True peak ≤ -1 dBTP | PASS | -3.9 dBTP |
+| audio | True peak ≤ -1 dBTP | PASS | -4.3 dBTP |
 | rules | No government topics (tax, budget, RBI, regulation) | PASS | none found |
 | rules | No buy/sell calls | PASS | none found |
 | rules | Disclaimer on screen | PASS | Educational only. Not investment advice. |
@@ -115,7 +113,7 @@
 |---|---|---|---|
 | hook | What does ₹200 a day become in 20 years? | 100% | ok |
 | monthly | ₹200 a day, over 30 days, is ₹6,000 a month. | 100% | ok |
-| growth | Let's assume it earns 1% a month. | 86% | ok |
+| growth | Let's assume it earns 1% a month. | 100% | ok |
 | growth | That's an assumption, not a promise. | 100% | ok |
 | growth | After 10 years, you'd have about ₹13.9 lakh. | 100% | ok |
 | growth | The next 10 years add about ₹46 lakh more. | 100% | ok |
@@ -128,8 +126,8 @@
 
 | Scene | Start (s) | End (s) |
 |---|---|---|
-| hook | 0.00 | 4.04 |
-| monthly | 4.04 | 8.74 |
-| growth | 8.74 | 21.60 |
-| compare | 21.60 | 27.62 |
-| takeaway | 27.62 | 35.30 |
+| hook | 0.00 | 3.38 |
+| monthly | 3.38 | 8.20 |
+| growth | 8.20 | 21.48 |
+| compare | 21.48 | 27.50 |
+| takeaway | 27.50 | 35.32 |
