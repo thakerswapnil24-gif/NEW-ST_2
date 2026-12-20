@@ -245,6 +245,8 @@ def check_variety(r: Report, ep):
         r.add("variety", "Episode folder starts with YYYY-MM-DD", False, ep.slug)
         return
     from . import script as script_mod
+    from .upload_pack import part_of
+    k0 = (d0, part_of(ep))
     prev_same = []
     for d in sorted(ep.path.parent.iterdir()):
         if d == ep.path or not (d / "script.md").exists():
@@ -254,9 +256,9 @@ def check_variety(r: Report, ep):
             od = date.fromisoformat(other.date)
         except Exception:
             continue
-        if other.meta["format"] != meta["format"] or not (d0 - timedelta(days=14) <= od < d0):
+        if other.meta["format"] != meta["format"] or not (d0 - timedelta(days=14) <= od and (od, part_of(other)) < k0):
             continue
-        prev_same.append((od, other))
+        prev_same.append(((od, part_of(other)), other))
     same = [o.slug for _, o in prev_same if [o.meta["scenes"][s]["layout"] for s in o.scenes] == sig]
     r.add("variety", "Script structure not reused within 14 days", not same,
           "structure: " + " → ".join(sig) + ("" if not same else f"; same as {', '.join(same)}"))

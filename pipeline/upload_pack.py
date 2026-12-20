@@ -27,10 +27,19 @@ def chapters(ep, facts, timeline, typed) -> list[str]:
             for sc in timeline]
 
 
+def part_of(ep) -> int:
+    """Part number of a series episode (1 for a standalone video)."""
+    try:
+        return max(1, int(ep.meta["facts"].get("inputs", {}).get("part", 1)))
+    except (TypeError, ValueError):
+        return 1
+
+
 def publish_slot(ep, channel: dict, now: datetime | None = None) -> datetime:
     key = (ep.series or {}).get("publish_slot") or ep.meta["format"]
     slot = channel["publish_slots"][key]
-    hh, mm = map(int, slot["time"].split(":"))
+    times = slot.get("times") or [slot["time"]]
+    hh, mm = map(int, times[min(part_of(ep), len(times)) - 1].split(":"))
     now = now or datetime.now(IST)
     try:
         d = max(date.fromisoformat(ep.date), now.date())

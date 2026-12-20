@@ -94,7 +94,7 @@ def test_merge_split_numbers():
 
 
 def test_dialogue_script_parsing():
-    ep = script.load(EP.parent / "2026-12-28-month-end-close-1")
+    ep = script.load(EP.parent / "2027-01-03-month-end-close-1")
     assert ep.is_dialogue and ep.lines[0]["speaker"] == "priya"
     assert ep.lines[1]["text"] == "Priya! Quick five-minute call?"
     beats = [l["pause_after"] for l in ep.lines if l["pause_after"]]
@@ -106,3 +106,17 @@ def test_readable_names_on_dark():
     from pipeline.layouts.comedy import readable_on_dark
     assert readable_on_dark("#2EC4A6") == "#2EC4A6"       # already light
     assert readable_on_dark("#5B6B85") != "#5B6B85"       # grey gets lightened
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_same_day_batch_slots():
+    from datetime import datetime
+    import yaml
+    from pipeline import script, upload_pack
+    ch = yaml.safe_load((ROOT / "channel.yaml").read_text())
+    got = [upload_pack.publish_slot(script.load(ROOT / f"episodes/2027-01-03-month-end-close-{n}"), ch,
+                                    now=datetime(2026, 12, 20, tzinfo=upload_pack.IST)).strftime("%a %H:%M")
+           for n in (1, 2, 3)]
+    assert got == ["Sun 12:00", "Sun 16:00", "Sun 20:00"]

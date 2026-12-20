@@ -16,4 +16,4 @@ products:
 publish_slots:
   short: {days: [Tue, Thu, Sat], time: "19:00"}
   long: {days: [Sun], time: "10:00"}
-  comedy: {days: [Mon, Wed, Fri], time: "19:00"}   # office comedy batches (assumption)
+  comedy: {days: [Sun], times: ["12:00", "16:00", "20:00"]}   # all 3 parts of a batch on one day, part N -> times[N-1] (assumption)

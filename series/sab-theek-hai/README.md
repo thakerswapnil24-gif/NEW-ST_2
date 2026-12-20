@@ -44,7 +44,7 @@ Until you record, a labelled test voice reads Priya (QA warns).
 | Wk1 Thu | Record Priya's lines for all 3 parts | you, 20 min |
 | Wk1 Fri | Build + QA | `make batch B="episodes/*-appraisal-season-*"` |
 | Wk1 Sat | Review at 2× speed | you, 15 min |
-| Wk2 Mon/Wed/Fri | Upload from each `out/upload.md` (pin "Part 2 →") | you, 10 min each |
+| Wk1 Sun | Schedule all 3 in Studio from each `out/upload.md`: Part 1 12:00, Part 2 16:00, Part 3 20:00 IST (pin "Part 2 →") | you, 10 min each |
 | Wk2 Sun | Retro: which part held viewers; keep the best gag | you + Claude, 10 min |
 
 ## Theme backlog

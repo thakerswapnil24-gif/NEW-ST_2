@@ -1,4 +1,4 @@
-"""Scaffold a 3-part comedy batch: three episode folders on the series' publish days,
+"""Scaffold a 3-part comedy batch: three episode folders on the series' publish day(s),
 with layouts already rotated (Part 1 desk, Part 2 chat, Part 3 desk + chat).
 
     python tools/new_batch.py --theme "Appraisal season" --week-of 2027-01-11 [--series sab-theek-hai]
@@ -38,6 +38,7 @@ def main():
     d0 = date.fromisoformat(a.week_of)
     monday = d0 - timedelta(days=d0.weekday())
     dates = [monday + timedelta(days=DAYS.index(d)) for d in days][:3]
+    dates += [dates[-1]] * (3 - len(dates))   # one publish day: all 3 parts that day (times[] in channel.yaml)
     slug = re.sub(r"[^a-z0-9]+", "-", a.theme.lower()).strip("-")
     existing = [p for p in (ROOT / "episodes").glob("*/script.md") if f"series: {a.series}" in p.read_text()]
     batch = a.batch or 1 + max([int(m.group(1)) for p in existing
