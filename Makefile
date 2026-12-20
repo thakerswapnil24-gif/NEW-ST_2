@@ -2,10 +2,15 @@ PY ?= python3
 EP ?= episodes/2026-12-22-200-a-day-20-years
 VOICE ?= norman-medium
 
-.PHONY: setup test preview test-voice episode sample comedy-batch batch
+.PHONY: setup test preview test-voice episode sample comedy-batch batch skills
 
 setup:            ## install Python deps (needs ffmpeg + cairo installed on the system)
 	$(PY) -m pip install -r requirements.txt
+
+skills:           ## install the yt-* skills and voice.md into ~/.claude (cloud home is wiped per session)
+	mkdir -p $(HOME)/.claude/skills $(HOME)/.claude/youtube
+	cp -r .claude/skills/yt-* $(HOME)/.claude/skills/
+	cp .claude/youtube/voice.md $(HOME)/.claude/youtube/voice.md
 
 test:             ## unit tests: INR formatting, maths, number parsing, alignment
 	$(PY) -m pytest -q tests

@@ -84,3 +84,12 @@ A test voice is tagged in the file, and QA warns until you swap in your own reco
 INR formatting · no tax/budget/RBI/regulation topics · no buy/sell calls · disclaimer on screen and in the
 description · AI voice only for Shorts, and disclosed · structure not reused within 14 days · hero layout
 rotation · duration 20–45 s (Short) or 8–12 min (long) · thumbnail hook of 3–4 words.
+
+## Script-writing skills
+
+`.claude/skills/yt-*` vendors [youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill)
+(MIT, commit a2feb21, licence in `.claude/skills/LICENSE-youtube-agent-skill`). Claude Code loads
+project skills automatically, so `/yt-script`, `/yt-package` and the rest work in this repo.
+They read the channel voice profile from `~/.claude/youtube/voice.md`; run `make skills` to install
+it from `.claude/youtube/voice.md`. A `/yt-script` draft is not render-ready: convert it to
+`script.md` (fact block + `{key:format}` placeholders) so QA can check every number.
