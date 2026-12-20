@@ -60,6 +60,11 @@ def _loudnorm_two_pass(src: Path, dst: Path, pre: str = "", extra_out: list[str]
     tmp.unlink(missing_ok=True)
 
 
+def normalize(src: Path, dst: Path) -> None:
+    """Loudness only (-14 LUFS / below -1 dBTP), no clean-up or pause trimming."""
+    _loudnorm_two_pass(src, dst)
+
+
 def clean_voice(src: Path, dst: Path) -> None:
     """High-pass, denoise, de-ess, compress, trim pauses, then -14 LUFS / -1 dBTP."""
     _loudnorm_two_pass(src, dst, pre="aresample=48000,aformat=channel_layouts=mono," + CLEAN_CHAIN)

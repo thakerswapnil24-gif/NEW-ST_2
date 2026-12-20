@@ -28,7 +28,8 @@ def chapters(ep, facts, timeline, typed) -> list[str]:
 
 
 def publish_slot(ep, channel: dict, now: datetime | None = None) -> datetime:
-    slot = channel["publish_slots"][ep.meta["format"]]
+    key = (ep.series or {}).get("publish_slot") or ep.meta["format"]
+    slot = channel["publish_slots"][key]
     hh, mm = map(int, slot["time"].split(":"))
     now = now or datetime.now(IST)
     try:
@@ -56,15 +57,26 @@ def compose(ep, facts: dict, channel: dict, timeline: list[dict]) -> dict:
     prod = channel.get("products", {}).get(meta.get("product", ""), None)
     if prod:
         lines += [f"{prod['name']} ({inr(prod['price_inr'])}): {prod['url']}", ""]
-    lines += [render_template(finance.ASSUMPTION_LABEL[model], facts)[0],
-              "All figures are illustrative calculations from the inputs stated in the video.",
-              DISCLAIMER]
+    if model in finance.ASSUMPTION_LABEL:
+        lines += [render_template(finance.ASSUMPTION_LABEL[model], facts)[0],
+                  "All figures are illustrative calculations from the inputs stated in the video."]
+    if ep.series:
+        lines += [f"{ep.series['name']}: {ep.series['tagline']}", ep.series["fictional_note"]]
+    lines.append(DISCLAIMER)
     if meta["voice"] == "ai":
         lines.append("Voiceover is AI-generated.")
+        if ep.series:
+            chars = ep.series["characters"]
+            ai = [chars[c]["name"] for c in dict.fromkeys(l["speaker"] for l in ep.lines)
+                  if chars[c]["voice"] != "me"]
+            me = [chars[c]["name"] for c in dict.fromkeys(l["speaker"] for l in ep.lines)
+                  if chars[c]["voice"] == "me"]
+            lines[-1] += f" AI voices: {', '.join(ai)}." + (f" {', '.join(me)}: real voice." if me else "")
     if meta["format"] == "short":
-        lines += ["", "#shorts #personalfinance #moneymaths"]
+        lines += ["", "#shorts #officecomedy #corporatelife" if ep.series else "#shorts #personalfinance #moneymaths"]
     tags, seen = [], set()
-    for t in (channel.get("default_tags", []) + channel.get("pillar_tags", {}).get(meta["pillar"], [])
+    base_tags = [] if ep.series else channel.get("default_tags", [])
+    for t in (base_tags + channel.get("pillar_tags", {}).get(meta["pillar"], [])
               + meta.get("tags", [])):
         if t.lower() not in seen and sum(len(x) + 1 for x in tags) + len(t) <= 480:
             tags.append(t)

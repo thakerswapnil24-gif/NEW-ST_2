@@ -66,6 +66,12 @@ def sip(inputs: dict) -> dict:
     return out
 
 
+@model("constants")
+def constants(inputs: dict) -> dict:
+    """Plain values (part numbers, counts) for scripts with no maths."""
+    return dict(inputs)
+
+
 def compute(fact_block: dict) -> dict:
     name = fact_block.get("model")
     if name not in MODELS:

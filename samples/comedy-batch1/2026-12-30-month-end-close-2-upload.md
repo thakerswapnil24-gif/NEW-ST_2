@@ -1,0 +1,40 @@
+# Upload pack: 2026-12-30-month-end-close-2
+
+QA status: **PASS**
+
+- Video: `2026-12-30-month-end-close-2.mp4`
+- Captions: `2026-12-30-month-end-close-2.srt` (upload as English subtitles)
+- Thumbnails: `thumbnail_a.png`, `thumbnail_b.png` (pick one, or A/B test with Studio's Test & Compare)
+- Suggested publish time: **Wed, 30 Dec 2026, 7:00 PM IST** (default slot from channel.yaml; an assumption, not data — update it from YouTube Analytics once you have viewers)
+- Upload manually in YouTube Studio (no API upload until an API project passes YouTube's audit). AI voice: also check Studio's altered/synthetic content question.
+
+## Title
+
+Month-End Close, Day Two | Sab Theek Hai Pvt. Ltd. (Part 2/3)
+
+Alternatives:
+
+- FINAL_FINAL_REAL.xlsx (Part 2/3)
+
+## Description
+
+```
+Day two. The team group chat shares the final file. Then the final final file. Kavita announces mandatory fun. The spreadsheet stops responding.
+
+Sab Theek Hai Pvt. Ltd.: A finance team where everything is fine.
+Characters, company and events are fictional.
+Educational only. Not investment advice.
+Voiceover is AI-generated. AI voices: Mehta Sir, Bunty, Kavita (HR), FINAL_FINAL_REAL.xlsx. Priya: real voice.
+
+#shorts #officecomedy #corporatelife
+```
+
+## Tags
+
+```
+office comedy, finance team, corporate humour, sab theek hai, excel humour, group chat, month end close, corporate life
+```
+
+## Pinned comment
+
+What is the worst file name you have seen at work? Part 3 is up next.

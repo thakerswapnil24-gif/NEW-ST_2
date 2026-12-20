@@ -63,6 +63,8 @@ def matches(item: dict, value: float) -> bool:
 
 def match_any(item: dict, facts: dict, model: str) -> list[str]:
     """Keys of the facts that this number could be (same kind, within precision)."""
+    if model not in KINDS:      # plain constants: any numeric key, any kind
+        return [k for k, v in facts.items() if isinstance(v, (int, float)) and matches(item, float(v))]
     kinds = KINDS[model]
     pool = kinds.get(item["kind"], [])
     if item["kind"] == "plain":   # "20" may also be read as a bare amount

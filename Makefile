@@ -2,7 +2,7 @@ PY ?= python3
 EP ?= episodes/2026-12-22-200-a-day-20-years
 VOICE ?= norman-medium
 
-.PHONY: setup test preview test-voice episode sample
+.PHONY: setup test preview test-voice episode sample comedy-batch batch
 
 setup:            ## install Python deps (needs ffmpeg + cairo installed on the system)
 	$(PY) -m pip install -r requirements.txt
@@ -20,3 +20,9 @@ episode:          ## full build of one episode: make episode EP=episodes/...
 	$(PY) -m pipeline build $(EP)
 
 sample: test-voice episode   ## Phase 1 sample end to end
+
+comedy-batch:     ## scaffold 3 comedy parts: make comedy-batch THEME="Appraisal season" WEEK=2027-01-11
+	$(PY) tools/new_batch.py --theme "$(THEME)" --week-of $(WEEK)
+
+batch:            ## build several episodes: make batch B="episodes/*-month-end-close-*"
+	@for d in $(B); do $(PY) -m pipeline build $$d || true; done

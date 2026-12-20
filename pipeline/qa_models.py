@@ -50,4 +50,8 @@ def sip(inputs: dict) -> dict:
     return out
 
 
-MODELS = {"sip": sip}
+def constants(inputs: dict) -> dict:
+    return {k: v for k, v in inputs.items()}
+
+
+MODELS = {"sip": sip, "constants": constants}

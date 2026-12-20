@@ -11,7 +11,7 @@ from pathlib import Path
 
 import yaml
 
-from . import audio, finance, qa, script, thumbnail, upload_pack
+from . import audio, dialogue, finance, qa, script, thumbnail, upload_pack
 from . import captions as cap
 from .draw import set_brand
 from .render import render_video, scene_manifest
@@ -72,6 +72,42 @@ def is_test_voice(path: Path) -> bool:
     return "synthetic-test-voice" in p.stdout
 
 
+def _dialogue_audio(ep, out: Path, work: Path, f: dict, fps: int):
+    """Multi-character episode: assemble the track, then time words, scenes and lines."""
+    asm = dialogue.assemble(ep, work)
+    log = {"episode": ep.slug, "raw_voice": asm["recording"], "test_voice": asm["test_voice"],
+           "spans": asm["spans"]}
+    clean = out / "voice_clean.wav"
+    audio.normalize(asm["track"], clean)          # no pause trimming: comic timing stays
+    total = asm["total"]
+    words = transcribe(clean, out / "transcript.json", dialogue.whisper_prompt(ep))
+    cap_words = dialogue.caption_words(ep, asm["spans"], words)
+    my = asm["my_alignment"] or {}
+    sentences = list(my.get("sentences", []))
+    for l, sp in zip(ep.lines, asm["spans"]):
+        if sp["start"] is None:
+            sentences.append({"text": l["text"], "scene": l["scene"], "line": l["idx"],
+                              "match": 0.0, "status": "skipped"})
+    starts = {}
+    for l, sp in zip(ep.lines, asm["spans"]):
+        if sp["start"] is not None and l["scene"] not in starts:
+            starts[l["scene"]] = max(0.0, sp["start"] - 0.3)
+    al = {"sentences": sentences, "scene_starts": {s: starts.get(s) for s in ep.scenes},
+          "extras": my.get("extras", []), "substitutions": my.get("substitutions", []),
+          "captions": cap_words}
+    (out / "alignment.json").write_text(json.dumps(al, indent=1, ensure_ascii=False))
+    tl = timeline_from(ep, al["scene_starts"], total, fps)
+    cues = cap.build_cues(cap_words, tuple(f["caption_box"]), f["caption_size"])
+    by_line = {}
+    for w in cap_words:
+        by_line.setdefault(w["line"], []).append(w)
+    lines = [{**l, "start": sp["start"], "end": sp["end"], "words": by_line.get(l["idx"], [])}
+             for l, sp in zip(ep.lines, asm["spans"]) if sp["start"] is not None]
+    extras = {sc["id"]: {"lines": lines, "characters": ep.series["characters"],
+                         "caption_box": f["caption_box"], "scene_start": sc["start"]} for sc in tl}
+    return clean, total, words, al, cues, cap_words, tl, extras, log
+
+
 def build(folder: str | Path, workers: int = 4) -> dict:
     load_env()
     t0 = time.time()
@@ -84,40 +120,45 @@ def build(folder: str | Path, workers: int = 4) -> dict:
     fps = brand["fps"]
     f = brand["formats"][fmt_name]
 
-    raw = ep.voice_file()
-    if raw is None:
-        raise FileNotFoundError(f"{folder}: no voice.m4a / voice.wav yet")
-    log = {"episode": ep.slug, "raw_voice": raw.name, "test_voice": is_test_voice(raw)}
+    if ep.is_dialogue:
+        clean, total, words, al, cues, cap_words, tl, extras, log = _dialogue_audio(ep, out, work, f, fps)
+    else:
+        raw = ep.voice_file()
+        if raw is None:
+            raise FileNotFoundError(f"{folder}: no voice.m4a / voice.wav yet")
+        log = {"episode": ep.slug, "raw_voice": raw.name, "test_voice": is_test_voice(raw)}
 
-    # 1. audio clean-up (raw file is only read)
-    clean = out / "voice_clean.wav"
-    audio.clean_voice(raw, clean)
-    voice_dur = audio.duration(clean)
-    total = round(voice_dur + 0.5, 3)
+        # 1. audio clean-up (raw file is only read)
+        clean = out / "voice_clean.wav"
+        audio.clean_voice(raw, clean)
+        voice_dur = audio.duration(clean)
+        total = round(voice_dur + 0.5, 3)
 
-    # 2. transcription + alignment
-    words = transcribe(clean, out / "transcript.json")
-    al = align(ep, words)
-    (out / "alignment.json").write_text(json.dumps(al, indent=1, ensure_ascii=False))
+        # 2. transcription + alignment
+        words = transcribe(clean, out / "transcript.json")
+        al = align(ep, words)
+        (out / "alignment.json").write_text(json.dumps(al, indent=1, ensure_ascii=False))
 
-    # 3. scene timing
-    tl = timeline_from(ep, al["scene_starts"], total, fps)
+        # 3. scene timing
+        tl = timeline_from(ep, al["scene_starts"], total, fps)
 
-    # 5. captions
-    cues = cap.build_cues(al["captions"], tuple(f["caption_box"]), f["caption_size"])
+        # 5. captions
+        cap_words = al["captions"]
+        cues = cap.build_cues(cap_words, tuple(f["caption_box"]), f["caption_size"])
+        extras = None
     (out / f"{ep.slug}.srt").write_text(cap.to_srt(cues), encoding="utf-8")
 
     # 6. music
     music_dir = ROOT / os.getenv("MUSIC_DIR", "music")
     track = audio.pick_track(music_dir, ep.meta.get("music_mood", "calm"), ep.slug, recent_tracks(folder))
     mix = out / "audio_mix.m4a"
-    log["music"] = audio.mix(clean, track, words, total, mix)
+    log["music"] = audio.mix(clean, track, cap_words, total, mix)
 
     # 4. visuals
     ret_keys, label = assumption_rules(model)
-    manifest, assumption = scene_manifest(ep.meta, facts, brand, model, ret_keys, label)
+    manifest, assumption = scene_manifest(ep.meta, facts, brand, model, ret_keys, label, extras)
     video = out / f"{ep.slug}.mp4"
-    render_video(ep, facts, brand, tl, cues, assumption, mix, video, work, workers)
+    render_video(ep, facts, brand, tl, cues, assumption, mix, video, work, workers, extras)
 
     # 8. thumbnails
     thumbs = thumbnail.make(ep, facts, brand, out)

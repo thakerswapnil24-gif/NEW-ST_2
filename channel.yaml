@@ -5,6 +5,7 @@ pillar_tags:
   business-finance: [business finance, cash flow, p&l]
   case-studies: [unit economics, business case study]
   finance-careers: [fp&a, financial modelling, finance career]
+  office-comedy: [office comedy, finance team, corporate humour, sab theek hai]
 products:
   sip-goal-planner:
     name: "SIP & Goal Planner (Excel + Google Sheets)"
@@ -15,3 +16,4 @@ products:
 publish_slots:
   short: {days: [Tue, Thu, Sat], time: "19:00"}
   long: {days: [Sun], time: "10:00"}
+  comedy: {days: [Mon, Wed, Fri], time: "19:00"}   # office comedy batches (assumption)

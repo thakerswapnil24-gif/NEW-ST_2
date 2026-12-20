@@ -27,7 +27,7 @@ def merge_split_numbers(words: list[dict]) -> list[dict]:
     return out
 
 
-def transcribe(audio: Path, cache: Path) -> list[dict]:
+def transcribe(audio: Path, cache: Path, prompt: str = "") -> list[dict]:
     """Word list [{word, start, end, prob}]; cached next to the outputs."""
     if cache.exists() and cache.stat().st_mtime > audio.stat().st_mtime:
         return merge_split_numbers(json.loads(cache.read_text()))
@@ -40,7 +40,7 @@ def transcribe(audio: Path, cache: Path) -> list[dict]:
                           "-ar", "16000", "-"], capture_output=True, check=True).stdout
     segments, _info = model.transcribe(np.frombuffer(pcm, dtype=np.float32), language="en", word_timestamps=True,
                                        vad_filter=False, beam_size=5,
-                                       initial_prompt="Rupees, lakh, crore, SIP, compounding.")
+                                       initial_prompt=prompt or "Rupees, lakh, crore, SIP, compounding.")
     words = [{"word": w.word.strip(), "start": round(w.start, 3), "end": round(w.end, 3),
               "prob": round(w.probability, 3)}
              for seg in segments for w in (seg.words or [])]
@@ -111,7 +111,9 @@ def align(ep: Episode, words: list[dict]) -> dict:
         toks = [i for i in s_idx if ep.tokens[i].sentence == n]
         ok = sum(1 for i in toks if tok_state.get(i) == "ok")
         ratio = ok / len(toks) if toks else 1.0
-        status = "ok" if ratio >= 0.85 else ("skipped" if ratio < 0.3 else "changed")
+        spoken = sum(1 for i in toks if i in tok_time) / len(toks) if toks else 1.0
+        # skipped = nothing was said in this line's place; misheard/changed words only warn
+        status = "ok" if ratio >= 0.85 else ("skipped" if spoken < 0.3 and ratio < 0.3 else "changed")
         sentences.append({**s, "match": round(ratio, 2), "status": status})
 
     starts = {}
@@ -120,4 +122,5 @@ def align(ep: Episode, words: list[dict]) -> dict:
         starts[sid] = min(times) if times else None
 
     return {"captions": captions, "sentences": sentences, "scene_starts": starts,
-            "extras": extras, "substitutions": subs, "match_ratio": round(sm.ratio(), 3)}
+            "extras": extras, "substitutions": subs,
+            "token_times": [tok_time.get(i) for i in range(len(ep.tokens))], "match_ratio": round(sm.ratio(), 3)}

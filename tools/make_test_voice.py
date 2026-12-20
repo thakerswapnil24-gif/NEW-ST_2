@@ -36,7 +36,15 @@ def main():
         from pipeline.build import is_test_voice
         if not is_test_voice(existing):
             sys.exit(f"{existing} is a real recording; refusing to overwrite it")
-    tts.synthesize(ep.sentences, out, voice=a.voice, tag="synthetic-test-voice")
+    if ep.is_dialogue:
+        # voice.m4a for a dialogue episode holds only the `voice: me` lines, in order
+        from pipeline.dialogue import my_lines
+        mine = my_lines(ep)
+        v = ep.series["characters"][mine[0]["speaker"]]["test_voice"]["model"] if mine else a.voice
+        sents = [{"text": l["text"], "scene": f"line{l['idx']}"} for l in mine]
+        tts.synthesize(sents, out, voice=v, tag="synthetic-test-voice", scene_gap=1.0)
+    else:
+        tts.synthesize(ep.sentences, out, voice=a.voice, tag="synthetic-test-voice")
     print(out)
 
 

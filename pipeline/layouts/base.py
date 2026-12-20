@@ -17,9 +17,12 @@ def layout(name: str):
 
 class Layout:
     name = "base"
+    captions = True          # burn the caption track over this layout
 
-    def __init__(self, scene_id: str, cfg: dict, facts: dict, box: tuple, fmt_name: str):
+    def __init__(self, scene_id: str, cfg: dict, facts: dict, box: tuple, fmt_name: str,
+                 extra: dict | None = None):
         self.scene_id, self.cfg, self.facts = scene_id, cfg, facts
+        self.extra = extra or {}
         self.x0, self.y0, self.x1, self.y1 = box
         self.w, self.h = self.x1 - self.x0, self.y1 - self.y0
         self.format = fmt_name

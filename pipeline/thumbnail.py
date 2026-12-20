@@ -29,9 +29,63 @@ def _curve(ctx, x0, y0, x1, y1, col, width):
     ctx.stroke()
 
 
+def make_comedy(ep, facts: dict, brand: dict, out) -> dict:
+    from . import characters as chars
+    t = ep.meta["thumbnail"]
+    cast = ep.series["characters"]
+    hooks = t["hooks"] if len(t["hooks"]) > 1 else t["hooks"] * 2
+    badge, rec_b = _rec("thumb.badge", t.get("badge", ""), facts)
+    manifest, files = [rec_b], []
+    for v, hook_tpl in zip("ab", hooks[:2]):
+        hook, rec_h = _rec(f"thumb_{v}.hook", hook_tpl, facts)
+        manifest.append(rec_h)
+        s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+        ctx = cairo.Context(s)
+        ctx.set_source_rgb(*color("bg2" if v == "a" else "accent"))
+        ctx.paint()
+        who = t.get("cast", [])[:2]
+        if v == "b":
+            who = list(reversed(who))
+        xs = [W * 0.70, W * 0.90] if v == "a" else [W * 0.12, W * 0.32]
+        for k, (cid, x) in enumerate(zip(who, xs)):
+            chars.draw(ctx, cast[cid]["look"], x, H + 40, 1.45 if k == 0 else 1.15, 0.0,
+                       talking=(k == 0), deadpan=(cid == "priya"), seed=k)
+        hx, anchor = (60, "lt") if v == "a" else (W - 60, "rt")
+        size = fit_size(hook, 700, 104, "black")
+        words, lines, cur = hook.split(), [], ""
+        for w in words:            # two lines max for a 3-4 word hook
+            if cur and text_width_ok(cur + " " + w, size, 700) is False:
+                lines.append(cur)
+                cur = w
+            else:
+                cur = (cur + " " + w).strip()
+        lines.append(cur)
+        for i, ln in enumerate(lines[:2]):
+            draw_text(ctx, ln, hx, 190 + i * (size + 14), size, "black", "text" if v == "a" else "bg",
+                      anchor, stroke=0)
+        if badge:
+            bw = 260
+            set_rgba(ctx, "accent" if v == "a" else "bg")
+            rounded_rect(ctx, 60 if v == "a" else W - 60 - bw, 60, bw, 76, 38)
+            ctx.fill()
+            draw_text(ctx, badge, (60 if v == "a" else W - 60 - bw) + bw / 2, 98, 40, "black",
+                      "bg" if v == "a" else "accent", "cc")
+        p = out / f"thumbnail_{v}.png"
+        s.write_to_png(str(p))
+        files.append(p.name)
+    return {"files": files, "manifest": manifest}
+
+
+def text_width_ok(text, size, max_w):
+    from .draw import text_width
+    return text_width(text, size, "black") <= max_w
+
+
 def make(ep, facts: dict, brand: dict, out) -> dict:
     set_brand(brand)
     t = ep.meta["thumbnail"]
+    if t.get("style") == "comedy":
+        return make_comedy(ep, facts, brand, out)
     hooks = t["hooks"] if len(t["hooks"]) > 1 else t["hooks"] * 2
     number, rec_n = _rec("thumb.number", t["number"], facts)
     manifest = [rec_n]

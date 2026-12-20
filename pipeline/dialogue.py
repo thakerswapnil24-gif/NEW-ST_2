@@ -1,0 +1,189 @@
+"""Dialogue episodes: build one voice track from several characters.
+
+* Characters with `voice: me` come from your recording. voice.m4a holds only
+  those lines, in script order; they are found by transcribing and aligning it.
+* Other characters are read by Piper (local TTS) with their own pitch and pace.
+* Clips are levelled, then joined with comic-timing gaps and [beat] pauses.
+Returns each line's exact start/end in the assembled track.
+"""
+from __future__ import annotations
+
+import dataclasses
+import re
+import subprocess
+import wave
+from pathlib import Path
+
+from . import audio, tts
+from .transcribe import align, transcribe
+
+LEAD_IN = 0.7       # title card on screen before the first line
+GAP = 0.4           # between lines
+SCENE_GAP = 0.35    # extra at a scene change
+TAIL = 1.4          # end card hold after the last line
+
+
+def say(text: str, series: dict) -> str:
+    for k, v in (series.get("pronounce") or {}).items():
+        text = re.sub(re.escape(k), v, text, flags=re.I)
+    return tts.speakable(text)
+
+
+def _ff(*args):
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *args], check=True)
+
+
+def synth_line(text: str, v: dict, out: Path, series: dict) -> None:
+    from piper import SynthesisConfig
+
+    pv = _voice(v["model"])
+    raw = out.with_suffix(".raw.wav")
+    with wave.open(str(raw), "wb") as wf:
+        pv.synthesize_wav(say(text, series), wf,
+                          syn_config=SynthesisConfig(length_scale=v.get("pace", 1.0),
+                                                     noise_scale=0.6, noise_w_scale=0.8))
+    sr = pv.config.sample_rate
+    k = 2 ** (float(v.get("pitch", 0)) / 12)
+    chain = f"asetrate={sr * k:.0f},aresample={sr},atempo={1 / k:.4f}," if k != 1 else ""
+    _ff("-i", str(raw), "-af", chain + "aresample=48000", "-ac", "1", str(out))
+    raw.unlink()
+
+
+_VOICES: dict = {}
+
+
+def _voice(model: str):
+    from piper import PiperVoice
+    if model not in _VOICES:
+        _VOICES[model] = PiperVoice.load(str(tts.model_path(model)))
+    return _VOICES[model]
+
+
+def level(src: Path, dst: Path, target_mean_db: float = -21.0) -> None:
+    """Even out loudness between clips (mean RMS), with gentle clean-up."""
+    p = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(src), "-af", "volumedetect", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    mean = float(re.search(r"mean_volume:\s*(-?[\d.]+) dB", p.stderr).group(1))
+    _ff("-i", str(src), "-af", f"highpass=f=80,volume={target_mean_db - mean:.2f}dB", "-ar", "48000",
+        "-ac", "1", str(dst))
+
+
+def whisper_prompt(ep) -> str:
+    """Prime the transcriber with the series' names and Hindi phrases."""
+    names = [c["name"].split()[0] for c in ep.series["characters"].values() if c.get("label") != "SHEET"]
+    return ", ".join(list(ep.series.get("pronounce", {})) + names) + "."
+
+
+def my_lines(ep) -> list[dict]:
+    chars = ep.series["characters"]
+    return [l for l in ep.lines if chars[l["speaker"]]["voice"] == "me"]
+
+
+def cut_my_lines(ep, recording: Path, work: Path) -> tuple[dict[int, Path], dict]:
+    """Find each of your lines in the recording; returns clips and the alignment report."""
+    clean = work / "my_voice_clean.wav"
+    audio.run(["ffmpeg", "-hide_banner", "-y", "-i", str(recording), "-af",
+               "aresample=48000,aformat=channel_layouts=mono,highpass=f=80,afftdn=nr=12:nf=-45:tn=1,"
+               "deesser=i=0.4,acompressor=threshold=-20dB:ratio=3:attack=10:release=150:makeup=2",
+               str(clean)])
+    mine = {l["idx"] for l in my_lines(ep)}
+    toks = [t for t in ep.tokens if t.line in mine]
+    sub = dataclasses.replace(ep, tokens=toks)
+    words = transcribe(clean, ep.out / "my_transcript.json", whisper_prompt(ep))
+    al = align(sub, words)
+    clips = {}
+    for li in sorted(mine):
+        times = [tt for t, tt in zip(toks, al["token_times"]) if t.line == li and tt]
+        if not times:
+            continue
+        s = max(0.0, min(a for a, _ in times) - 0.08)
+        e = max(b for _, b in times) + 0.15
+        clip = work / f"line_{li:03d}.wav"
+        _ff("-i", str(clean), "-af", f"atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS", str(clip))
+        clips[li] = clip
+    # only your lines count for skipped/changed checks
+    al["sentences"] = [s for s in al["sentences"] if s.get("line") in mine]
+    return clips, al
+
+
+def assemble(ep, work: Path) -> dict:
+    series = ep.series
+    chars = series["characters"]
+    recording = ep.voice_file()
+    my_clips, my_al, test_voice = {}, None, False
+    if my_lines(ep):
+        if recording is not None:
+            my_clips, my_al = cut_my_lines(ep, recording, work)
+            from .build import is_test_voice
+            test_voice = is_test_voice(recording)
+        else:
+            test_voice = True    # no recording yet: read your lines with the test voice
+    clips = []
+    for l in ep.lines:
+        c = chars[l["speaker"]]
+        raw = work / f"line_{l['idx']:03d}.tts.wav"
+        if c["voice"] == "me":
+            if l["idx"] in my_clips:
+                raw = my_clips[l["idx"]]
+            elif recording is None:
+                synth_line(l["text"], c["test_voice"], raw, series)
+            else:
+                clips.append(None)      # missing from your recording: QA fails it
+                continue
+        else:
+            synth_line(l["text"], c["voice"], raw, series)
+        lv = work / f"line_{l['idx']:03d}.lvl.wav"
+        level(raw, lv)
+        clips.append(lv)
+
+    # place clips on a timeline
+    spans, t, inputs, chain = [], LEAD_IN, [], []
+    prev_scene = None
+    for l, clip in zip(ep.lines, clips):
+        if prev_scene and l["scene"] != prev_scene:
+            t += SCENE_GAP
+        prev_scene = l["scene"]
+        if clip is None:
+            spans.append({"line": l["idx"], "start": None, "end": None})
+            continue
+        d = audio.duration(clip)
+        spans.append({"line": l["idx"], "start": round(t, 3), "end": round(t + d, 3)})
+        inputs += ["-i", str(clip)]
+        chain.append(f"[{len(inputs)//2 - 1}:a]adelay={int(t * 1000)}:all=1[a{len(chain)}]")
+        t += d + GAP + l["pause_after"]
+    total = round(t - GAP + TAIL, 3)
+    track = work / "dialogue.wav"
+    fc = ";".join(chain) + ";" + "".join(f"[a{k}]" for k in range(len(chain))) + \
+        f"amix=inputs={len(chain)}:duration=longest:normalize=0,apad=whole_dur={total}[out]"
+    _ff(*inputs, "-filter_complex", fc, "-map", "[out]", "-t", f"{total}", "-ar", "48000", "-ac", "1",
+        str(track))
+    return {"track": track, "spans": spans, "total": total, "my_alignment": my_al,
+            "test_voice": test_voice, "recording": recording.name if recording else None}
+
+
+def caption_words(ep, spans: list[dict], words: list[dict]) -> list[dict]:
+    """Script words with times: from the transcript where it matched, otherwise spread
+    evenly across the line (AI lines are read exactly as written)."""
+    full = align(ep, words)
+    out = []
+    for l, sp in zip(ep.lines, spans):
+        if sp["start"] is None:
+            continue
+        idx = [i for i, t in enumerate(ep.tokens) if t.line == l["idx"]]
+        n = len(idx)
+        dur = sp["end"] - sp["start"]
+        for k, i in enumerate(idx):
+            tt = full["token_times"][i]
+            if tt and sp["start"] - 0.2 <= tt[0] <= sp["end"] + 0.2:
+                s, e = tt
+            else:
+                s = sp["start"] + dur * k / n
+                e = sp["start"] + dur * (k + 1) / n
+            out.append({"text": ep.tokens[i].text, "start": round(s, 3), "end": round(e, 3),
+                        "verified": True, "scene": l["scene"], "line": l["idx"], "speaker": l["speaker"]})
+    # keep words monotonic inside each line
+    for a, b in zip(out, out[1:]):
+        if b["line"] == a["line"] and b["start"] < a["end"]:
+            b["start"] = a["end"]
+            b["end"] = max(b["end"], b["start"] + 0.05)
+    return out

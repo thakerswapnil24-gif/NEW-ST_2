@@ -91,3 +91,18 @@ def test_merge_split_numbers():
           {"word": "lakh", "start": 2, "end": 3}, {"word": "1", "start": 3, "end": 4},
           {"word": "%", "start": 4, "end": 5}]
     assert [w["word"] for w in merge_split_numbers(ws)] == ["13.9", "lakh", "1%"]
+
+
+def test_dialogue_script_parsing():
+    ep = script.load(EP.parent / "2026-12-28-month-end-close-1")
+    assert ep.is_dialogue and ep.lines[0]["speaker"] == "priya"
+    assert ep.lines[1]["text"] == "Priya! Quick five-minute call?"
+    beats = [l["pause_after"] for l in ep.lines if l["pause_after"]]
+    assert beats == [1.0, 0.8]
+    assert all(t.line >= 0 for t in ep.tokens)
+
+
+def test_readable_names_on_dark():
+    from pipeline.layouts.comedy import readable_on_dark
+    assert readable_on_dark("#2EC4A6") == "#2EC4A6"       # already light
+    assert readable_on_dark("#5B6B85") != "#5B6B85"       # grey gets lightened

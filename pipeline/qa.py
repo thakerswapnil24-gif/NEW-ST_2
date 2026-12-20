@@ -53,7 +53,7 @@ def _close(a: float, b: float) -> bool:
 
 def check_figures(r: Report, facts: dict, model: str, manifest: list[dict]):
     qa = qa_models.MODELS[model](facts_inputs(facts, model))
-    kinds = qa_numbers.KINDS[model]
+    kinds = qa_numbers.KINDS.get(model, {"return_dependent": []})
     # 1. model cross-check (closed form vs month-by-month)
     bad = [k for k, v in qa.items() if k in facts and isinstance(v, (int, float))
            and not _close(float(v), float(facts[k]))]
@@ -126,8 +126,8 @@ def key_kind(kinds: dict, key: str) -> str:
 
 
 def facts_inputs(facts: dict, model: str) -> dict:
-    keys = {"sip": ["daily_amount", "days_per_month", "monthly_amount", "monthly_rate", "months", "timing"]}[model]
-    return {k: facts[k] for k in keys if k in facts}
+    keys = {"sip": ["daily_amount", "days_per_month", "monthly_amount", "monthly_rate", "months", "timing"]}
+    return {k: facts[k] for k in keys[model] if k in facts} if model in keys else dict(facts)
 
 
 def check_spoken_numbers(r: Report, ep, qa: dict, model: str, cues: list[dict]):
@@ -175,13 +175,13 @@ def check_captions(r: Report, ep, cues: list[dict]):
     r.sections["captions_vocab"] = len(vocab)
 
 
-def check_av(r: Report, video: Path, brand: dict, fmt_name: str):
+def check_av(r: Report, video: Path, brand: dict, fmt_name: str, duration_s=None):
     pr = probe(video)
     f = brand["formats"][fmt_name]
     W, H = f["size"]
     r.add("video", "Resolution", (pr["width"], pr["height"]) == (W, H), f"{pr['width']}×{pr['height']}")
     r.add("video", "Frame rate", abs(pr["fps"] - brand["fps"]) < 0.01, f"{pr['fps']:.2f} fps")
-    lo, hi = f["duration_s"]
+    lo, hi = duration_s or f["duration_s"]
     r.add("video", "Duration", lo <= pr["duration"] <= hi,
           f"{pr['duration']:.1f} s (allowed {lo}–{hi} s)")
     m = audio.measure(video)
@@ -200,6 +200,14 @@ def check_rules(r: Report, ep, pack: dict, log: dict, brand: dict, thumbs: list[
     r.add("rules", "No buy/sell calls", not calls, "none found" if not calls else "found: " + "; ".join(calls))
     r.add("rules", "Disclaimer on screen", brand["disclaimer"] == DISCLAIMER, brand["disclaimer"])
     r.add("rules", "Disclaimer in description", DISCLAIMER in pack["description"], "")
+    if ep.is_dialogue:
+        ai_chars = sorted({ep.series["characters"][l["speaker"]]["name"] for l in ep.lines
+                           if ep.series["characters"][l["speaker"]]["voice"] != "me"})
+        if ai_chars:
+            r.add("rules", "AI-voiced characters flagged (voice: ai)", meta["voice"] == "ai",
+                  "AI voices: " + ", ".join(ai_chars))
+        r.add("rules", "Fictional-characters note in description",
+              ep.series.get("fictional_note", "") in pack["description"], ep.series.get("fictional_note", ""))
     if meta["voice"] == "ai":
         r.add("rules", "AI voice only for Shorts", meta["format"] == "short", meta["format"])
         r.add("rules", "AI voice disclosed in description",
@@ -264,7 +272,7 @@ def run(ep, facts, model, manifest, al, cues, video, brand, log, timeline, pack)
     check_spoken_numbers(r, ep, qa, model, cues)
     check_alignment(r, al, timeline)
     check_captions(r, ep, cues)
-    check_av(r, video, brand, ep.meta["format"])
+    check_av(r, video, brand, ep.meta["format"], (ep.series or {}).get("duration_s"))
     check_rules(r, ep, pack, log, brand, [m for m in manifest if m["scene"] == "thumbnail"])
     check_variety(r, ep)
     rep = {"status": r.status, "checks": r.checks, "sections": r.sections}
