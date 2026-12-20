@@ -1,10 +1,6 @@
 # QA: 2026-12-28-month-end-close-1
 
-**Status: FAIL**
-
-## Reasons for FAIL
-
-- **True peak ≤ -1 dBTP**: 1.3 dBTP
+**Status: PASS**
 
 ## Warnings (do not fail the build)
 
@@ -31,9 +27,9 @@
 | captions | Caption spelling (script-verified words) | PASS | every caption word comes from the approved script |
 | video | Resolution | PASS | 1080×1920 |
 | video | Frame rate | PASS | 30.00 fps |
-| video | Duration | PASS | 50.5 s (allowed 45–60 s) |
+| video | Duration | PASS | 50.7 s (allowed 45–60 s) |
 | audio | Integrated loudness -14 LUFS (±1) | PASS | -14.1 LUFS |
-| audio | True peak ≤ -1 dBTP | FAIL | 1.3 dBTP |
+| audio | True peak ≤ -1 dBTP | PASS | -2.0 dBTP |
 | rules | No government topics (tax, budget, RBI, regulation) | PASS | none found |
 | rules | No buy/sell calls | PASS | none found |
 | rules | Disclaimer on screen | PASS | Educational only. Not investment advice. |
@@ -89,6 +85,6 @@
 | Scene | Start (s) | End (s) |
 |---|---|---|
 | open | 0.00 | 5.06 |
-| call | 5.06 | 28.59 |
-| automation | 28.59 | 46.64 |
-| end | 46.64 | 50.53 |
+| call | 5.06 | 28.60 |
+| automation | 28.60 | 46.80 |
+| end | 46.80 | 50.69 |

@@ -1,6 +1,6 @@
 # Upload pack: 2026-12-28-month-end-close-1
 
-QA status: **FAIL** — do not upload until fixed (see qa.md)
+QA status: **PASS**
 
 - Video: `2026-12-28-month-end-close-1.mp4`
 - Captions: `2026-12-28-month-end-close-1.srt` (upload as English subtitles)

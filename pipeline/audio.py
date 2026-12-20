@@ -57,6 +57,17 @@ def _loudnorm_two_pass(src: Path, dst: Path, pre: str = "", extra_out: list[str]
         if last:
             break
         target.replace(tmp)
+    # Encoders (AAC) can overshoot a hard-limited signal by a few dB: check the
+    # written file and, if needed, re-write with a lower ceiling.
+    ceiling_db = -2.0
+    for _ in range(3):
+        tp = measure(dst)["true_peak_db"]
+        if tp <= TARGET_TP - 0.2:
+            break
+        ceiling_db -= (tp - TARGET_TP) + 0.5
+        run(["ffmpeg", "-hide_banner", "-nostats", "-y", "-i", str(tmp), "-af",
+             f"volume={gain:.2f}dB,alimiter=limit={10 ** (ceiling_db / 20):.4f}:level=false:attack=3:release=60",
+             "-ar", str(SR), *(extra_out or ["-c:a", "pcm_s16le"]), str(dst)])
     tmp.unlink(missing_ok=True)
 
 
