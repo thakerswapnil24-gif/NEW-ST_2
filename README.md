@@ -28,15 +28,19 @@ episodes/2026-12-22-200-a-day-20-years/
 ```bash
 make episode EP=episodes/2026-12-22-200-a-day-20-years
 make preview EP=...            # stills of every scene, no voice needed
-make test-voice EP=... VOICE=norman-medium   # neural test voice; never overwrites a real recording
+make test-voice EP=... VOICE=in-male-1   # Indian-English test voice; never overwrites a real recording
 ```
 
 Exit code is 0 for QA PASS and 2 for FAIL.
 
 ### Test voices
 
-`tools/make_test_voice.py --list` shows the Piper voices. Only voices whose model card allows
-commercial use are offered (public domain, CC0, CC BY, Apache-2.0); samples are in `samples/voices/`.
+Default voices are Indian-accented English from **Kokoro-82M** (Apache-2.0, trained on permissive
+audio): `in-female-1`, `in-female-2`, `in-male-1`, `in-male-2`. Install once per session with
+`make tts-setup` (separate Python 3.12 venv in `.cache/`, CPU-only torch). Digits are spelled out in
+English (Indian grouping: "one lakh forty nine thousand…") before synthesis, so numbers read correctly.
+US-accent Piper voices remain as a fallback; `tools/make_test_voice.py --list` shows all voices. Only
+commercial-use licences are offered. Samples are in `samples/voices/`.
 A test voice is tagged in the file, and QA warns until you swap in your own recording.
 
 ### Outputs in `out/`

@@ -1,11 +1,11 @@
-# Upload pack: 2027-01-01-month-end-close-3
+# Upload pack: 2027-01-03-month-end-close-3
 
 QA status: **PASS**
 
-- Video: `2027-01-01-month-end-close-3.mp4`
-- Captions: `2027-01-01-month-end-close-3.srt` (upload as English subtitles)
+- Video: `2027-01-03-month-end-close-3.mp4`
+- Captions: `2027-01-03-month-end-close-3.srt` (upload as English subtitles)
 - Thumbnails: `thumbnail_a.png`, `thumbnail_b.png` (pick one, or A/B test with Studio's Test & Compare)
-- Suggested publish time: **Fri, 01 Jan 2027, 7:00 PM IST** (default slot from channel.yaml; an assumption, not data — update it from YouTube Analytics once you have viewers)
+- Suggested publish time: **Sun, 03 Jan 2027, 8:00 PM IST** (default slot from channel.yaml; an assumption, not data — update it from YouTube Analytics once you have viewers)
 - Upload manually in YouTube Studio (no API upload until an API project passes YouTube's audit). AI voice: also check Studio's altered/synthetic content question.
 
 ## Title

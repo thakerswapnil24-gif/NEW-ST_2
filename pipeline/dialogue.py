@@ -2,7 +2,7 @@
 
 * Characters with `voice: me` come from your recording. voice.m4a holds only
   those lines, in script order; they are found by transcribing and aligning it.
-* Other characters are read by Piper (local TTS) with their own pitch and pace.
+* Other characters are read by local TTS (Kokoro, Indian accent; or Piper) with their own pitch and pace.
 * Clips are levelled, then joined with comic-timing gaps and [beat] pauses.
 Returns each line's exact start/end in the assembled track.
 """
@@ -11,7 +11,6 @@ from __future__ import annotations
 import dataclasses
 import re
 import subprocess
-import wave
 from pathlib import Path
 
 from . import audio, tts
@@ -34,29 +33,12 @@ def _ff(*args):
 
 
 def synth_line(text: str, v: dict, out: Path, series: dict) -> None:
-    from piper import SynthesisConfig
-
-    pv = _voice(v["model"])
     raw = out.with_suffix(".raw.wav")
-    with wave.open(str(raw), "wb") as wf:
-        pv.synthesize_wav(say(text, series), wf,
-                          syn_config=SynthesisConfig(length_scale=v.get("pace", 1.0),
-                                                     noise_scale=0.6, noise_w_scale=0.8))
-    sr = pv.config.sample_rate
+    sr = tts.raw_synth(say(text, series), v["model"], raw, v.get("pace", 1.0))
     k = 2 ** (float(v.get("pitch", 0)) / 12)
     chain = f"asetrate={sr * k:.0f},aresample={sr},atempo={1 / k:.4f}," if k != 1 else ""
     _ff("-i", str(raw), "-af", chain + "aresample=48000", "-ac", "1", str(out))
     raw.unlink()
-
-
-_VOICES: dict = {}
-
-
-def _voice(model: str):
-    from piper import PiperVoice
-    if model not in _VOICES:
-        _VOICES[model] = PiperVoice.load(str(tts.model_path(model)))
-    return _VOICES[model]
 
 
 def level(src: Path, dst: Path, target_mean_db: float = -21.0) -> None:

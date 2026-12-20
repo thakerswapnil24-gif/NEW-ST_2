@@ -11,43 +11,44 @@ pronounce:
   "Didi": "Dee dee"
   "Mehta": "Mayta"
 # voice: me  -> your recording (voice.m4a holds ONLY these lines, in script order)
-# voice: {engine: piper, model: <id>, pitch: semitones, pace: length scale (<1 faster)}
-# Piper voices are limited to commercial-use licences (pipeline/tts.py).
+# voice: {model: <id>, pitch: semitones, pace: length scale (<1 faster)}
+# in-* = Kokoro Indian-English voices (default); Piper US voices also allowed.
+# All listed voices have commercial-use licences (pipeline/tts.py).
 characters:
   priya:
     label: PRIYA
     name: Priya
     role: FP&A analyst (narrator)
     voice: me
-    test_voice: {engine: piper, model: ljspeech-high, pitch: 0, pace: 1.0}
+    test_voice: {model: in-female-1, pitch: 0, pace: 1.0}
     look: {skin: "#C98B62", hair: "#1B1210", hair_style: long, shirt: "#2EC4A6", extra: none}
   mehta:
     label: MEHTA
     name: Mehta Sir
     role: Finance head
-    voice: {engine: piper, model: norman-medium, pitch: -2, pace: 1.08}
+    voice: {model: in-male-1, pitch: -2, pace: 1.08}
     look: {skin: "#B9784F", hair: "#9AA0A6", hair_style: bald, shirt: "#5B6B85", extra: glasses_moustache}
   bunty:
     label: BUNTY
     name: Bunty
     role: Intern
-    voice: {engine: piper, model: joe-medium, pitch: 2, pace: 0.88}
+    voice: {model: in-male-2, pitch: 2, pace: 0.88}
     look: {skin: "#D9A07A", hair: "#2A1A12", hair_style: spiky, shirt: "#FF5A5F", extra: none}
   kavita:
     label: KAVITA
     name: Kavita (HR)
     role: Head of Fun
-    voice: {engine: piper, model: ljspeech-high, pitch: 3, pace: 0.9}
+    voice: {model: in-female-2, pitch: 1, pace: 0.9}
     look: {skin: "#C68A5E", hair: "#3B2418", hair_style: bun, shirt: "#B07CFF", extra: lanyard}
   ravi:
     label: RAVI
     name: Restart Ravi
     role: IT
-    voice: {engine: piper, model: bryce-medium, pitch: 0, pace: 1.0}
+    voice: {model: in-male-2, pitch: -2, pace: 1.0}
     look: {skin: "#A86B45", hair: "#121212", hair_style: short, shirt: "#3D7BFF", extra: headset}
   sheet:
     label: SHEET
     name: "FINAL_FINAL_REAL.xlsx"
     role: A spreadsheet with feelings
-    voice: {engine: piper, model: sam-medium, pitch: -3, pace: 1.15}
+    voice: {model: in-female-1, pitch: -4, pace: 1.15}
     look: {kind: spreadsheet, shirt: "#1E7B45"}

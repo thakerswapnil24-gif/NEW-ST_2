@@ -120,3 +120,11 @@ def test_same_day_batch_slots():
                                     now=datetime(2026, 12, 20, tzinfo=upload_pack.IST)).strftime("%a %H:%M")
            for n in (1, 2, 3)]
     assert got == ["Sun 12:00", "Sun 16:00", "Sun 20:00"]
+
+
+def test_number_words_for_indian_tts():
+    from pipeline.tts import number_words, speakable
+    assert number_words(speakable("₹13.9 lakh")) == "thirteen point nine lakh rupees"
+    assert number_words(speakable("76%")) == "seventy six percent"
+    assert number_words(speakable("₹1,49,905")) == "one lakh forty nine thousand nine hundred five rupees"
+    assert number_words("2,50,00,000") == "two crore fifty lakh"

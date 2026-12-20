@@ -23,9 +23,9 @@
 | captions | Caption spelling (script-verified words) | PASS | every caption word comes from the approved script |
 | video | Resolution | PASS | 1080×1920 |
 | video | Frame rate | PASS | 30.00 fps |
-| video | Duration | PASS | 35.3 s (allowed 20–45 s) |
+| video | Duration | PASS | 42.7 s (allowed 20–45 s) |
 | audio | Integrated loudness -14 LUFS (±1) | PASS | -14.0 LUFS |
-| audio | True peak ≤ -1 dBTP | PASS | -4.3 dBTP |
+| audio | True peak ≤ -1 dBTP | PASS | -4.6 dBTP |
 | rules | No government topics (tax, budget, RBI, regulation) | PASS | none found |
 | rules | No buy/sell calls | PASS | none found |
 | rules | Disclaimer on screen | PASS | Educational only. Not investment advice. |
@@ -38,7 +38,7 @@
 | upload | Title ≤ 100 characters | PASS | 39: ₹200 a Day for 20 Years: The Real Maths |
 | upload | Title ≤ 100 characters | PASS | 37: The ₹200 Habit That Grows to ₹60 lakh |
 | upload | Product link set | WARN | product URL in channel.yaml is still a placeholder |
-| variety | At least 4 layouts available | PASS | bar-chart, big-number, comparison, line-chart |
+| variety | At least 4 layouts available | PASS | bar-chart, big-number, chat, comparison, desk, line-chart, title-card |
 | variety | Hero layout used in the video | PASS | line-chart |
 | variety | Script structure not reused within 14 days | PASS | structure: big-number → big-number → line-chart → comparison → big-number |
 
@@ -126,8 +126,8 @@
 
 | Scene | Start (s) | End (s) |
 |---|---|---|
-| hook | 0.00 | 3.38 |
-| monthly | 3.38 | 8.20 |
-| growth | 8.20 | 21.48 |
-| compare | 21.48 | 27.50 |
-| takeaway | 27.50 | 35.32 |
+| hook | 0.00 | 4.58 |
+| monthly | 4.58 | 10.10 |
+| growth | 10.10 | 25.96 |
+| compare | 25.96 | 33.16 |
+| takeaway | 33.16 | 42.69 |

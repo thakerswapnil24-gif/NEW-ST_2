@@ -1,11 +1,10 @@
-# QA: 2026-12-30-month-end-close-2
+# QA: 2027-01-03-month-end-close-2
 
 **Status: PASS**
 
 ## Warnings (do not fail the build)
 
-- **Lines read as written**: [chat] Kavita, we are closing the books. (83% match); [crash] No, no, no. (33% match); [crash] Ravi! (0% match)
-- **Words heard as written**: captions use the script word; check the recording: “Kavita,” heard as “Avita,” at 5.0s; “no,” heard as “yo,” at 9.5s; “no.” heard as “yo,” at 9.9s; “Ravi!” heard as “Revi,” at 14.8s
+- **Lines read as written**: [crash] I didn't save. (67% match)
 - **Real voice recording**: voice file is the synthetic TEST voice; replace with your recording before upload
 - **Background music from music/**: no track tagged 'playful' in music/ — rendered without music
 
@@ -18,16 +17,15 @@
 | figures | Returns labelled as an assumption on screen | PASS | every scene showing a return-based value carries the label |
 | figures | Numbers in narration and captions match computed values | PASS | 0 numbers checked, 0 failed |
 | voice | No script lines skipped | PASS | all lines read |
-| voice | Lines read as written | WARN | [chat] Kavita, we are closing the books. (83% match); [crash] No, no, no. (33% match); [crash] Ravi! (0% match) |
+| voice | Lines read as written | WARN | [crash] I didn't save. (67% match) |
 | voice | Every scene found in the recording | PASS | ok |
-| voice | Words heard as written | WARN | captions use the script word; check the recording: “Kavita,” heard as “Avita,” at 5.0s; “no,” heard as “yo,” at 9.5s; “no.” heard as “yo,” at 9.9s; “Ravi!” heard as “Revi,” at 14.8s |
 | captions | Max 2 lines per caption | PASS | 29 cues |
 | captions | Caption spelling (script-verified words) | PASS | every caption word comes from the approved script |
 | video | Resolution | PASS | 1080×1920 |
 | video | Frame rate | PASS | 30.00 fps |
-| video | Duration | PASS | 50.9 s (allowed 45–60 s) |
-| audio | Integrated loudness -14 LUFS (±1) | PASS | -14.1 LUFS |
-| audio | True peak ≤ -1 dBTP | PASS | -4.1 dBTP |
+| video | Duration | PASS | 55.4 s (allowed 45–60 s) |
+| audio | Integrated loudness -14 LUFS (±1) | PASS | -14.0 LUFS |
+| audio | True peak ≤ -1 dBTP | PASS | -4.8 dBTP |
 | rules | No government topics (tax, budget, RBI, regulation) | PASS | none found |
 | rules | No buy/sell calls | PASS | none found |
 | rules | Disclaimer on screen | PASS | Educational only. Not investment advice. |
@@ -45,7 +43,7 @@
 | variety | At least 4 layouts available | PASS | bar-chart, big-number, chat, comparison, desk, line-chart, title-card |
 | variety | Hero layout used in the video | PASS | chat |
 | variety | Script structure not reused within 14 days | PASS | structure: title-card → chat → desk → title-card |
-| variety | Hero layout rotates | PASS | previous short: desk (2026-12-28-month-end-close-1) |
+| variety | Hero layout rotates | PASS | previous short: desk (2027-01-03-month-end-close-1) |
 
 ## On-screen figures vs re-computed
 
@@ -70,13 +68,13 @@
 | open | Day two. | 100% | ok |
 | open | The file has opened. | 100% | ok |
 | open | Mostly. | 100% | ok |
-| chat | Kavita, we are closing the books. | 83% | changed |
+| chat | Kavita, we are closing the books. | 100% | ok |
 | crash | No. | 100% | ok |
-| crash | No, no, no. | 33% | changed |
-| crash | I didn't save. | 100% | ok |
+| crash | No, no, no. | 100% | ok |
+| crash | I didn't save. | 67% | changed |
 | crash | Please. | 100% | ok |
 | crash | Just respond. | 100% | ok |
-| crash | Ravi! | 0% | changed |
+| crash | Ravi! | 100% | ok |
 | end | Sab theek hai. | 100% | ok |
 | end | Mostly. | 100% | ok |
 
@@ -84,7 +82,7 @@
 
 | Scene | Start (s) | End (s) |
 |---|---|---|
-| open | 0.00 | 5.04 |
-| chat | 5.04 | 30.25 |
-| crash | 30.25 | 47.47 |
-| end | 47.47 | 50.94 |
+| open | 0.00 | 5.32 |
+| chat | 5.32 | 34.28 |
+| crash | 34.28 | 51.80 |
+| end | 51.80 | 55.37 |

@@ -2,10 +2,15 @@ PY ?= python3
 EP ?= episodes/2026-12-22-200-a-day-20-years
 VOICE ?= norman-medium
 
-.PHONY: setup test preview test-voice episode sample comedy-batch batch skills
+.PHONY: tts-setup setup test preview test-voice episode sample comedy-batch batch skills
 
 setup:            ## install Python deps (needs ffmpeg + cairo installed on the system)
 	$(PY) -m pip install -r requirements.txt
+
+tts-setup:        ## Indian-English TTS (Kokoro) in its own Python 3.12 venv, CPU-only torch
+	uv venv -q -p python3.12 .cache/venv-tts
+	VIRTUAL_ENV=.cache/venv-tts uv pip install -q "torch==2.11.0+cpu" "torchaudio==2.11.1+cpu" --index-url https://download.pytorch.org/whl/cpu
+	VIRTUAL_ENV=.cache/venv-tts uv pip install -q -r requirements-tts.txt
 
 skills:           ## install the yt-* skills and voice.md into ~/.claude (cloud home is wiped per session)
 	mkdir -p $(HOME)/.claude/skills $(HOME)/.claude/youtube

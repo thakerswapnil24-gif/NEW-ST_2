@@ -24,7 +24,7 @@ def main():
     a = ap.parse_args()
     if a.list or not a.folder:
         for k, v in tts.VOICES.items():
-            print(f"{k:15} {v['gender']:7} {v['license']}")
+            print(f"{k:15} {v['gender']:7} {v['accent']:7} {v['license']}")
         return
     folder = Path(a.folder)
     ep = script.load(folder)
