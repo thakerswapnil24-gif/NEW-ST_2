@@ -155,7 +155,7 @@ file bhejo."; "Chaaron print karke lao."; "Attendance optional, par track hogi."
 | Mehta: "…cost centre…" | fixed: heard "cost center" |
 | Kavita: "Fun Friday mandatory hai" | fixed: was heard as "May 3", now "mandatory" |
 | Bunty: "Save pe Yes daba deta hai" | fixed: was heard as "safe" |
-| Mehta: "Badhiya!" | *listen*: the ढ़ comes out close to "bar-hiya" |
+| Mehta: "Badhiya!" | fixed: it was split into two syllables, "bar-hiya" (an r, then a separate h). It is now one word with the flapped, breathy ढ़ and the stress on "hi" (phoneme fix in the voice worker). Whisper writes it "barhiya", a common Roman spelling of the same sound. *Listen to confirm* |
 | Priya: "Sab theek hai" | *listen*: the stand-in voice softens ठ to "deek". Your recording replaces it |
 | Priya: "…window ka cross hai" | *listen*: the stand-in voice ends "window" like "windu". Your recording replaces it |
 
