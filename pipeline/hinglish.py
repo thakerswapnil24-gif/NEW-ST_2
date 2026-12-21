@@ -2,10 +2,10 @@
 
 * Scripts and subtitles stay in Roman script, as Hinglish Shorts are usually captioned.
 * For TTS, Hindi words are swapped for Devanagari from LEXICON (plus the series'
-  `hinglish_words`), so Kokoro's Hindi G2P says them as Hindi; words not in the
-  lexicon are read as English. Romanised Hindi read as English sounds wrong
-  ("tha" becomes "thaa" with an English th), so a missing word matters: QA lists
-  every word read as English so you can spot one.
+  `hinglish_words`), so Kokoro's Hindi G2P says them as Hindi; English words get
+  an Indian-English Devanagari spelling from EN_IN ("cabin" -> केबिन). A word in
+  neither is read with British English rules and sounds off, so QA lists them.
+  Check new lines by ear with tools/listen_check.py.
 * Matching speech to script uses fold(): Hinglish has no fixed spelling
   (woh/wo, theek/thik, nahi/nahin), so both sides are reduced to a rough
   consonant skeleton before comparing.
@@ -84,6 +84,44 @@ LEXICON = {
 }
 # keys with "_" are alternative spellings that clash with English; kept for reference only
 LEXICON = {k: v for k, v in LEXICON.items() if not k.endswith("_")}
+# Kokoro drops or garbles the Urdu sounds x (ख़) and ɣ (ग़): "ख़ुद" was heard as "ud"/"hood",
+# "खुद" as "khud" (listen check, 21 Dec 2026). Most speakers merge them anyway.
+LEXICON = {k: v.replace("ख़", "ख").replace("ख\u093c", "ख").replace("ग़", "ग").replace("ग\u093c", "ग")
+           for k, v in LEXICON.items()}
+
+# English words as Indians say them, in Devanagari. Left in Latin, Kokoro's Hindi
+# pipeline reads English with British rules: "cabin" -> "ka-bin", "restart" -> "ristaat",
+# "window" -> "vindu", no r in "centre" (listen check, 21 Dec 2026). The Devanagari
+# spellings were heard as intended.
+EN_IN = {
+    # office and work
+    "office": "ऑफ़िस", "cabin": "केबिन", "meeting": "मीटिंग", "meetings": "मीटिंग्स", "call": "कॉल",
+    "boss": "बॉस", "manager": "मैनेजर", "team": "टीम", "sir": "सर", "madam": "मैडम", "client": "क्लाइंट",
+    "project": "प्रोजेक्ट", "report": "रिपोर्ट", "deadline": "डेडलाइन", "ticket": "टिकट",
+    "file": "फ़ाइल", "files": "फ़ाइल्स", "folder": "फ़ोल्डर", "backup": "बैकअप", "laptop": "लैपटॉप",
+    "system": "सिस्टम", "email": "ईमेल", "excel": "एक्सेल", "sheet": "शीट", "data": "डेटा",
+    "button": "बटन", "window": "विंडो", "cross": "क्रॉस", "click": "क्लिक", "print": "प्रिंट",
+    "save": "सेव", "restart": "रीस्टार्ट", "automate": "ऑटोमेट", "automation": "ऑटोमेशन",
+    "check": "चेक", "share": "शेयर", "send": "सेंड", "feedback": "फ़ीडबैक", "update": "अपडेट",
+    "numbers": "नंबर्स", "number": "नंबर", "books": "बुक्स", "close": "क्लोज़", "closing": "क्लोज़िंग",
+    "month": "मंथ", "end": "एंड", "plan": "प्लान", "cost": "कॉस्ट", "centre": "सेंटर", "center": "सेंटर",
+    "salary": "सैलरी", "bonus": "बोनस", "leave": "लीव", "appraisal": "अप्रेज़ल", "intern": "इंटर्न",
+    "coffee": "कॉफ़ी", "machine": "मशीन", "lunch": "लंच", "breakfast": "ब्रेकफ़ास्ट", "time": "टाइम",
+    "attendance": "अटेंडेंस", "reminder": "रिमाइंडर", "ceremony": "सेरेमनी", "friday": "फ़्राइडे",
+    "fun": "फ़न", "mandatory": "मैन्डेट्री", "optional": "ऑप्शनल", "track": "ट्रैक", "raise": "रेज़",
+    "folder_": "", "ai": "एआई", "genius": "जीनियस", "celebrate": "सेलिब्रेट", "party": "पार्टी",
+    # talk
+    "okay": "ओके", "ok": "ओके", "please": "प्लीज़", "sorry": "सॉरी", "thank": "थैंक", "thanks": "थैंक्स",
+    "yes": "यस", "hello": "हेलो", "chill": "चिल", "quick": "क्विक", "promise": "प्रॉमिस",
+    "perfect": "परफ़ेक्ट", "excellent": "एक्सीलेंट", "urgent": "अर्जेंट", "almost": "ऑलमोस्ट",
+    "real": "रियल", "final": "फ़ाइनल", "directionally": "डायरेक्शनली", "respond": "रिस्पॉन्ड",
+    "responding": "रिस्पॉन्डिंग", "use": "यूज़", "this": "दिस", "minute": "मिनट", "minutes": "मिनट्स",
+    "five": "फ़ाइव", "ten": "टेन", "twenty": "ट्वेंटी", "fifty": "फ़िफ़्टी", "x": "एक्स",
+    # the spreadsheet's software English
+    "not": "नॉट", "i": "आई", "heard": "हर्ड", "you": "यू", "am": "ऐम", "choosing": "चूज़िंग",
+    "to": "टू", "would": "वुड", "like": "लाइक",
+}
+EN_IN = {k: v for k, v in EN_IN.items() if v}
 
 WORD_RE = re.compile(r"[A-Za-z]+(?:'[A-Za-z]+)?")
 
@@ -98,13 +136,18 @@ def lexicon(series: dict | None) -> dict:
 
 
 def to_tts(text: str, lex: dict) -> str:
-    """Hindi words to Devanagari; English words untouched."""
-    return WORD_RE.sub(lambda m: lex.get(m.group(0).lower(), m.group(0)), text)
+    """Hindi words to Devanagari; English words to their Indian-English Devanagari spelling
+    (EN_IN); anything else is left as written (read with British English rules)."""
+    def sub(m):
+        w = m.group(0).lower()
+        return lex.get(w) or EN_IN.get(w) or m.group(0)
+    return WORD_RE.sub(sub, text)
 
 
 def english_words(text: str, lex: dict) -> list[str]:
-    """Words the TTS will read with English rules (for the QA check list)."""
-    return [w for w in WORD_RE.findall(text) if w.lower() not in lex]
+    """Words with no pronunciation entry: the TTS reads them with British English rules
+    (for the QA check list; add an Indian spelling to the series' hinglish_words)."""
+    return [w for w in WORD_RE.findall(text) if w.lower() not in lex and w.lower() not in EN_IN]
 
 
 def hindi_words(text: str, lex: dict) -> list[str]:

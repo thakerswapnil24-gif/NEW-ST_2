@@ -70,6 +70,34 @@ def whisper_lang(ep) -> str:
     return "hi" if hinglish.is_hinglish(ep.series) else "en"
 
 
+def speech_bounds(wav: Path, s: float, e: float, frag: float = 0.3) -> tuple[float, float]:
+    """Tighten [s, e] to this line's speech. Whisper's word times stretch across pauses, so a
+    cut can begin with the tail of the previous line, then silence, then the line itself
+    (or end with the start of the next). Short speech fragments cut off by silence at either
+    end are dropped; pauses inside the line are kept."""
+    p = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(wav), "-af",
+                        f"atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS,silencedetect=n=-40dB:d=0.25",
+                        "-f", "null", "-"], capture_output=True, text=True).stderr
+    starts = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", p)]
+    ends = [float(x) for x in re.findall(r"silence_end: (-?[\d.]+)", p)]
+    dur = e - s
+    sil = [(max(0.0, a), ends[k] if k < len(ends) else dur) for k, a in enumerate(starts)]
+    speech, t = [], 0.0
+    for a, b in sil:
+        if a > t:
+            speech.append([t, a])
+        t = b
+    if t < dur:
+        speech.append([t, dur])
+    while len(speech) > 1 and speech[0][1] - speech[0][0] < frag:
+        speech.pop(0)
+    while len(speech) > 1 and speech[-1][1] - speech[-1][0] < frag:
+        speech.pop()
+    if not speech:
+        return s, e
+    return s + max(0.0, speech[0][0] - 0.05), s + min(dur, speech[-1][1] + 0.1)
+
+
 def my_lines(ep) -> list[dict]:
     chars = ep.series["characters"]
     return [l for l in ep.lines if chars[l["speaker"]]["voice"] == "me"]
@@ -94,6 +122,7 @@ def cut_my_lines(ep, recording: Path, work: Path) -> tuple[dict[int, Path], dict
             continue
         s = max(0.0, min(a for a, _ in times) - 0.08)
         e = max(b for _, b in times) + 0.15
+        s, e = speech_bounds(clean, s, e)
         clip = work / f"line_{li:03d}.wav"
         # word timings can run into the pause after a line: trim silence at both ends
         trim = "silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.05"

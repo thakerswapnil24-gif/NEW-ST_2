@@ -107,8 +107,11 @@ def test_dialogue_script_parsing():
 def test_hinglish_tts_and_fold():
     from pipeline import hinglish
     lex = hinglish.LEXICON
-    assert hinglish.to_tts("Sir, fifty minutes ho gaye.", lex) == "Sir, fifty minutes हो गए."
-    assert hinglish.english_words("Maine save nahi kiya.", lex) == ["save"]
+    # Hindi from the lexicon, English in its Indian spelling (British rules said "ka-bin")
+    assert hinglish.to_tts("Sir, fifty minute ho gaye.", lex) == "सर, फ़िफ़्टी मिनट हो गए."
+    assert hinglish.to_tts("Zara cabin mein aana.", lex) == "ज़रा केबिन में आना."
+    assert "ख़" not in hinglish.to_tts("Khud ko restart karke dekha?", lex)   # voice drops ख़
+    assert hinglish.english_words("Maine save nahi kiya, xyzzy.", lex) == ["xyzzy"]
     # Hinglish has no fixed spelling; Whisper may also write Devanagari
     for a, b in [("woh", "wo"), ("theek", "thik"), ("nahin", "नहीं"), ("mein", "में"), ("maine", "मैंने"),
                  ("chahiye", "चाहिए"), ("button", "बटन"), ("fifty", "फिफ्टी")]:
@@ -181,3 +184,15 @@ def test_number_words_for_indian_tts():
     assert number_words(speakable("76%")) == "seventy six percent"
     assert number_words(speakable("₹1,49,905")) == "one lakh forty nine thousand nine hundred five rupees"
     assert number_words("2,50,00,000") == "two crore fifty lakh"
+
+
+def test_speech_bounds_drops_bleed_from_neighbouring_lines(tmp_path):
+    """A cut that starts with the tail of the previous line, then silence, then the line."""
+    import subprocess
+    from pipeline.dialogue import speech_bounds
+    wav = tmp_path / "t.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                    "aevalsrc='if(lt(t,0.15)+between(t,1.15,1.75)+between(t,2.0,2.6),0.5*sin(2*PI*440*t),0)':d=3.4:s=48000",
+                    str(wav)], check=True)
+    s, e = speech_bounds(wav, 0.0, 3.4)
+    assert 1.05 <= s <= 1.15 and 2.6 <= e <= 2.75, (s, e)     # tail dropped; inner pause kept

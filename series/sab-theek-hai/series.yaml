@@ -74,7 +74,7 @@ characters:
     label: SHEET
     name: "FINAL_FINAL_REAL.xlsx"
     role: A spreadsheet with feelings
-    voice: {model: in-female-1, pitch: -4, pace: 1.15}
+    voice: {model: in-female-1, pitch: -4, pace: 0.95}   # low and quick (CHARACTERS.md)
     mood: nervous
     idle_pose: rest
     look: {kind: spreadsheet, shirt: "#1E7B45"}

@@ -4,8 +4,7 @@
 
 ## Warnings (do not fail the build)
 
-- **Lines read as written**: [open] Aaj deadline hai. (67% match); [end] Sab theek hai. (67% match)
-- **Words heard as written**: captions use the script word; check the recording: “deadline” heard as “didlain” at 0.8s; “theek” heard as “dikh” at 22.7s
+- **Lines read as written**: [open] Aaj deadline hai. (67% match)
 - **Real voice recording**: voice file is the synthetic TEST voice; replace with your recording before upload
 - **Background music from music/**: no track tagged 'playful' in music/ — rendered without music
 
@@ -18,23 +17,22 @@
 | figures | Returns labelled as an assumption on screen | PASS | every scene showing a return-based value carries the label |
 | figures | Numbers in narration and captions match computed values | PASS | 0 numbers checked, 0 failed |
 | voice | No script lines skipped | PASS | all lines read |
-| voice | Lines read as written | WARN | [open] Aaj deadline hai. (67% match); [end] Sab theek hai. (67% match) |
+| voice | Lines read as written | WARN | [open] Aaj deadline hai. (67% match) |
 | voice | Every scene found in the recording | PASS | ok |
-| voice | Words heard as written | WARN | captions use the script word; check the recording: “deadline” heard as “didlain” at 0.8s; “theek” heard as “dikh” at 22.7s |
-| captions | Max 2 lines per caption | PASS | 29 cues |
+| captions | Max 2 lines per caption | PASS | 28 cues |
 | captions | Caption spelling (script-verified words) | PASS | every caption word comes from the approved script |
 | video | Resolution | PASS | 1080×1920 |
 | video | Frame rate | PASS | 30.00 fps |
-| video | Duration | PASS | 58.8 s (allowed 45–60 s) |
+| video | Duration | PASS | 54.3 s (allowed 45–60 s) |
 | audio | Integrated loudness -14 LUFS (±1) | PASS | -14.0 LUFS |
-| audio | True peak ≤ -1 dBTP | PASS | -3.8 dBTP |
+| audio | True peak ≤ -1 dBTP | PASS | -4.5 dBTP |
 | rules | No government topics (tax, budget, RBI, regulation) | PASS | none found |
 | rules | No buy/sell calls | PASS | none found |
 | rules | Disclaimer on screen | PASS | Educational only. Not investment advice. |
 | rules | Disclaimer in description | PASS |  |
 | rules | AI-voiced characters flagged (voice: ai) | PASS | AI voices: Bunty, Mehta Sir, Restart Ravi |
 | rules | Fictional-characters note in description | PASS | Characters, company and events are fictional. |
-| voice | Hinglish TTS: words read as English | PASS | check none of these is a Hindi word (add it to hinglish_words): ai, backup, books, button, celebrate, check, close, deadline, excellent, file, five, folder, genius, meeting, minute, numbers, quick, raise, restart, save, sir, ten, ticket, urgent, yes |
+| voice | Hinglish TTS: every word has a pronunciation | PASS | all words covered |
 | rules | AI voice only for Shorts | PASS | short |
 | rules | AI voice disclosed in description | PASS |  |
 | voice | Real voice recording | WARN | voice file is the synthetic TEST voice; replace with your recording before upload |
@@ -76,14 +74,14 @@
 | rescue | Bunty, tum genius ho! | 100% | ok |
 | rescue | Nahi, sir. | 100% | ok |
 | end | Books close ho gayi. | 100% | ok |
-| end | Sab theek hai. | 67% | changed |
+| end | Sab theek hai. | 100% | ok |
 
 ## Scene timing
 
 | Scene | Start (s) | End (s) |
 |---|---|---|
-| open | 0.00 | 3.60 |
-| it | 3.60 | 27.19 |
-| ping | 27.19 | 35.19 |
-| rescue | 35.19 | 54.83 |
-| end | 54.83 | 58.84 |
+| open | 0.00 | 3.77 |
+| it | 3.77 | 23.51 |
+| ping | 23.51 | 31.76 |
+| rescue | 31.76 | 50.36 |
+| end | 50.36 | 54.34 |

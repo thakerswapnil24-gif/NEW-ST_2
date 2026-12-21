@@ -4,8 +4,8 @@
 
 ## Warnings (do not fail the build)
 
-- **Lines read as written**: [automation] yeh toh window ka cross hai. (83% match)
-- **Words heard as written**: captions use the script word; check the recording: “window” heard as “Vindu” at 17.9s
+- **Lines read as written**: [meeting] Sir, fifty minute ho gaye. (80% match)
+- **Words heard as written**: captions use the script word; check the recording: “minute” heard as “minuht” at 7.3s
 - **Real voice recording**: voice file is the synthetic TEST voice; replace with your recording before upload
 - **Background music from music/**: no track tagged 'playful' in music/ — rendered without music
 
@@ -18,23 +18,23 @@
 | figures | Returns labelled as an assumption on screen | PASS | every scene showing a return-based value carries the label |
 | figures | Numbers in narration and captions match computed values | PASS | 0 numbers checked, 0 failed |
 | voice | No script lines skipped | PASS | all lines read |
-| voice | Lines read as written | WARN | [automation] yeh toh window ka cross hai. (83% match) |
+| voice | Lines read as written | WARN | [meeting] Sir, fifty minute ho gaye. (80% match) |
 | voice | Every scene found in the recording | PASS | ok |
-| voice | Words heard as written | WARN | captions use the script word; check the recording: “window” heard as “Vindu” at 17.9s |
+| voice | Words heard as written | WARN | captions use the script word; check the recording: “minute” heard as “minuht” at 7.3s |
 | captions | Max 2 lines per caption | PASS | 25 cues |
 | captions | Caption spelling (script-verified words) | PASS | every caption word comes from the approved script |
 | video | Resolution | PASS | 1080×1920 |
 | video | Frame rate | PASS | 30.00 fps |
-| video | Duration | PASS | 54.4 s (allowed 45–60 s) |
-| audio | Integrated loudness -14 LUFS (±1) | PASS | -14.1 LUFS |
-| audio | True peak ≤ -1 dBTP | PASS | -4.5 dBTP |
+| video | Duration | PASS | 54.7 s (allowed 45–60 s) |
+| audio | Integrated loudness -14 LUFS (±1) | PASS | -14.0 LUFS |
+| audio | True peak ≤ -1 dBTP | PASS | -4.6 dBTP |
 | rules | No government topics (tax, budget, RBI, regulation) | PASS | none found |
 | rules | No buy/sell calls | PASS | none found |
 | rules | Disclaimer on screen | PASS | Educational only. Not investment advice. |
 | rules | Disclaimer in description | PASS |  |
 | rules | AI-voiced characters flagged (voice: ai) | PASS | AI voices: Bunty, Mehta Sir |
 | rules | Fictional-characters note in description | PASS | Characters, company and events are fictional. |
-| voice | Hinglish TTS: words read as English | PASS | check none of these is a Hindi word (add it to hinglish_words): automate, button, cabin, centre, chill, click, close, coffee, cost, cross, directionally, end, fifty, five, lunch, machine, meeting, minute, month, plan, promise, quick, sir, time, window |
+| voice | Hinglish TTS: every word has a pronunciation | PASS | all words covered |
 | rules | AI voice only for Shorts | PASS | short |
 | rules | AI voice disclosed in description | PASS |  |
 | voice | Real voice recording | WARN | voice file is the synthetic TEST voice; replace with your recording before upload |
@@ -73,12 +73,12 @@
 |---|---|---|---|
 | open | Month-end ka pehla din. | 100% | ok |
 | open | Iss baar sab plan ke hisaab se hoga. | 100% | ok |
-| meeting | Sir, fifty minute ho gaye. | 100% | ok |
+| meeting | Sir, fifty minute ho gaye. | 80% | changed |
 | meeting | Aur lunch time bhi nikal gaya. | 100% | ok |
 | automation | Achha? | 100% | ok |
 | automation | Dikhao. | 100% | ok |
 | automation | Bunty... | 100% | ok |
-| automation | yeh toh window ka cross hai. | 83% | changed |
+| automation | yeh toh window ka cross hai. | 100% | ok |
 | end | Pehla din. | 100% | ok |
 | end | Sab theek hai. | 100% | ok |
 
@@ -86,7 +86,7 @@
 
 | Scene | Start (s) | End (s) |
 |---|---|---|
-| open | 0.00 | 5.26 |
-| meeting | 5.26 | 32.17 |
-| automation | 32.17 | 50.89 |
-| end | 50.89 | 54.42 |
+| open | 0.00 | 5.29 |
+| meeting | 5.29 | 32.48 |
+| automation | 32.48 | 51.18 |
+| end | 51.18 | 54.71 |

@@ -213,8 +213,9 @@ def check_rules(r: Report, ep, pack: dict, log: dict, brand: dict, thumbs: list[
             ai_lines = [l["text"] for l in ep.lines if ep.series["characters"][l["speaker"]]["voice"] != "me"
                         or log.get("test_voice")]
             eng = sorted({w.lower() for t in ai_lines for w in hinglish.english_words(t, lex)})
-            r.add("voice", "Hinglish TTS: words read as English", True,
-                  "check none of these is a Hindi word (add it to hinglish_words): " + ", ".join(eng))
+            r.add("voice", "Hinglish TTS: every word has a pronunciation", True if not eng else None,
+                  "all words covered" if not eng else
+                  "read with British English rules, add a spelling to hinglish_words: " + ", ".join(eng))
     if meta["voice"] == "ai":
         r.add("rules", "AI voice only for Shorts", meta["format"] == "short", meta["format"])
         r.add("rules", "AI voice disclosed in description",

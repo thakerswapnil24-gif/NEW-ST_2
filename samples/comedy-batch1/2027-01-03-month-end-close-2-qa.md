@@ -18,20 +18,20 @@
 | voice | No script lines skipped | PASS | all lines read |
 | voice | Lines read as written | PASS | all lines match |
 | voice | Every scene found in the recording | PASS | ok |
-| captions | Max 2 lines per caption | PASS | 29 cues |
+| captions | Max 2 lines per caption | PASS | 27 cues |
 | captions | Caption spelling (script-verified words) | PASS | every caption word comes from the approved script |
 | video | Resolution | PASS | 1080×1920 |
 | video | Frame rate | PASS | 30.00 fps |
-| video | Duration | PASS | 59.3 s (allowed 45–60 s) |
-| audio | Integrated loudness -14 LUFS (±1) | PASS | -14.0 LUFS |
-| audio | True peak ≤ -1 dBTP | PASS | -4.7 dBTP |
+| video | Duration | PASS | 56.9 s (allowed 45–60 s) |
+| audio | Integrated loudness -14 LUFS (±1) | PASS | -14.1 LUFS |
+| audio | True peak ≤ -1 dBTP | PASS | -4.6 dBTP |
 | rules | No government topics (tax, budget, RBI, regulation) | PASS | none found |
 | rules | No buy/sell calls | PASS | none found |
 | rules | Disclaimer on screen | PASS | Educational only. Not investment advice. |
 | rules | Disclaimer in description | PASS |  |
 | rules | AI-voiced characters flagged (voice: ai) | PASS | AI voices: Bunty, FINAL_FINAL_REAL.xlsx, Kavita (HR), Mehta Sir |
 | rules | Fictional-characters note in description | PASS | Characters, company and events are fictional. |
-| voice | Hinglish TTS: words read as English | PASS | check none of these is a Hindi word (add it to hinglish_words): almost, am, attendance, books, cabin, ceremony, choosing, close, closing, feedback, file, files, final, friday, fun, heard, i, like, mandatory, minute, not, optional, perfect, please, print, real, reminder, respond, responding, save, send, sir, sorry, team, this, to, track, twenty, use, would, you |
+| voice | Hinglish TTS: every word has a pronunciation | PASS | all words covered |
 | rules | AI voice only for Shorts | PASS | short |
 | rules | AI voice disclosed in description | PASS |  |
 | voice | Real voice recording | WARN | voice file is the synthetic TEST voice; replace with your recording before upload |
@@ -71,8 +71,6 @@
 | crash | Nahi... | 100% | ok |
 | crash | nahi nahi nahi! | 100% | ok |
 | crash | Maine save hi nahi kiya! | 100% | ok |
-| crash | Please... | 100% | ok |
-| crash | bas ek baar respond kar de. | 100% | ok |
 | crash | Ravi! | 100% | ok |
 | end | Sab theek hai. | 100% | ok |
 | end | Almost. | 100% | ok |
@@ -81,7 +79,7 @@
 
 | Scene | Start (s) | End (s) |
 |---|---|---|
-| open | 0.00 | 4.48 |
-| chat | 4.48 | 37.57 |
-| crash | 37.57 | 56.22 |
-| end | 56.22 | 59.35 |
+| open | 0.00 | 4.65 |
+| chat | 4.65 | 37.89 |
+| crash | 37.89 | 53.78 |
+| end | 53.78 | 56.95 |

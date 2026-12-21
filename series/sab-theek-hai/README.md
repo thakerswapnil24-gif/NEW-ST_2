@@ -32,6 +32,10 @@ Dialogue is Hinglish in **Roman script**, like popular Hindi office-comedy Short
 written. Hindi words are spoken as Hindi because the TTS reads them from a Devanagari lexicon
 (`pipeline/hinglish.py`, plus `hinglish_words` in `series.yaml` for names and new words); any word not in
 it is read as English, and `qa.md` lists those words per episode so a missed Hindi word is easy to spot.
+English words are voiced from Indian-English spellings (`EN_IN` in the same file: cabin → केबिन), because
+Kokoro otherwise reads English with British rules ("ka-bin", "ristaat"). **Check by ear** after any script
+change: `python3 tools/listen_check.py episodes/<folder>` voices every line, transcribes it back and lists
+words that were not heard as written.
 Spell Hindi the common way (`hai, nahi, woh, toh, mein`); avoid Hindi words that are also English words
 (`the, to, do, me, is, use`): write `toh`, `mein`.
 

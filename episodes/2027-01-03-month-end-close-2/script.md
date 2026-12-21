@@ -63,20 +63,19 @@ scenes:
 PRIYA (happy, med): Doosra din. File khul gayi... sirf twenty minute mein.
 
 [[scene: chat]]
-MEHTA: Team, final file bhejo please.
+MEHTA: Team, final file bhejo.
 BUNTY: Bhej di, sir.
 BUNTY: Sorry sir, woh final final thi.
 BUNTY (react:shocked): Yeh wali final final real hai.
 BUNTY: Aur yeh FINAL_FINAL_REAL_USE_THIS.
-MEHTA: Chaar final files?! Chaaron print karke cabin mein lao.
-KAVITA (react:deadpan): Reminder! Fun Friday mandatory hai. Attendance optional hai, par track hogi.
+MEHTA: Chaar final files?! Chaaron print karke lao.
+KAVITA (react:deadpan): Reminder! Fun Friday mandatory hai. Attendance optional, par track hogi.
 PRIYA (deadpan): Kavita, hum books close kar rahe hain.
 KAVITA (react:deadpan): Perfect! Closing ceremony karenge. Attendance lagegi.
 
 [[scene: crash]]
 SHEET (nervous): Not responding.
 PRIYA (shocked, close): Nahi... nahi nahi nahi! Maine save hi nahi kiya!
-PRIYA (sad): Please... bas ek baar respond kar de.
 SHEET (smug, close, react:shocked): I heard you. I am choosing not to respond.
 [beat]
 SHEET (happy): Would you like to send feedback?

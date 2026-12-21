@@ -60,13 +60,13 @@ Dialogue as it appears in the subtitles. *Italics* show what is on screen. Lines
 
 **Scene: Finance Fam** — *Finance Fam group chat on Priya's phone*
 
-> **MEHTA:** Team, final file bhejo please.  
+> **MEHTA:** Team, final file bhejo.  
 > **BUNTY:** Bhej di, sir.  
 > **BUNTY:** Sorry sir, woh final final thi.  
 > **BUNTY:** Yeh wali final final real hai.  
 > **BUNTY:** Aur yeh FINAL_FINAL_REAL_USE_THIS.  
-> **MEHTA:** Chaar final files?! Chaaron print karke cabin mein lao.  
-> **KAVITA:** Reminder! Fun Friday mandatory hai. Attendance optional hai, par track hogi.  
+> **MEHTA:** Chaar final files?! Chaaron print karke lao.  
+> **KAVITA:** Reminder! Fun Friday mandatory hai. Attendance optional, par track hogi.  
 > **PRIYA:** Kavita, hum books close kar rahe hain.  
 > **KAVITA:** Perfect! Closing ceremony karenge. Attendance lagegi.  
 
@@ -74,7 +74,6 @@ Dialogue as it appears in the subtitles. *Italics* show what is on screen. Lines
 
 > **FINAL_FINAL_REAL.xlsx:** Not responding.  
 > **PRIYA:** Nahi... nahi nahi nahi! Maine save hi nahi kiya!  
-> **PRIYA:** Please... bas ek baar respond kar de.  
 > **FINAL_FINAL_REAL.xlsx:** I heard you. I am choosing not to respond.  
 > *(pause, reaction shot)*  
 > **FINAL_FINAL_REAL.xlsx:** Would you like to send feedback?  
@@ -130,35 +129,34 @@ Dialogue as it appears in the subtitles. *Italics* show what is on screen. Lines
 
 ---
 
-## Changes in this revision (Hindi, punctuation, delivery)
+## Pronunciation check (21 Dec 2026)
 
-Punctuation is delivery: `...` = a pause or trailing off, `!` = energy, `?!` = disbelief, `,` = a breath.
-The AI voices follow it, and it shows you how to read Priya's lines.
+**Method.** Every line was voiced, transcribed back with Whisper, and compared with the script
+(`tools/listen_check.py`); doubtful words were A/B-tested with spelling variants. Whisper mishearing a
+word suggests a viewer may too, but it is not proof, so please listen to the lines marked *listen*.
 
-| Part | Before | After | Why |
-|---|---|---|---|
-| 1 | Priya, cabin mein! Quick five-minute meeting. / Bas five minute. Promise. | **Priya, zara cabin mein aana. Quick five-minute meeting. Promise!** | a boss calling someone in ("cabin mein!" was clipped); his two lines merged so the promise lands right before the fifty-minute card |
-| 1 | Priya, cabin mein! Quick five-minute meeting. | **Priya, zara cabin mein aana. Ek quick five-minute meeting.** |  |
-| 1 | [beat 1.4: Fifty minutes baad...] | **[beat 1.4: Fifty minute baad...]** | Hindi keeps "minute" singular after a number (as in "five minute", "ten minute") |
-| 1 | Isiliye coffee machine ka alag cost centre banna chahiye. | **...aur isiliye coffee machine ka alag cost centre hona chahiye.** | the … shows he is mid-rant after the time skip |
-| 1 | Sir, fifty minutes ho gaye. | **Sir, fifty minute ho gaye.** | singular "minute" after a number |
-| 1 | Directionally, five hi hai. | **Directionally toh five hi hai.** | "toh" gives the excuse its spoken rhythm |
-| 1 | Aur lunch bhi ho gaya. | **Aur lunch time bhi nikal gaya.** | "nikal gaya" is how a missed time is said |
-| 1 | Badhiya. Toh lunch pe ek aur quick meeting karte hain. | **Badhiya! Toh lunch pe ek aur quick meeting kar lete hain.** | natural suggestion form ("let's just…") |
-| 1 | Didi, chill! Maine poora close automate kar diya! | **Didi, chill karo! Maine poora close automate kar diya hai!** | "chill karo" and "kar diya hai" are complete spoken forms |
-| 1 | Ek click. Sab close. | **Ek click, aur sab close.** | one breath, not two fragments |
-| 1 | Dikhao. | **Achha? Dikhao.** | a reaction before the request |
-| 1 | Yeh dekho. Laal wala. | **Yeh dekho. Yeh laal wala button.** | names the thing; the red X is on screen |
-| 1 | Bunty, yeh window ka X hai. | **Bunty... yeh toh window ka cross hai.** | Indian English calls the X a "cross"; "Bunty… yeh toh" carries the deadpan |
-| 2 | Doosra din. File khul gayi. Sirf twenty minute mein. | **Doosra din. File khul gayi... sirf twenty minute mein.** | pause before the sting |
-| 2 | Sorry, woh final final thi. | **Sorry sir, woh final final thi.** | Bunty always says "sir" to Mehta (character bible) |
-| 2 | Chaar final files? Chaaron print karke cabin mein lao. | **Chaar final files?! Chaaron print karke cabin mein lao.** | disbelief |
-| 2 | Attendance optional hai. Par track hogi. | **Attendance optional hai, par track hogi.** | one sentence with a turn, not two |
-| 2 | Nahi. Nahi nahi nahi. Maine save nahi kiya. | **Nahi... nahi nahi nahi! Maine save hi nahi kiya!** | panic: "hi" = "didn't even save"; exclamations for delivery |
-| 2 | Please. Bas ek baar respond kar de. | **Please... bas ek baar respond kar de.** | pleading pause |
-| 3 | Deadline ka din. Aur file gayab hai. | **Aaj deadline hai. Aur file gayab hai.** | more natural than "Deadline ka din" |
-| 3 | Sach bolun? Mann toh hai. | **Sach bolun? Mann toh bahut hai.** | stronger, more natural admission |
-| 3 | Priya, numbers ten minute mein. Urgent. | **Priya, ten minute mein numbers chahiye. Urgent!** | complete sentence; urgency |
-| 3 | Mera close button har baar Save pe Yes dabata hai. | **Mera close button har baar Save pe Yes daba deta hai.** | natural habitual form |
-| 3 | Excellent! Celebrate karne ke liye quick five-minute meeting? | **Excellent! Toh celebrate karne ke liye ek quick five-minute meeting?** | complete spoken form |
-| 3 | Books close. Sab theek hai. | **Books close ho gayi. Sab theek hai.** | complete sentence |
+**Cause found.** English words were read with British rules ("cabin" → "ka-bin", "restart" → "ristaat",
+"window" → "vindu", no *r* in "centre"). Every English word now has an Indian-English spelling in Devanagari
+for the voices (केबिन, रीस्टार्ट, विंडो, सेंटर, मैन्डेट्री…). Hindi ख़ was being dropped ("khud" → "ud"), so
+it is now voiced as ख.
+
+**Also fixed.**
+- Lines cut from Priya's recording no longer start with the tail of her previous line. "Ravi!" was 2.6 s; it is now 0.6 s.
+  This also applies to your real recording.
+- The spreadsheet's voice was slower than the bible's "low and quick". It is quicker now.
+
+**Lines changed to fit 60 s (Part 2).** Priya's "Please... bas ek baar respond kar de." is cut; "Team, final
+file bhejo."; "Chaaron print karke lao."; "Attendance optional, par track hogi."
+
+| Line | Status |
+|---|---|
+| Mehta: "Zara cabin mein aana" | fixed: heard "kebin" |
+| Ravi: "Restart karke dekha?" / "Khud ko restart…" | fixed: heard "restart", "khud" |
+| Mehta: "…cost centre…" | fixed: heard "cost center" |
+| Kavita: "Fun Friday mandatory hai" | fixed: was heard as "May 3", now "mandatory" |
+| Bunty: "Save pe Yes daba deta hai" | fixed: was heard as "safe" |
+| Mehta: "Badhiya!" | *listen*: the ढ़ comes out close to "bar-hiya" |
+| Priya: "Sab theek hai" | *listen*: the stand-in voice softens ठ to "deek". Your recording replaces it |
+| Priya: "…window ka cross hai" | *listen*: the stand-in voice ends "window" like "windu". Your recording replaces it |
+
+**For your recording:** say "cabin" as *kebin*, "theek" with a clear *ṭh*, and follow the punctuation (`...` pause, `!` energy).
