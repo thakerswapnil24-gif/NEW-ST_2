@@ -98,8 +98,31 @@ def test_dialogue_script_parsing():
     assert ep.is_dialogue and ep.lines[0]["speaker"] == "priya"
     assert ep.lines[1]["text"] == "Priya! Quick five-minute call?"
     beats = [l["pause_after"] for l in ep.lines if l["pause_after"]]
-    assert beats == [1.0, 0.8]
+    assert beats == [1.4, 0.8]
+    assert ep.lines[2]["beat_card"] == "Fifty minutes later..."
+    assert ep.lines[1]["tags"] == ["happy", "point"]        # MEHTA (happy, point): ...
     assert all(t.line >= 0 for t in ep.tokens)
+
+
+def test_toon_director_plan():
+    from pipeline.toon import director
+    ep = script.load(EP.parent / "2027-01-03-month-end-close-1")
+    chars = ep.series["characters"]
+    t, lines = 0.0, []
+    for l in ep.lines:
+        lines.append({**l, "start": t, "end": t + 2.0})
+        t += 2.4 + l["pause_after"]
+    cfg = ep.meta["scenes"]["automation"]
+    sl = [l for l in lines if l["scene"] == "automation"]
+    cast = director.blocking(cfg, sl, (610, 910))
+    plan = director.plan(cfg, sl, cast, chars)
+    assert plan["shots"][0]["kind"] == "wide"
+    beat = next(l for l in sl if l["pause_after"])
+    react = [s for s in plan["shots"] if abs(s["t"] - (beat["end"] + 0.15)) < 1e-6]
+    assert react and react[0]["who"] == "priya" and react[0]["kind"] == "close"
+    assert any(c["kind"] == "sting" for c in plan["sfx"])     # deadpan reaction gets the sting
+    with pytest.raises(ValueError):
+        director.parse_tags(["furious"])
 
 
 def test_readable_names_on_dark():

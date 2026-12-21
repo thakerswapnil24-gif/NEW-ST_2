@@ -13,7 +13,7 @@
 | Area | Check | Result | Detail |
 |---|---|---|---|
 | figures | Pipeline maths = independent re-computation | PASS | all scalar values agree |
-| figures | Every on-screen figure re-computed and matched | PASS | 5 items checked, 0 failed |
+| figures | Every on-screen figure re-computed and matched | PASS | 9 items checked, 0 failed |
 | figures | Returns labelled as an assumption on screen | PASS | every scene showing a return-based value carries the label |
 | figures | Numbers in narration and captions match computed values | PASS | 0 numbers checked, 0 failed |
 | voice | No script lines skipped | PASS | all lines read |
@@ -23,8 +23,8 @@
 | captions | Caption spelling (script-verified words) | PASS | every caption word comes from the approved script |
 | video | Resolution | PASS | 1080×1920 |
 | video | Frame rate | PASS | 30.00 fps |
-| video | Duration | PASS | 55.4 s (allowed 45–60 s) |
-| audio | Integrated loudness -14 LUFS (±1) | PASS | -14.0 LUFS |
+| video | Duration | PASS | 55.8 s (allowed 45–60 s) |
+| audio | Integrated loudness -14 LUFS (±1) | PASS | -14.1 LUFS |
 | audio | True peak ≤ -1 dBTP | PASS | -4.6 dBTP |
 | rules | No government topics (tax, budget, RBI, regulation) | PASS | none found |
 | rules | No buy/sell calls | PASS | none found |
@@ -40,18 +40,22 @@
 | thumbnail | Hook is 3–4 words (thumb_b.hook) | PASS | “Directionally, five minutes” = 3 words |
 | upload | Title ≤ 100 characters | PASS | 61: Month-End Close, Day One / Sab Theek Hai Pvt. Ltd. (Part 1/3) |
 | upload | Title ≤ 100 characters | PASS | 37: The Quick Five-Minute Call (Part 1/3) |
-| variety | At least 4 layouts available | PASS | bar-chart, big-number, chat, comparison, desk, line-chart, title-card |
-| variety | Hero layout used in the video | PASS | desk |
-| variety | Script structure not reused within 14 days | PASS | structure: title-card → desk → desk → title-card |
+| variety | At least 4 layouts available | PASS | bar-chart, big-number, chat, comparison, desk, line-chart, title-card, toon, toon-chat |
+| variety | Hero layout used in the video | PASS | toon |
+| variety | Script structure not reused within 14 days | PASS | structure: toon:office → toon:cabin → toon:pantry → toon:office |
 | variety | Hero layout rotates | PASS | previous short: line-chart (2026-12-22-200-a-day-20-years) |
 
 ## On-screen figures vs re-computed
 
 | Where | Fact | On screen | Re-computed | Result |
 |---|---|---|---|---|
-| open/kicker | part | 1 | 1.00 | PASS |
-| open/kicker | parts | 3 | 3.00 | PASS |
-| end/kicker | next_part | 2 | 2.00 | PASS |
+| open/title | part | 1 | 1.00 | PASS |
+| open/stamp_kicker | part | 1 | 1.00 | PASS |
+| open/stamp_kicker | parts | 3 | 3.00 | PASS |
+| call/title | part | 1 | 1.00 | PASS |
+| automation/title | part | 1 | 1.00 | PASS |
+| end/title | part | 1 | 1.00 | PASS |
+| end/end_kicker | next_part | 2 | 2.00 | PASS |
 | thumbnail/thumb.badge | part | 1 | 1.00 | PASS |
 | thumbnail/thumb.badge | parts | 3 | 3.00 | PASS |
 
@@ -81,6 +85,6 @@
 | Scene | Start (s) | End (s) |
 |---|---|---|
 | open | 0.00 | 5.40 |
-| call | 5.40 | 31.19 |
-| automation | 31.19 | 51.56 |
-| end | 51.56 | 55.37 |
+| call | 5.40 | 31.60 |
+| automation | 31.60 | 51.98 |
+| end | 51.98 | 55.79 |

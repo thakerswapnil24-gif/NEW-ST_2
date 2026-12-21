@@ -234,11 +234,16 @@ def check_rules(r: Report, ep, pack: dict, log: dict, brand: dict, thumbs: list[
               "typed digits: " + ", ".join(pack["literal_digits"]))
 
 
+def _sig(cfg: dict) -> str:
+    """A scene's structural identity: its layout, plus the set for illustrated scenes."""
+    return cfg["layout"] + (f":{cfg['set']}" if cfg.get("set") else "")
+
+
 def check_variety(r: Report, ep):
     meta = ep.meta
-    sig = [meta["scenes"][s]["layout"] for s in ep.scenes]
+    sig = [_sig(meta["scenes"][s]) for s in ep.scenes]
     r.add("variety", "At least 4 layouts available", len(REGISTRY) >= 4, ", ".join(sorted(REGISTRY)))
-    r.add("variety", "Hero layout used in the video", meta["layout"] in sig, meta["layout"])
+    r.add("variety", "Hero layout used in the video", meta["layout"] in [x.split(":")[0] for x in sig], meta["layout"])
     try:
         d0 = date.fromisoformat(ep.date)
     except ValueError:
@@ -259,7 +264,7 @@ def check_variety(r: Report, ep):
         if other.meta["format"] != meta["format"] or not (d0 - timedelta(days=14) <= od and (od, part_of(other)) < k0):
             continue
         prev_same.append(((od, part_of(other)), other))
-    same = [o.slug for _, o in prev_same if [o.meta["scenes"][s]["layout"] for s in o.scenes] == sig]
+    same = [o.slug for _, o in prev_same if [_sig(o.meta["scenes"][s]) for s in o.scenes] == sig]
     r.add("variety", "Script structure not reused within 14 days", not same,
           "structure: " + " → ".join(sig) + ("" if not same else f"; same as {', '.join(same)}"))
     if prev_same:

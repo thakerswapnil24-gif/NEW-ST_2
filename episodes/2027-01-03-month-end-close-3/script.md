@@ -5,7 +5,7 @@ series: sab-theek-hai
 batch: 1
 voice: ai
 pillar: office-comedy
-layout: desk
+layout: toon
 music_mood: playful
 title_options:
   - "Month-End Close, Deadline Day | Sab Theek Hai Pvt. Ltd. (Part {part}/{parts})"
@@ -24,61 +24,66 @@ thumbnail:
   cast: [ravi, priya]
   badge: "PART {part}/{parts}"
   hooks: ["Tried restarting yourself?", "The intern saved us"]
+overlay: {title: "Deadline day. The file is gone. 😱"}
 scenes:
   open:
-    layout: title-card
+    layout: toon
     heading: "Deadline day"
-    kicker: "PART {part} OF {parts}"
-    title: "MONTH-END CLOSE"
-    sub: "Deadline day. The file is gone."
+    set: office
+    cast: [priya]
+    stamp: {kicker: "PART {part} OF {parts}", title: "DEADLINE DAY", sub: "The file is gone 😱"}
   it:
-    layout: desk
+    layout: toon
     heading: "Restart Ravi"
+    set: it
     cast: [priya, ravi]
+    blocking: {priya: {x: 330}, ravi: {x: 760}}
   ping:
-    layout: chat
+    layout: toon-chat
     heading: "The ping"
     group: "Finance Fam"
     me: priya
+    set: office
   rescue:
-    layout: desk
+    layout: toon
     heading: "The rescue"
+    set: office
     cast: [bunty, priya, mehta]
   end:
-    layout: title-card
-    style: end
+    layout: toon
+    end: true
     heading: "Books closed"
-    title: "BOOKS CLOSED."
-    kicker: "SAB THEEK HAI"
-    sub: "See you next month."
+    set: cabin
+    cast: [priya, mehta]
+    stamp: {kicker: "SAB THEEK HAI", title: "BOOKS CLOSED.", sub: "See you next month 🎉"}
 ---
 
 [[scene: open]]
-PRIYA: Deadline day. The file is gone.
+PRIYA (nervous, med): Deadline day. The file is gone.
 
 [[scene: it]]
-RAVI: Have you tried restarting it?
-PRIYA: Yes, Ravi.
-RAVI: Have you tried restarting yourself?
+RAVI (deadpan, phone): Have you tried restarting it?
+PRIYA (deadpan): Yes, Ravi.
+RAVI (deadpan, close, react:deadpan): Have you tried restarting yourself?
 [beat]
-PRIYA: Honestly? Tempting.
-RAVI: Okay. I will raise a ticket.
-PRIYA: For the file?
-RAVI: For you. Restarting yourself.
+PRIYA (smug, think): Honestly? Tempting.
+RAVI (neutral, phone): Okay. I will raise a ticket.
+PRIYA (confused): For the file?
+RAVI (deadpan, close): For you. Restarting yourself.
 
 [[scene: ping]]
-MEHTA: Priya, numbers in ten minutes. Directionally.
-BUNTY: Didi! Check the backup folder!
+MEHTA (react:nervous): Priya, numbers in ten minutes. Directionally.
+BUNTY (react:shocked): Didi! Check the backup folder!
 
 [[scene: rescue]]
-BUNTY: My automation saves a copy every time it closes the file.
-PRIYA: Bunty. You saved the file?
-BUNTY: I automated the close. Saving was a side effect.
-PRIYA: Bunty, you are a genius.
-BUNTY: I know. I asked the AI.
+BUNTY (happy, explain): My automation saves a copy every time it closes the file.
+PRIYA (shocked, close): Bunty. You saved the file?
+BUNTY (smug, shrug): I automated the close. Saving was a side effect.
+PRIYA (happy, cheer): Bunty, you are a genius.
+BUNTY (smug, close, react:deadpan): I know. I asked the AI.
 [beat]
-MEHTA: Excellent work. Quick five-minute call to celebrate?
-PRIYA: No, sir.
+MEHTA (happy, point): Excellent work. Quick five-minute call to celebrate?
+PRIYA (deadpan, close): No, sir.
 
 [[scene: end]]
-PRIYA: Books closed. Sab theek hai.
+PRIYA (happy, close): Books closed. Sab theek hai.

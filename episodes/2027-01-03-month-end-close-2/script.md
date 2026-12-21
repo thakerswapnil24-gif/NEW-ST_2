@@ -5,7 +5,7 @@ series: sab-theek-hai
 batch: 1
 voice: ai
 pillar: office-comedy
-layout: chat
+layout: toon-chat
 music_mood: playful
 title_options:
   - "Month-End Close, Day Two | Sab Theek Hai Pvt. Ltd. (Part {part}/{parts})"
@@ -24,53 +24,59 @@ thumbnail:
   cast: [sheet, priya]
   badge: "PART {part}/{parts}"
   hooks: ["Final final REAL", "I didn't save"]
+overlay: {title: "The file. The final file. 😩"}
 scenes:
   open:
-    layout: title-card
+    layout: toon
     heading: "Day two"
-    kicker: "PART {part} OF {parts}"
-    title: "MONTH-END CLOSE"
-    sub: "Day two. The file has opened. Mostly."
+    set: office
+    cast: [priya]
+    stamp: {kicker: "PART {part} OF {parts}", title: "MONTH-END CLOSE", sub: "Day two. The file opened. Mostly."}
   chat:
-    layout: chat
+    layout: toon-chat
     heading: "Finance Fam"
     group: "Finance Fam"
     me: priya
+    set: office
   crash:
-    layout: desk
+    layout: toon
     heading: "Not responding"
+    set: it
     cast: [priya, sheet]
+    blocking: {sheet: {on: desk, x: 800}}
   end:
-    layout: title-card
-    style: end
+    layout: toon
+    end: true
     heading: "Sab theek hai"
-    title: "SAB THEEK HAI."
-    kicker: "PART {next_part} NEXT"
-    sub: "Mostly."
+    set: it
+    cast: [priya, sheet]
+    blocking: {sheet: {on: desk, x: 800}}
+    stamp: {title: "SAB THEEK HAI.", sub: "Mostly 🫠"}
+    end_kicker: "PART {next_part} NEXT →"
 ---
 
 [[scene: open]]
-PRIYA: Month-end close. Day two. The file has opened. Mostly.
+PRIYA (happy, med): Month-end close. Day two. The file has opened. Mostly.
 
 [[scene: chat]]
 MEHTA: Team, please share the final file.
 BUNTY: Sharing final file.
 BUNTY: Sorry, that was final final.
-BUNTY: Okay, this one is final final real.
+BUNTY (react:shocked): Okay, this one is final final real.
 MEHTA: Why are there three final files?
 BUNTY: Backup, sir.
-KAVITA: Reminder! Fun Friday is mandatory. Attendance is optional. It is also tracked.
-PRIYA: Kavita, we are closing the books.
-KAVITA: Perfect. Close them at the karaoke.
+KAVITA (react:deadpan): Reminder! Fun Friday is mandatory. Attendance is optional. It is also tracked.
+PRIYA (deadpan): Kavita, we are closing the books.
+KAVITA (react:deadpan): Perfect. Close them at the karaoke.
 
 [[scene: crash]]
-SHEET: Not responding.
-PRIYA: No. No, no, no. I didn't save.
-PRIYA: Please. Just respond.
-SHEET: I heard you. I am choosing not to respond.
+SHEET (nervous): Not responding.
+PRIYA (shocked, close): No. No, no, no. I didn't save.
+PRIYA (sad): Please. Just respond.
+SHEET (smug, close, react:shocked): I heard you. I am choosing not to respond.
 [beat]
-SHEET: Would you like to send feedback?
-PRIYA: Ravi!
+SHEET (happy): Would you like to send feedback?
+PRIYA (angry, close): Ravi!
 
 [[scene: end]]
-PRIYA: Sab theek hai. Mostly.
+PRIYA (deadpan, close): Sab theek hai. Mostly.

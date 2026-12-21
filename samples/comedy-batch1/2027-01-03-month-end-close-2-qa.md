@@ -25,7 +25,7 @@
 | video | Frame rate | PASS | 30.00 fps |
 | video | Duration | PASS | 55.4 s (allowed 45–60 s) |
 | audio | Integrated loudness -14 LUFS (±1) | PASS | -14.0 LUFS |
-| audio | True peak ≤ -1 dBTP | PASS | -4.8 dBTP |
+| audio | True peak ≤ -1 dBTP | PASS | -4.3 dBTP |
 | rules | No government topics (tax, budget, RBI, regulation) | PASS | none found |
 | rules | No buy/sell calls | PASS | none found |
 | rules | Disclaimer on screen | PASS | Educational only. Not investment advice. |
@@ -40,18 +40,18 @@
 | thumbnail | Hook is 3–4 words (thumb_b.hook) | PASS | “I didn't save” = 3 words |
 | upload | Title ≤ 100 characters | PASS | 61: Month-End Close, Day Two / Sab Theek Hai Pvt. Ltd. (Part 2/3) |
 | upload | Title ≤ 100 characters | PASS | 32: FINAL_FINAL_REAL.xlsx (Part 2/3) |
-| variety | At least 4 layouts available | PASS | bar-chart, big-number, chat, comparison, desk, line-chart, title-card |
-| variety | Hero layout used in the video | PASS | chat |
-| variety | Script structure not reused within 14 days | PASS | structure: title-card → chat → desk → title-card |
-| variety | Hero layout rotates | PASS | previous short: desk (2027-01-03-month-end-close-1) |
+| variety | At least 4 layouts available | PASS | bar-chart, big-number, chat, comparison, desk, line-chart, title-card, toon, toon-chat |
+| variety | Hero layout used in the video | PASS | toon-chat |
+| variety | Script structure not reused within 14 days | PASS | structure: toon:office → toon-chat:office → toon:it → toon:it |
+| variety | Hero layout rotates | PASS | previous short: toon (2027-01-03-month-end-close-1) |
 
 ## On-screen figures vs re-computed
 
 | Where | Fact | On screen | Re-computed | Result |
 |---|---|---|---|---|
-| open/kicker | part | 2 | 2.00 | PASS |
-| open/kicker | parts | 3 | 3.00 | PASS |
-| end/kicker | next_part | 3 | 3.00 | PASS |
+| open/stamp_kicker | part | 2 | 2.00 | PASS |
+| open/stamp_kicker | parts | 3 | 3.00 | PASS |
+| end/end_kicker | next_part | 3 | 3.00 | PASS |
 | thumbnail/thumb.badge | part | 2 | 2.00 | PASS |
 | thumbnail/thumb.badge | parts | 3 | 3.00 | PASS |
 
@@ -84,5 +84,5 @@
 |---|---|---|
 | open | 0.00 | 5.32 |
 | chat | 5.32 | 34.28 |
-| crash | 34.28 | 51.80 |
-| end | 51.80 | 55.37 |
+| crash | 34.28 | 51.81 |
+| end | 51.81 | 55.38 |

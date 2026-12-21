@@ -24,7 +24,7 @@
 | video | Frame rate | PASS | 30.00 fps |
 | video | Duration | PASS | 60.0 s (allowed 45–60 s) |
 | audio | Integrated loudness -14 LUFS (±1) | PASS | -14.0 LUFS |
-| audio | True peak ≤ -1 dBTP | PASS | -4.7 dBTP |
+| audio | True peak ≤ -1 dBTP | PASS | -4.4 dBTP |
 | rules | No government topics (tax, budget, RBI, regulation) | PASS | none found |
 | rules | No buy/sell calls | PASS | none found |
 | rules | Disclaimer on screen | PASS | Educational only. Not investment advice. |
@@ -39,17 +39,17 @@
 | thumbnail | Hook is 3–4 words (thumb_b.hook) | PASS | “The intern saved us” = 4 words |
 | upload | Title ≤ 100 characters | PASS | 66: Month-End Close, Deadline Day / Sab Theek Hai Pvt. Ltd. (Part 3/3) |
 | upload | Title ≤ 100 characters | PASS | 46: Have You Tried Restarting Yourself? (Part 3/3) |
-| variety | At least 4 layouts available | PASS | bar-chart, big-number, chat, comparison, desk, line-chart, title-card |
-| variety | Hero layout used in the video | PASS | desk |
-| variety | Script structure not reused within 14 days | PASS | structure: title-card → desk → chat → desk → title-card |
-| variety | Hero layout rotates | PASS | previous short: chat (2027-01-03-month-end-close-2) |
+| variety | At least 4 layouts available | PASS | bar-chart, big-number, chat, comparison, desk, line-chart, title-card, toon, toon-chat |
+| variety | Hero layout used in the video | PASS | toon |
+| variety | Script structure not reused within 14 days | PASS | structure: toon:office → toon:it → toon-chat:office → toon:office → toon:cabin |
+| variety | Hero layout rotates | PASS | previous short: toon-chat (2027-01-03-month-end-close-2) |
 
 ## On-screen figures vs re-computed
 
 | Where | Fact | On screen | Re-computed | Result |
 |---|---|---|---|---|
-| open/kicker | part | 3 | 3.00 | PASS |
-| open/kicker | parts | 3 | 3.00 | PASS |
+| open/stamp_kicker | part | 3 | 3.00 | PASS |
+| open/stamp_kicker | parts | 3 | 3.00 | PASS |
 | thumbnail/thumb.badge | part | 3 | 3.00 | PASS |
 | thumbnail/thumb.badge | parts | 3 | 3.00 | PASS |
 
@@ -80,7 +80,7 @@
 | Scene | Start (s) | End (s) |
 |---|---|---|
 | open | 0.00 | 3.58 |
-| it | 3.58 | 24.97 |
-| ping | 24.97 | 32.72 |
-| rescue | 32.72 | 55.98 |
-| end | 55.98 | 60.01 |
+| it | 3.58 | 24.95 |
+| ping | 24.95 | 32.70 |
+| rescue | 32.70 | 55.97 |
+| end | 55.97 | 60.00 |

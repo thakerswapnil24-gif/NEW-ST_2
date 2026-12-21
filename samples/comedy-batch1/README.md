@@ -1,1 +1,1 @@
-Batch 1 of Sab Theek Hai Pvt. Ltd. (all 3 parts publish Sun 3 Jan 2027: 12:00, 16:00, 20:00 IST). Priya is a labelled test voice until you record; other characters use Indian-English AI voices (Kokoro-82M). No music yet.
+Batch 1 of Sab Theek Hai Pvt. Ltd. in the full-screen cartoon ("toon") style: illustrated sets, camera cuts, expressions, sound effects. All 3 parts publish Sun 3 Jan 2027 (12:00, 16:00, 20:00 IST). Priya is a labelled test voice until you record; others use Indian-English AI voices (Kokoro-82M). No music yet.

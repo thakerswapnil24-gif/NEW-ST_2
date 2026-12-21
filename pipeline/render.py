@@ -75,6 +75,10 @@ class SceneRenderer:
         job, ctx = self.job, self.ctx
         t = f / self.fps
         ts = t - job["f0"] / self.fps
+        if getattr(self.lay, "full_bleed", False):   # the layout draws the whole frame; hard cuts
+            self.lay.draw(ctx, ts, self.dur)
+            self.surf.flush()
+            return self.surf
         ctx.set_source_surface(self.bg, 0, 0)
         ctx.paint()
         draw_chrome(ctx, job["brand"], job["format"], self.w, self.h, job["assumption"], ts,

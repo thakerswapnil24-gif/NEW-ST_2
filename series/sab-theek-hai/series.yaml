@@ -5,6 +5,10 @@ tagline: "A finance team where everything is fine."
 fictional_note: "Characters, company and events are fictional."
 duration_s: [45, 60]
 publish_slot: comedy          # see channel.yaml publish_slots
+style: toon                   # full-screen cartoon layouts (pipeline/layouts/toon.py)
+disclaimer_on_screen: "Fictional comedy. Educational only. Not investment advice."
+overlay:
+  hook: "Wait for the end 😂"
 # How the TTS should say words it gets wrong. Captions always show the script spelling.
 pronounce:
   "Sab theek hai": "Sub teek high"
@@ -21,34 +25,46 @@ characters:
     role: FP&A analyst (narrator)
     voice: me
     test_voice: {model: in-female-1, pitch: 0, pace: 1.0}
-    look: {skin: "#C98B62", hair: "#1B1210", hair_style: long, shirt: "#2EC4A6", extra: none}
+    mood: neutral
+    idle_pose: rest
+    look: {skin: "#C98B62", hair: "#1B1210", hair_style: braid, hair_tie: "#F4C542", shirt: "#2EC4A6", kurta: true, trouser: "#33415C", dupatta: "#F4C542"}
   mehta:
     label: MEHTA
     name: Mehta Sir
     role: Finance head
     voice: {model: in-male-1, pitch: -2, pace: 1.08}
-    look: {skin: "#B9784F", hair: "#9AA0A6", hair_style: bald, shirt: "#5B6B85", extra: glasses_moustache}
+    mood: smug
+    idle_pose: hips
+    look: {skin: "#B9784F", hair: "#B8BCC2", hair_style: bald, shirt: "#F3F0E8", waistcoat: "#4A5568", tie: "#8E2C3A", glasses: true, moustache: "#3A3A3A", trouser: "#3B4252"}
   bunty:
     label: BUNTY
     name: Bunty
     role: Intern
     voice: {model: in-male-2, pitch: 2, pace: 0.88}
-    look: {skin: "#D9A07A", hair: "#2A1A12", hair_style: spiky, shirt: "#FF5A5F", extra: none}
+    mood: happy
+    idle_pose: rest
+    look: {skin: "#D9A07A", hair: "#2A1A12", hair_style: spiky, shirt: "#FF5A5F", trouser: "#3D5A80", shoes: "#FFFFFF"}
   kavita:
     label: KAVITA
     name: Kavita (HR)
     role: Head of Fun
     voice: {model: in-female-2, pitch: 1, pace: 0.9}
-    look: {skin: "#C68A5E", hair: "#3B2418", hair_style: bun, shirt: "#B07CFF", extra: lanyard}
+    mood: happy
+    idle_pose: hold
+    look: {skin: "#C68A5E", hair: "#3B2418", hair_style: bun, shirt: "#B07CFF", kurta: true, lanyard: "#E53935", trouser: "#4B3F72"}
   ravi:
     label: RAVI
     name: Restart Ravi
     role: IT
     voice: {model: in-male-2, pitch: -2, pace: 1.0}
-    look: {skin: "#A86B45", hair: "#121212", hair_style: short, shirt: "#3D7BFF", extra: headset}
+    mood: deadpan
+    idle_pose: rest
+    look: {skin: "#A86B45", hair: "#121212", hair_style: short, shirt: "#3D7BFF", headset: true, trouser: "#2B2F3A"}
   sheet:
     label: SHEET
     name: "FINAL_FINAL_REAL.xlsx"
     role: A spreadsheet with feelings
     voice: {model: in-female-1, pitch: -4, pace: 1.15}
+    mood: nervous
+    idle_pose: rest
     look: {kind: spreadsheet, shirt: "#1E7B45"}

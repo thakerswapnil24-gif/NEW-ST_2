@@ -7,7 +7,7 @@ planted in Part 1). Light-hearted, relatable, never mean. Characters and company
 ## Cast (`series.yaml`)
 | Character | Role | Running gag | Voice |
 |---|---|---|---|
-| Priya | FP&A analyst, narrator | The deadpan look | **you** |
+| Priya | FP&A analyst, narrator (side braid, teal kurta) | The deadpan look | **you** |
 | Mehta Sir | Finance head | "Quick five-minute call" (it's 50) / "Directionally…" | AI |
 | Bunty | Intern | "I automated it!" — accidentally right | AI |
 | Kavita (HR) | Head of Fun | Fun is mandatory, attendance is tracked | AI |
@@ -16,17 +16,35 @@ planted in Part 1). Light-hearted, relatable, never mean. Characters and company
 
 **Setting:** 4th floor, finance bay. Wall clock stuck at 6:58, a coffee machine that's out of order, and the "Finance Fam" group chat.
 
-## Layouts
-`title-card` (open / end card) · `desk` (2–3 characters, speech bubble with word highlight) · `chat`
-(group chat with typing dots). The scaffold rotates them: P1 desk, P2 chat, P3 desk + chat.
+## Look (`style: toon`)
+Full-screen cartoon, modelled on how popular Hindi office-comedy Shorts are put together (original
+characters and sets): illustrated **sets** (`office`, `cabin`, `pantry`, `it`), big outlined characters
+with **expressions** and **poses**, **camera cuts** (wide → medium → close-up, punch-in, shake on a shock),
+a red **title box** on top, outlined **subtitles** with the spoken word in yellow, a **"Wait for the end 😂"**
+hook, **stamps** for the open/end titles, **time-skip cards**, and **sound effects** synthesised in code
+(whoosh, thud, boing, sting, ding, pop; no downloaded audio).
+
+Layouts: `toon` (a scene on a set) and `toon-chat` (the Finance Fam chat on a phone, Priya reacting
+in a bubble). The old `title-card` / `desk` / `chat` layouts still exist for the flat style.
 
 ## Script format
 ```
 [[scene: call]]
-MEHTA: Priya! Quick five-minute call?
+MEHTA (happy, point): Priya! Quick five-minute call?
 PRIYA: Of course, sir.
-[beat 1.0]                 # comic pause (default 0.8 s)
+[beat 1.4: Fifty minutes later...]   # pause with a time-skip card
+PRIYA (deadpan, close): Sir, that was fifty minutes.
+BUNTY (react:deadpan): The one that says close.
+[beat]                                # pause (0.8 s): cut to the listener's reaction
 ```
+Tags in brackets are optional; the director picks sensible defaults.
+- **emotion:** neutral happy laugh shocked angry sad smug deadpan confused nervous
+- **shot:** wide two med close
+- **pose:** rest hips point explain shrug phone facepalm cheer think hold type
+- **react:&lt;emotion&gt;:** the listener's face in the reaction shot after a `[beat]`
+
+Scene options in front-matter: `set`, `cast`, `blocking: {sheet: {on: desk, x: 800}, priya: {prop: paper}}`,
+`stamp: {kicker, title, sub}`, `end: true`, `end_kicker`. Episode `overlay: {title}` sets the red title box.
 Numbers in on-screen text use placeholders (`PART {part} OF {parts}`), the same rule as the finance videos.
 
 ## Recording your lines
