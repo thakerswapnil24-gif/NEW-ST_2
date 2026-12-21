@@ -23,8 +23,8 @@
 | video | Resolution | PASS | 1080×1920 |
 | video | Frame rate | PASS | 30.00 fps |
 | video | Duration | PASS | 56.9 s (allowed 45–60 s) |
-| audio | Integrated loudness -14 LUFS (±1) | PASS | -14.1 LUFS |
-| audio | True peak ≤ -1 dBTP | PASS | -4.6 dBTP |
+| audio | Integrated loudness -14 LUFS (±1) | PASS | -14.0 LUFS |
+| audio | True peak ≤ -1 dBTP | PASS | -4.5 dBTP |
 | rules | No government topics (tax, budget, RBI, regulation) | PASS | none found |
 | rules | No buy/sell calls | PASS | none found |
 | rules | Disclaimer on screen | PASS | Educational only. Not investment advice. |
@@ -81,5 +81,5 @@
 |---|---|---|
 | open | 0.00 | 4.65 |
 | chat | 4.65 | 37.89 |
-| crash | 37.89 | 53.78 |
-| end | 53.78 | 56.95 |
+| crash | 37.89 | 53.80 |
+| end | 53.80 | 56.94 |

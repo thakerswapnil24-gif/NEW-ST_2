@@ -7,6 +7,8 @@ Hindi G2P fixes (lang "h"): espeak renders ढ़ as "r.h", an r and a separate 
 बढ़िया came out "bar-hiya" (listen check, 21 Dec 2026). It is replaced with the flap ɽ plus
 aspiration ʰ, both in Kokoro's vocabulary (ʱ, the exact breathy mark, is not). For बढ़िया the
 version heard as one word ("barhiya") in A/B tests is used: bəɽʰˈiːjaː.
+"Sab theek hai" was heard as "sab deek hai": the b's voicing carried into ठ. With b devoiced
+before ठ (sʌp ʈʰiːk, as in quick natural speech) both voices were heard saying "thīk".
 """
 import json
 import sys
@@ -19,6 +21,7 @@ SR = 24000
 PS_FIXES = {"h": [
     ("bˈʌr.hɪjˌaː", "bəɽʰˈiːjaː"),   # बढ़िया: one word, flap + aspiration, stress on "hi"
     ("r.h", "ɽʰ"),                   # any other ढ़
+    ("b ʈʰ", "p ʈʰ"),                # सब ठीक: a voiced b turned ठ into "d" ("deek"); speakers devoice it
 ]}
 g2p, synth = {}, {}
 

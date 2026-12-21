@@ -156,7 +156,7 @@ file bhejo."; "Chaaron print karke lao."; "Attendance optional, par track hogi."
 | Kavita: "Fun Friday mandatory hai" | fixed: was heard as "May 3", now "mandatory" |
 | Bunty: "Save pe Yes daba deta hai" | fixed: was heard as "safe" |
 | Mehta: "Badhiya!" | fixed: it was split into two syllables, "bar-hiya" (an r, then a separate h). It is now one word with the flapped, breathy ढ़ and the stress on "hi" (phoneme fix in the voice worker). Whisper writes it "barhiya", a common Roman spelling of the same sound. *Listen to confirm* |
-| Priya: "Sab theek hai" | *listen*: the stand-in voice softens ठ to "deek". Your recording replaces it |
+| "Sab theek hai" / "Theek hai" | fixed: the *b* of "sab" was voicing ठ into "deek". It is now devoiced before ठ, as in quick speech. Heard as "सब ठीक है" in Parts 1 and 3; in Part 2 and in Ravi's line the aspiration is lighter ("तीक"), but no longer "d" |
 | Priya: "…window ka cross hai" | *listen*: the stand-in voice ends "window" like "windu". Your recording replaces it |
 
 **For your recording:** say "cabin" as *kebin*, "theek" with a clear *ṭh*, and follow the punctuation (`...` pause, `!` energy).
