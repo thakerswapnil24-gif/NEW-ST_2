@@ -32,7 +32,7 @@ scenes:
     set: desk
     clock: "9:30"
     cast: [priya]
-    stamp: {kicker: "PART {part} OF {parts}", title: "MONTH-END CLOSE", sub: "Kya hi galat hoga 🙂"}
+    stamp: {kicker: "PART {part} OF {parts}", title: "MONTH-END CLOSE", sub: "Iss baar sab plan se hoga 🙂"}
   meeting:
     layout: toon
     heading: "The quick meeting"
@@ -58,27 +58,27 @@ scenes:
 ---
 
 [[scene: open]]
-PRIYA (happy, med): Month-end ka pehla din. Kya hi galat hoga?
+PRIYA (happy, med): Month-end ka pehla din. Iss baar sab plan ke hisaab se hoga.
 
 [[scene: meeting]]
 MEHTA (happy, point): Priya, cabin mein! Quick five-minute meeting.
-PRIYA (neutral): Haan sir, bilkul.
+PRIYA (nervous): Sir, numbers bhejne hain.
+MEHTA (smug, hips): Bas five minute. Promise.
 [beat 1.4: Fifty minutes baad...]
-MEHTA (smug, explain): Isiliye coffee machine ka alag cost centre chahiye.
+MEHTA (smug, explain): Isiliye coffee machine ka alag cost centre banna chahiye.
 PRIYA (deadpan, close): Sir, fifty minutes ho gaye.
 MEHTA (smug, shrug): Directionally, five hi hai.
-MEHTA (point): Lunch se pehle numbers bhejna.
-PRIYA (deadpan): Sir, lunch ho chuka hai.
+PRIYA (deadpan): Aur lunch bhi ho gaya.
 MEHTA (happy, point, react:deadpan): Badhiya. Toh lunch pe ek aur quick meeting karte hain.
 [beat]
 
 [[scene: automation]]
 BUNTY (laugh, cheer): Didi, chill! Maine poora close automate kar diya!
-BUNTY (smug, point): Har click. Bas ek button.
-PRIYA (confused): Kaunsa button, Bunty?
-BUNTY (happy, explain, react:deadpan): Jis pe close likha hai.
+BUNTY (smug, point): Ek click. Sab close.
+PRIYA (confused): Dikhao.
+BUNTY (happy, explain, react:deadpan): Yeh dekho. Laal wala.
 [beat]
-PRIYA (deadpan, close): Woh window ka X hai.
+PRIYA (deadpan, close): Bunty, yeh window ka X hai.
 BUNTY (laugh, cheer): Aur har baar kaam karta hai!
 
 [[scene: end]]

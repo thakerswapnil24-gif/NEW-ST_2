@@ -99,7 +99,7 @@ def test_dialogue_script_parsing():
     assert ep.lines[1]["text"] == "Priya, cabin mein! Quick five-minute meeting."
     beats = [l["pause_after"] for l in ep.lines if l["pause_after"]]
     assert beats == [1.4, 0.8, 0.8]
-    assert ep.lines[2]["beat_card"] == "Fifty minutes baad..."
+    assert ep.lines[3]["beat_card"] == "Fifty minutes baad..."
     assert ep.lines[1]["tags"] == ["happy", "point"]        # MEHTA (happy, point): ...
     assert all(t.line >= 0 for t in ep.tokens)
 

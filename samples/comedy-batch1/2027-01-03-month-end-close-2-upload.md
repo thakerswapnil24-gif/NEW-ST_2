@@ -3,7 +3,7 @@
 QA status: **PASS**
 
 - Video: `2027-01-03-month-end-close-2.mp4`
-- Captions: `2027-01-03-month-end-close-2.srt` (upload as English subtitles)
+- Captions: `2027-01-03-month-end-close-2.srt` (Roman-script Hinglish: upload as Hindi subtitles). In Studio set the video language to Hindi.
 - Thumbnails: `thumbnail_a.png`, `thumbnail_b.png` (pick one, or A/B test with Studio's Test & Compare)
 - Suggested publish time: **Sun, 03 Jan 2027, 4:00 PM IST** (default slot from channel.yaml; an assumption, not data — update it from YouTube Analytics once you have viewers)
 - Upload manually in YouTube Studio (no API upload until an API project passes YouTube's audit). AI voice: also check Studio's altered/synthetic content question.
@@ -32,9 +32,9 @@ Voiceover is AI-generated. AI voices: Mehta Sir, Bunty, Kavita (HR), FINAL_FINAL
 ## Tags
 
 ```
-office comedy, finance team, corporate humour, sab theek hai, excel humour, group chat, month end close, corporate life
+office comedy, finance team, corporate humour, sab theek hai, hindi comedy, hinglish, excel humour, group chat, month end close, corporate life
 ```
 
 ## Pinned comment
 
-What is the worst file name you have seen at work? Part 3 is up next.
+Office mein sabse worst file name kaunsa dekha hai? Part 3 next hai.
