@@ -55,6 +55,8 @@ leadership workshop in 2019 and came back with the word "directionally", which h
 - Every meeting is a "quick five-minute meeting", and every one takes 50 minutes.
 - He is not a villain: he backs his team in front of management and remembers everyone's birthday.
 - He has strong, oddly specific opinions (the coffee machine should be its own cost centre).
+- Old school: he still wants everything printed and brought to his cabin.
+- A meeting about a missed deadline always ends in another meeting.
 
 **How he talks.**
 - Confident corporate Hinglish, a bit formal, with "tum" to his team ("Cabin mein aao", "bhej dena").

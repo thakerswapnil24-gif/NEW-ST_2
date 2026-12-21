@@ -66,12 +66,12 @@ PRIYA (happy, med): Month-end close, doosra din. File khul gayi hai. Almost.
 MEHTA: Team, final file share karo please.
 BUNTY: Final file share kar raha hoon.
 BUNTY: Sorry, woh final final thi.
-BUNTY (react:shocked): Okay, yeh wali final final real hai.
-MEHTA: Teen final files kyun hain?
-BUNTY: Backup, sir.
+BUNTY (react:shocked): Yeh wali final final real hai.
+BUNTY: Aur yeh FINAL_FINAL_REAL_USE_THIS.
+MEHTA: Chaar final files? Chaaron print karke cabin mein lao.
 KAVITA (react:deadpan): Reminder! Fun Friday mandatory hai. Attendance optional hai. Par track hogi.
 PRIYA (deadpan): Kavita, hum books close kar rahe hain.
-KAVITA (react:deadpan): Perfect! Karaoke pe close kar lena.
+KAVITA (react:deadpan): Perfect! Books close hone pe closing ceremony karenge. Attendance lagegi.
 
 [[scene: crash]]
 SHEET (nervous): Not responding.

@@ -47,7 +47,7 @@ LEXICON = {
     "isiliye": "इसीलिए", "isliye": "इसलिए", "yahan": "यहाँ", "wahan": "वहाँ", "andar": "अंदर", "bahar": "बाहर",
     # be / have
     "hai": "है", "hain": "हैं", "hoon": "हूँ", "hu": "हूँ", "ho": "हो", "tha": "था", "thi": "थी",
-    "hoga": "होगा", "hogi": "होगी", "honge": "होंगे", "hona": "होना", "hota": "होता", "hoti": "होती",
+    "hoga": "होगा", "hogi": "होगी", "honge": "होंगे", "hona": "होना", "hone": "होने", "hota": "होता", "hoti": "होती",
     "hote": "होते", "hua": "हुआ", "hui": "हुई", "hue": "हुए",
     # verbs (common forms)
     "kar": "कर", "karo": "करो", "karna": "करना", "karne": "करने", "karte": "करते", "karta": "करता",
@@ -60,18 +60,18 @@ LEXICON = {
     "bhej": "भेज", "bhejo": "भेजो", "bhejna": "भेजना", "bheja": "भेजा", "bol": "बोल", "bolo": "बोलो",
     "bola": "बोला", "bolun": "बोलूँ", "bolna": "बोलना", "sun": "सुन", "suno": "सुनो", "suna": "सुना",
     "poocha": "पूछा", "poocho": "पूछो", "puchho": "पूछो", "chal": "चल", "chalo": "चलो", "chala": "चला",
-    "chalega": "चलेगा", "aa": "आ", "aao": "आओ", "aaya": "आया", "aayi": "आई", "aaye": "आए", "ja": "जा",
+    "chalega": "चलेगा", "aa": "आ", "aao": "आओ", "lao": "लाओ", "laao": "लाओ", "aaya": "आया", "aayi": "आई", "aaye": "आए", "ja": "जा",
     "jao": "जाओ", "jaana": "जाना", "jayega": "जाएगा", "sakta": "सकता", "sakti": "सकती", "sakte": "सकते",
     "chahiye": "चाहिए", "chahenge": "चाहेंगे", "chahte": "चाहते", "pata": "पता", "samjha": "समझा",
     "samjho": "समझो", "khul": "खुल", "khula": "खुला", "khuli": "खुली", "band": "बंद", "rakh": "रख",
     "rakho": "रखो", "mila": "मिला", "mili": "मिली", "milega": "मिलेगा", "baith": "बैठ", "baitho": "बैठो",
     "ruko": "रुको", "ruk": "रुक", "socho": "सोचो", "socha": "सोचा", "lagta": "लगता", "lagti": "लगती",
-    "laga": "लगा", "bana": "बना", "banaya": "बनाया", "padh": "पढ़", "likha": "लिखा", "likho": "लिखो",
+    "laga": "लगा", "lagega": "लगेगा", "lagegi": "लगेगी", "bana": "बना", "banaya": "बनाया", "padh": "पढ़", "likha": "लिखा", "likho": "लिखो",
     # nouns and adjectives
     "din": "दिन", "raat": "रात", "aaj": "आज", "kal": "कल", "subah": "सुबह", "shaam": "शाम",
     "waqt": "वक़्त", "samay": "समय", "baar": "बार", "har": "हर", "ek": "एक", "pehla": "पहला",
     "pehli": "पहली", "doosra": "दूसरा", "doosri": "दूसरी", "teesra": "तीसरा", "teesri": "तीसरी",
-    "teen": "तीन", "poora": "पूरा", "poori": "पूरी", "kaam": "काम", "baat": "बात", "naukri": "नौकरी",
+    "teen": "तीन", "chaar": "चार", "chaaron": "चारों", "teeno": "तीनों", "poora": "पूरा", "poori": "पूरी", "kaam": "काम", "baat": "बात", "naukri": "नौकरी",
     "paisa": "पैसा", "paise": "पैसे", "ghar": "घर", "dost": "दोस्त", "galat": "ग़लत", "sahi": "सही",
     "theek": "ठीक", "thik": "ठीक", "accha": "अच्छा", "achha": "अच्छा", "acha": "अच्छा", "achhi": "अच्छी",
     "bura": "बुरा", "naya": "नया", "nayi": "नई", "purana": "पुराना", "bada": "बड़ा", "badi": "बड़ी",
@@ -80,7 +80,7 @@ LEXICON = {
     "mushkil": "मुश्किल", "aaram": "आराम", "khushi": "ख़ुशी",
     # address, exclamations
     "didi": "दीदी", "bhaiya": "भैया", "bhai": "भाई", "yaar": "यार", "arre": "अरे", "arey": "अरे",
-    "haye": "हाय", "uff": "उफ़", "wah": "वाह", "shabaash": "शाबाश", "chup": "चुप",
+    "haye": "हाय", "uff": "उफ़", "wah": "वाह", "badhiya": "बढ़िया", "shabaash": "शाबाश", "chup": "चुप",
 }
 # keys with "_" are alternative spellings that clash with English; kept for reference only
 LEXICON = {k: v for k, v in LEXICON.items() if not k.endswith("_")}

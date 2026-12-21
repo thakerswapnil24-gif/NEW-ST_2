@@ -69,7 +69,8 @@ PRIYA (deadpan, close): Sir, fifty minutes ho gaye.
 MEHTA (smug, shrug): Directionally, five hi hai.
 MEHTA (point): Lunch se pehle numbers bhejna.
 PRIYA (deadpan): Sir, lunch ho chuka hai.
-MEHTA (laugh): Toh directionally, breakfast.
+MEHTA (happy, point, react:deadpan): Badhiya. Toh lunch pe ek aur quick meeting karte hain.
+[beat]
 
 [[scene: automation]]
 BUNTY (laugh, cheer): Didi, chill! Maine poora close automate kar diya!

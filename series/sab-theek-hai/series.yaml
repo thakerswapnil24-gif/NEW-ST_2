@@ -22,7 +22,8 @@ hinglish_words:
   khatam: ख़त्म
   yahin: यहीं
 # How the TTS should say words it still gets wrong. Captions always show the script spelling.
-pronounce: {}
+pronounce:
+  "FINAL_FINAL_REAL_USE_THIS": "final final real use this"
 # voice: me  -> your recording (voice.m4a holds ONLY these lines, in script order)
 # voice: {model: <id>, pitch: semitones, pace: length scale (<1 faster)}
 # in-* = Kokoro Indian-English voices (default); Piper US voices also allowed.

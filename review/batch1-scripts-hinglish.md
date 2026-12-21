@@ -1,13 +1,11 @@
-# Sab Theek Hai Pvt. Ltd. — Batch 1 scripts (Hinglish draft for review)
+# Sab Theek Hai Pvt. Ltd. — scripts for review
 
-Three Shorts, published the same Sunday at 12:00, 16:00 and 20:00 IST. The dialogue is Hinglish in Roman script,
-as it will appear in the subtitles. *Italics* show what is on screen. Priya's lines (**PRIYA**) are yours to record.
+Dialogue as it appears in the subtitles. *Italics* show what is on screen. Lines marked **PRIYA** are yours to record.
 
 ## Part 1: Month-End Close, Day One | Sab Theek Hai Pvt. Ltd. (Part 1/3)
 
 *Alt title:* Sir Ki Quick Five-Minute Meeting 😅 (Part 1/3)  
 *Title box on screen:* Month-end close, Din 1 😅
-
 
 **Scene: Day one** — *Priya's desk; on screen: Priya; clock 9:30; title stamp: PART 1 OF 3 / MONTH-END CLOSE / Kya hi galat hoga 🙂*
 
@@ -23,7 +21,8 @@ as it will appear in the subtitles. *Italics* show what is on screen. Priya's li
 > **MEHTA:** Directionally, five hi hai.  
 > **MEHTA:** Lunch se pehle numbers bhejna.  
 > **PRIYA:** Sir, lunch ho chuka hai.  
-> **MEHTA:** Toh directionally, breakfast.  
+> **MEHTA:** Badhiya. Toh lunch pe ek aur quick meeting karte hain.  
+> *(pause, reaction shot)*  
 
 **Scene: Bunty automates** — *Pantry; on screen: Priya, Bunty; Bunty holds a laptop*
 
@@ -31,7 +30,7 @@ as it will appear in the subtitles. *Italics* show what is on screen. Priya's li
 > **BUNTY:** Har click. Bas ek button.  
 > **PRIYA:** Kaunsa button, Bunty?  
 > **BUNTY:** Jis pe close likha hai.  
-> *(pause)*  
+> *(pause, reaction shot)*  
 > **PRIYA:** Woh window ka X hai.  
 > **BUNTY:** Aur har baar kaam karta hai!  
 
@@ -48,22 +47,21 @@ as it will appear in the subtitles. *Italics* show what is on screen. Priya's li
 *Alt title:* FINAL_FINAL_REAL.xlsx (Part 2/3)  
 *Title box on screen:* File. Final file. Final final file. 😩
 
-
 **Scene: Day two** — *Priya's desk; on screen: Priya; clock 9:30; title stamp: PART 2 OF 3 / MONTH-END CLOSE / Doosra din. File khul gayi. Almost.*
 
 > **PRIYA:** Month-end close, doosra din. File khul gayi hai. Almost.  
 
-**Scene: Finance Fam** — *Finance Fam group chat on Priya's phone; clock 11:15*
+**Scene: Finance Fam** — *Finance Fam group chat on Priya's phone*
 
 > **MEHTA:** Team, final file share karo please.  
 > **BUNTY:** Final file share kar raha hoon.  
 > **BUNTY:** Sorry, woh final final thi.  
-> **BUNTY:** Okay, yeh wali final final real hai.  
-> **MEHTA:** Teen final files kyun hain?  
-> **BUNTY:** Backup, sir.  
+> **BUNTY:** Yeh wali final final real hai.  
+> **BUNTY:** Aur yeh FINAL_FINAL_REAL_USE_THIS.  
+> **MEHTA:** Chaar final files? Chaaron print karke cabin mein lao.  
 > **KAVITA:** Reminder! Fun Friday mandatory hai. Attendance optional hai. Par track hogi.  
 > **PRIYA:** Kavita, hum books close kar rahe hain.  
-> **KAVITA:** Perfect! Karaoke pe close kar lena.  
+> **KAVITA:** Perfect! Books close hone pe closing ceremony karenge. Attendance lagegi.  
 
 **Scene: Not responding** — *Priya's desk; on screen: Priya, Sheet; clock 4:40*
 
@@ -71,7 +69,7 @@ as it will appear in the subtitles. *Italics* show what is on screen. Priya's li
 > **PRIYA:** Nahi. Nahi nahi nahi. Maine save nahi kiya.  
 > **PRIYA:** Please. Bas respond kar de.  
 > **FINAL_FINAL_REAL.xlsx:** I heard you. I am choosing not to respond.  
-> *(pause)*  
+> *(pause, reaction shot)*  
 > **FINAL_FINAL_REAL.xlsx:** Would you like to send feedback?  
 > **PRIYA:** Ravi!  
 
@@ -88,7 +86,6 @@ as it will appear in the subtitles. *Italics* show what is on screen. Priya's li
 *Alt title:* Khud Ko Restart Karke Dekha? (Part 3/3)  
 *Title box on screen:* Deadline ka din. File gayab. 😱
 
-
 **Scene: Deadline day** — *Priya's desk; on screen: Priya; clock 9:30; title stamp: PART 3 OF 3 / DEADLINE DAY / File gayab hai 😱*
 
 > **PRIYA:** Deadline ka din. Aur file gayab hai.  
@@ -98,13 +95,13 @@ as it will appear in the subtitles. *Italics* show what is on screen. Priya's li
 > **RAVI:** Restart karke dekha?  
 > **PRIYA:** Haan, Ravi.  
 > **RAVI:** Khud ko restart karke dekha?  
-> *(pause)*  
+> *(pause, reaction shot)*  
 > **PRIYA:** Sach bolun? Mann toh hai.  
 > **RAVI:** Theek hai. Main ticket raise kar deta hoon.  
 > **PRIYA:** File ke liye?  
-> **RAVI:** Aapke liye. Khud ko restart karne ka.  
+> **RAVI:** Nahi. Aapke liye.  
 
-**Scene: The ping** — *Finance Fam group chat on Priya's phone; clock 5:50*
+**Scene: The ping** — *Finance Fam group chat on Priya's phone*
 
 > **MEHTA:** Priya, ten minute mein numbers. Directionally.  
 > **BUNTY:** Didi! Backup folder check karo!  
@@ -116,11 +113,11 @@ as it will appear in the subtitles. *Italics* show what is on screen. Priya's li
 > **BUNTY:** Maine close automate kiya tha. Save hona toh side effect hai.  
 > **PRIYA:** Bunty, tum genius ho!  
 > **BUNTY:** Pata hai. AI se poocha tha.  
-> *(pause)*  
+> *(pause, reaction shot)*  
 > **MEHTA:** Excellent work! Celebrate karne ke liye ek quick five-minute meeting?  
 > **PRIYA:** Nahi, sir.  
 
-**Scene: Books closed** — *Mehta Sir's cabin; on screen: Priya, Mehta; clock 6:00; title stamp: SAB THEEK HAI / BOOKS CLOSED. / Agle mahine milte hain 🎉; Priya holds a paper*
+**Scene: Books closed** — *Mehta Sir's cabin; on screen: Priya, Mehta; clock 6:00; Priya holds a paper; title stamp: SAB THEEK HAI / BOOKS CLOSED. / Agle mahine milte hain 🎉*
 
 > **PRIYA:** Books close. Sab theek hai.  
 

@@ -74,7 +74,7 @@ RAVI (deadpan, close, react:deadpan): Khud ko restart karke dekha?
 PRIYA (smug, think): Sach bolun? Mann toh hai.
 RAVI (neutral, type): Theek hai. Main ticket raise kar deta hoon.
 PRIYA (confused): File ke liye?
-RAVI (deadpan, close): Aapke liye. Khud ko restart karne ka.
+RAVI (deadpan, close): Nahi. Aapke liye.
 
 [[scene: ping]]
 MEHTA (react:nervous): Priya, ten minute mein numbers. Directionally.
