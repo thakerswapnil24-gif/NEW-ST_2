@@ -1,0 +1,19 @@
+# Channel-level settings for upload packs.
+default_tags: [personal finance india, money maths, sip calculator, compounding, rupee]
+pillar_tags:
+  personal-money-maths: [sip, savings habit, wealth building]
+  business-finance: [business finance, cash flow, p&l]
+  case-studies: [unit economics, business case study]
+  finance-careers: [fp&a, financial modelling, finance career]
+  office-comedy: [office comedy, finance team, corporate humour, sab theek hai]
+products:
+  sip-goal-planner:
+    name: "SIP & Goal Planner (Excel + Google Sheets)"
+    price_inr: 999
+    url: "<add product URL>"        # QA warns while this is a placeholder
+# Default publish slots (IST). These are starting assumptions, not data:
+# replace them with the hours YouTube Analytics shows your viewers are online.
+publish_slots:
+  short: {days: [Tue, Thu, Sat], time: "19:00"}
+  long: {days: [Sun], time: "10:00"}
+  comedy: {days: [Sun], times: ["12:00", "16:00", "20:00"]}   # all 3 parts of a batch on one day, part N -> times[N-1] (assumption)

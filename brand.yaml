@@ -1,0 +1,40 @@
+# Brand palette, fonts and safe areas. Every renderer reads from here.
+colors:
+  bg: "#0E1726"          # deep navy
+  bg2: "#16233A"         # gradient end / panels
+  text: "#F4F6FA"
+  muted: "#93A1B8"
+  accent: "#FFB020"      # saffron: hero numbers, highlighted caption word
+  accent2: "#2EC4A6"     # teal: growth series
+  neutral: "#5B6B85"     # invested / baseline series
+  danger: "#FF5A5F"
+  caption_stroke: "#000000"
+fonts:                    # bundled in assets/fonts (OFL / DejaVu licences there)
+  regular: assets/fonts/Inter-Regular.otf
+  semibold: assets/fonts/Inter-SemiBold.otf
+  bold: assets/fonts/Inter-Bold.otf
+  black: assets/fonts/Inter-Black.otf
+  fallback: assets/fonts/DejaVuSans.ttf          # Inter has no ₹ glyph
+  fallback_bold: assets/fonts/DejaVuSans-Bold.ttf
+fps: 30
+formats:
+  short:
+    size: [1080, 1920]
+    duration_s: [20, 45]
+    # Areas the Shorts player UI covers (assumption from current app layout;
+    # re-check on a phone). Captions and key numbers stay inside `safe`.
+    safe: {left: 70, right: 190, top: 180, bottom: 480}
+    visual_box: [70, 360, 1010, 1130]     # x0, y0, x1, y1
+    caption_box: [70, 1160, 890, 1420]
+    caption_size: 64
+    caption_chars_per_line: 22
+  long:
+    size: [1920, 1080]
+    duration_s: [480, 720]
+    safe: {left: 96, right: 96, top: 60, bottom: 60}
+    visual_box: [120, 150, 1800, 800]
+    caption_box: [260, 850, 1660, 1030]
+    caption_size: 52
+    caption_chars_per_line: 42
+disclaimer: "Educational only. Not investment advice."
+channel_tag: "MONEY MATHS"

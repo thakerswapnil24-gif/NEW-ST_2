@@ -1,0 +1,6 @@
+# Installed into a separate Python 3.12 venv (.cache/venv-tts) by `make tts-setup`.
+# torch/torchaudio come from the CPU-only index (see Makefile).
+kokoro==0.9.4
+misaki[en]==0.9.4
+soundfile
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
