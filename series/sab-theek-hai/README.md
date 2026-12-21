@@ -10,7 +10,7 @@ planted in Part 1). Light-hearted, relatable, never mean. Characters and company
 | Priya | FP&A analyst, narrator (side braid, teal kurta) | The deadpan look | **you** |
 | Mehta Sir | Finance head | "Quick five-minute meeting" (it's 50) / "Directionally…" | AI |
 | Bunty | Intern | "I automated it!" — accidentally right | AI |
-| Kavita (HR) | Head of Fun | Fun is mandatory, attendance is tracked | AI |
+| Kavita (HR) | Head of Fun | Fun is compulsory, attendance is tracked | AI |
 | Restart Ravi | IT | "Have you tried restarting…" | AI |
 | FINAL_FINAL_REAL.xlsx | A spreadsheet | Not responding, by choice | AI |
 

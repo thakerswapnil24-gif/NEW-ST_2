@@ -66,7 +66,7 @@ Dialogue as it appears in the subtitles. *Italics* show what is on screen. Lines
 > **BUNTY:** Yeh wali final final real hai.  
 > **BUNTY:** Aur yeh FINAL_FINAL_REAL_USE_THIS.  
 > **MEHTA:** Chaar final files?! Chaaron print karke lao.  
-> **KAVITA:** Reminder! Fun Friday mandatory hai. Attendance optional, par track hogi.  
+> **KAVITA:** Reminder! Fun Friday compulsory hai. Attendance optional, par track hogi.  
 > **PRIYA:** Kavita, hum books close kar rahe hain.  
 > **KAVITA:** Perfect! Closing ceremony karenge. Attendance lagegi.  
 
@@ -137,7 +137,7 @@ word suggests a viewer may too, but it is not proof, so please listen to the lin
 
 **Cause found.** English words were read with British rules ("cabin" → "ka-bin", "restart" → "ristaat",
 "window" → "vindu", no *r* in "centre"). Every English word now has an Indian-English spelling in Devanagari
-for the voices (केबिन, रीस्टार्ट, विंडो, सेंटर, मैन्डेट्री…). Hindi ख़ was being dropped ("khud" → "ud"), so
+for the voices (केबिन, रीस्टार्ट, विंडो, सेंटर, कम्पल्सरी…). Hindi ख़ was being dropped ("khud" → "ud"), so
 it is now voiced as ख.
 
 **Also fixed.**
@@ -153,10 +153,18 @@ file bhejo."; "Chaaron print karke lao."; "Attendance optional, par track hogi."
 | Mehta: "Zara cabin mein aana" | fixed: heard "kebin" |
 | Ravi: "Restart karke dekha?" / "Khud ko restart…" | fixed: heard "restart", "khud" |
 | Mehta: "…cost centre…" | fixed: heard "cost center" |
-| Kavita: "Fun Friday mandatory hai" | fixed: was heard as "May 3", now "mandatory" |
-| Bunty: "Save pe Yes daba deta hai" | fixed: was heard as "safe" |
+| Kavita: "Fun Friday compulsory hai" | changed word: "mandatory" was heard as "Monday 3" on some runs even with the Indian spelling. "Compulsory" is the everyday Indian office word and was heard right every time. The pantry board now says COMPULSORY too |
+| Mehta: "…aur isiliye…" | fixed: voiced as two words (इसी लिए), as people say it |
+| Bunty: "Save pe Yes daba deta hai" | fixed: "save" was heard as "safe"; "daba" now has the Hindi stress (da-**baa**). It had been heard as "taba" |
 | Mehta: "Badhiya!" | fixed: it was split into two syllables, "bar-hiya" (an r, then a separate h). It is now one word with the flapped, breathy ढ़ and the stress on "hi" (phoneme fix in the voice worker). Whisper writes it "barhiya", a common Roman spelling of the same sound. *Listen to confirm* |
 | "Sab theek hai" / "Theek hai" | fixed: the *b* of "sab" was voicing ठ into "deek". It is now devoiced before ठ, as in quick speech. Heard as "सब ठीक है" in Parts 1 and 3; in Part 2 and in Ravi's line the aspiration is lighter ("तीक"), but no longer "d" |
 | Priya: "…window ka cross hai" | *listen*: the stand-in voice ends "window" like "windu". Your recording replaces it |
+
+**Full audit (all 46 lines, all three parts).** After the fixes, every line was voiced again and transcribed
+in Hindi and English mode. 41 lines were heard as written. The other 5 are at the edge of what Whisper can tell
+apart, and I don't hear a pronunciation fault in them:
+- Priya's test voice: "Doosra" → "Tusra", "deadline" → "deed line", "gayab" → "gaayap". Your recording replaces these lines.
+- Mehta's "Team" → "Deem" after his lower pitch is applied. Without the pitch shift it is heard as "Team" every time, so I left it.
+- Kavita's "…track hogi": English mode heard the whole line; Hindi mode printed noise.
 
 **For your recording:** say "cabin" as *kebin*, "theek" with a clear *ṭh*, and follow the punctuation (`...` pause, `!` energy).

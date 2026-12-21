@@ -12,7 +12,7 @@ title_options:
   - "FINAL_FINAL_REAL.xlsx (Part {part}/{parts})"
 summary: >-
   Day two. The team group chat shares the final file. Then the final final file.
-  Kavita announces mandatory fun. The spreadsheet stops responding.
+  Kavita announces compulsory fun. The spreadsheet stops responding.
 tags: [hindi comedy, hinglish, office comedy, excel humour, group chat, month end close, corporate life]
 pinned_comment: >-
   Office mein sabse worst file name kaunsa dekha hai? Part {next_part} next hai.
@@ -69,7 +69,7 @@ BUNTY: Sorry sir, woh final final thi.
 BUNTY (react:shocked): Yeh wali final final real hai.
 BUNTY: Aur yeh FINAL_FINAL_REAL_USE_THIS.
 MEHTA: Chaar final files?! Chaaron print karke lao.
-KAVITA (react:deadpan): Reminder! Fun Friday mandatory hai. Attendance optional, par track hogi.
+KAVITA (react:deadpan): Reminder! Fun Friday compulsory hai. Attendance optional, par track hogi.
 PRIYA (deadpan): Kavita, hum books close kar rahe hain.
 KAVITA (react:deadpan): Perfect! Closing ceremony karenge. Attendance lagegi.
 

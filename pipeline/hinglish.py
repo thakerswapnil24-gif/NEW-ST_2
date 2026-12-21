@@ -44,7 +44,8 @@ LEXICON = {
     "sachchi": "सच्ची", "bahut": "बहुत", "zyada": "ज़्यादा", "kam": "कम", "thoda": "थोड़ा", "thodi": "थोड़ी",
     "ekdum": "एकदम", "pakka": "पक्का", "waise": "वैसे", "aise": "ऐसे", "jaise": "जैसे", "itna": "इतना",
     "utna": "उतना", "wala": "वाला", "wali": "वाली", "wale": "वाले", "jis": "जिस", "jo": "जो",
-    "isiliye": "इसीलिए", "isliye": "इसलिए", "yahan": "यहाँ", "wahan": "वहाँ", "andar": "अंदर", "bahar": "बाहर",
+    "isiliye": "इसी लिए",   # two words: heard as "isiliye", not "isteelye"
+    "isliye": "इसलिए", "yahan": "यहाँ", "wahan": "वहाँ", "andar": "अंदर", "bahar": "बाहर",
     # be / have
     "hai": "है", "hain": "हैं", "hoon": "हूँ", "hu": "हूँ", "ho": "हो", "tha": "था", "thi": "थी",
     "hoga": "होगा", "hogi": "होगी", "honge": "होंगे", "hona": "होना", "hone": "होने", "hota": "होता", "hoti": "होती",
@@ -108,7 +109,7 @@ EN_IN = {
     "salary": "सैलरी", "bonus": "बोनस", "leave": "लीव", "appraisal": "अप्रेज़ल", "intern": "इंटर्न",
     "coffee": "कॉफ़ी", "machine": "मशीन", "lunch": "लंच", "breakfast": "ब्रेकफ़ास्ट", "time": "टाइम",
     "attendance": "अटेंडेंस", "reminder": "रिमाइंडर", "ceremony": "सेरेमनी", "friday": "फ़्राइडे",
-    "fun": "फ़न", "mandatory": "मैन्डेट्री", "optional": "ऑप्शनल", "track": "ट्रैक", "raise": "रेज़",
+    "fun": "फ़न", "mandatory": "मैन्डेट्री", "compulsory": "कम्पल्सरी", "optional": "ऑप्शनल", "track": "ट्रैक", "raise": "रेज़",
     "folder_": "", "ai": "एआई", "genius": "जीनियस", "celebrate": "सेलिब्रेट", "party": "पार्टी",
     # talk
     "okay": "ओके", "ok": "ओके", "please": "प्लीज़", "sorry": "सॉरी", "thank": "थैंक", "thanks": "थैंक्स",
@@ -188,14 +189,18 @@ def fold(w: str) -> str:
     letter, no aspiration h, doubled letters collapsed. Digits are kept as they are."""
     if not w:
         return w
-    if _DEVA_RE.search(w):
+    deva = bool(_DEVA_RE.search(w))
+    if deva:
         w = _deva_latin(w)
     if any(c.isdigit() for c in w):
         return w
     w = w.lower()
+    w = w.replace("au", "o").replace("rh", "dh")             # aur/और; barhiya/badhiya (ढ़)
+    w = re.sub(r"c(?=[eiy])", "s", w)                        # centre: soft c
     w = w.replace("ch", "C").replace("sh", "s").replace("ph", "p").replace("f", "p").replace("x", "ks")
     w = re.sub(r"(?<=[bcdgjklmnpqrstvwxyzC])h", "", w)      # kh, gh, th, dh, bh
     w = w.replace("c", "k").replace("q", "k").replace("C", "c").replace("v", "w").replace("z", "j")
+    w = re.sub(r"(.)\1+", r"\1", w)                         # mann/man, pakka/paka
     w = re.sub(r"(?<=[aeiou])n$", "", w)                   # nahin/nahi, hain/hai
     w = re.sub(r"h$", "", w) if len(w) > 1 else w           # woh/wo, yeh/ye
     head, rest = w[:1], re.sub(r"[aeiouy]", "", w[1:])

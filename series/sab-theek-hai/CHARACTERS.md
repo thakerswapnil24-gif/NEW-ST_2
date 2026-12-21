@@ -104,7 +104,7 @@ Fun Fridays and holds the attendance record for every one of them.
 
 **Personality.**
 - Relentlessly cheerful and organised. She means well, and her fun has rules.
-- Running gag: **Fun Friday is mandatory. Attendance is optional. It is also tracked.**
+- Running gag: **Fun Friday is compulsory. Attendance is optional. It is also tracked.**
 - She sees every crisis as a team-building opportunity, usually karaoke.
 
 **How she talks.**

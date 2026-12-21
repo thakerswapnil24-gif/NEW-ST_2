@@ -19,7 +19,7 @@ Alternatives:
 ## Description
 
 ```
-Day two. The team group chat shares the final file. Then the final final file. Kavita announces mandatory fun. The spreadsheet stops responding.
+Day two. The team group chat shares the final file. Then the final final file. Kavita announces compulsory fun. The spreadsheet stops responding.
 
 Sab Theek Hai Pvt. Ltd.: A finance team where everything is fine.
 Characters, company and events are fictional.

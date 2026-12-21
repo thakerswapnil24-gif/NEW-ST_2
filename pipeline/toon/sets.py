@@ -376,7 +376,7 @@ class Pantry(Set):
         ctx.rectangle(540, 450, 260, 190)
         rgb(ctx, "#F7E7C4")
         ctx.fill()
-        draw_text(ctx, "MANDATORY", 670, 505, 34, "black", "#E53935", "cc")
+        draw_text(ctx, "COMPULSORY", 670, 505, 34, "black", "#E53935", "cc")
         draw_text(ctx, "FUN FRIDAY", 670, 550, 34, "black", "#E53935", "cc")
         draw_text(ctx, "attendance tracked", 670, 600, 22, "semibold", "#5A5A5A", "cc")
         # fridge

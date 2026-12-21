@@ -9,6 +9,8 @@ aspiration ʰ, both in Kokoro's vocabulary (ʱ, the exact breathy mark, is not).
 version heard as one word ("barhiya") in A/B tests is used: bəɽʰˈiːjaː.
 "Sab theek hai" was heard as "sab deek hai": the b's voicing carried into ठ. With b devoiced
 before ठ (sʌp ʈʰiːk, as in quick natural speech) both voices were heard saying "thīk".
+दबा ("Save pe Yes daba deta hai") is stressed on the second syllable as in speech (dəbˈaː);
+with that stress the English-mode transcript understood the line at every tested speed.
 """
 import json
 import sys
@@ -22,6 +24,7 @@ PS_FIXES = {"h": [
     ("bˈʌr.hɪjˌaː", "bəɽʰˈiːjaː"),   # बढ़िया: one word, flap + aspiration, stress on "hi"
     ("r.h", "ɽʰ"),                   # any other ढ़
     ("b ʈʰ", "p ʈʰ"),                # सब ठीक: a voiced b turned ठ into "d" ("deek"); speakers devoice it
+    ("dˈʌbaː ", "dəbˈaː "),          # दबा: Hindi stresses "baa"; espeak's "DUH-baa" was heard as "taba"
 ]}
 g2p, synth = {}, {}
 
