@@ -4,8 +4,8 @@
 
 ## Warnings (do not fail the build)
 
-- **Lines read as written**: [end] Sab theek hai. (67% match)
-- **Words heard as written**: captions use the script word; check the recording: “theek” heard as “dikh” at 21.8s
+- **Lines read as written**: [open] Aaj deadline hai. (67% match); [end] Sab theek hai. (67% match)
+- **Words heard as written**: captions use the script word; check the recording: “deadline” heard as “didlain” at 0.8s; “theek” heard as “dikh” at 22.7s
 - **Real voice recording**: voice file is the synthetic TEST voice; replace with your recording before upload
 - **Background music from music/**: no track tagged 'playful' in music/ — rendered without music
 
@@ -18,16 +18,16 @@
 | figures | Returns labelled as an assumption on screen | PASS | every scene showing a return-based value carries the label |
 | figures | Numbers in narration and captions match computed values | PASS | 0 numbers checked, 0 failed |
 | voice | No script lines skipped | PASS | all lines read |
-| voice | Lines read as written | WARN | [end] Sab theek hai. (67% match) |
+| voice | Lines read as written | WARN | [open] Aaj deadline hai. (67% match); [end] Sab theek hai. (67% match) |
 | voice | Every scene found in the recording | PASS | ok |
-| voice | Words heard as written | WARN | captions use the script word; check the recording: “theek” heard as “dikh” at 21.8s |
-| captions | Max 2 lines per caption | PASS | 28 cues |
+| voice | Words heard as written | WARN | captions use the script word; check the recording: “deadline” heard as “didlain” at 0.8s; “theek” heard as “dikh” at 22.7s |
+| captions | Max 2 lines per caption | PASS | 29 cues |
 | captions | Caption spelling (script-verified words) | PASS | every caption word comes from the approved script |
 | video | Resolution | PASS | 1080×1920 |
 | video | Frame rate | PASS | 30.00 fps |
-| video | Duration | PASS | 54.7 s (allowed 45–60 s) |
+| video | Duration | PASS | 58.8 s (allowed 45–60 s) |
 | audio | Integrated loudness -14 LUFS (±1) | PASS | -14.0 LUFS |
-| audio | True peak ≤ -1 dBTP | PASS | -4.6 dBTP |
+| audio | True peak ≤ -1 dBTP | PASS | -3.8 dBTP |
 | rules | No government topics (tax, budget, RBI, regulation) | PASS | none found |
 | rules | No buy/sell calls | PASS | none found |
 | rules | Disclaimer on screen | PASS | Educational only. Not investment advice. |
@@ -66,24 +66,24 @@
 
 | Scene | Line | Match | Status |
 |---|---|---|---|
-| open | Deadline ka din. | 100% | ok |
+| open | Aaj deadline hai. | 67% | changed |
 | open | Aur file gayab hai. | 100% | ok |
 | it | Haan, Ravi. | 100% | ok |
 | it | Teen baar. | 100% | ok |
 | it | Sach bolun? | 100% | ok |
-| it | Mann toh hai. | 100% | ok |
+| it | Mann toh bahut hai. | 100% | ok |
 | it | File ke liye? | 100% | ok |
 | rescue | Bunty, tum genius ho! | 100% | ok |
 | rescue | Nahi, sir. | 100% | ok |
-| end | Books close. | 100% | ok |
+| end | Books close ho gayi. | 100% | ok |
 | end | Sab theek hai. | 67% | changed |
 
 ## Scene timing
 
 | Scene | Start (s) | End (s) |
 |---|---|---|
-| open | 0.00 | 3.59 |
-| it | 3.59 | 24.79 |
-| ping | 24.79 | 32.29 |
-| rescue | 32.29 | 51.21 |
-| end | 51.21 | 54.74 |
+| open | 0.00 | 3.60 |
+| it | 3.60 | 27.19 |
+| ping | 27.19 | 35.19 |
+| rescue | 35.19 | 54.83 |
+| end | 54.83 | 58.84 |

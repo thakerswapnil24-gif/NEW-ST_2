@@ -60,7 +60,7 @@ LEXICON = {
     "bhej": "भेज", "bhejo": "भेजो", "bhejna": "भेजना", "bhejne": "भेजने", "bheja": "भेजा", "bol": "बोल", "bolo": "बोलो",
     "bola": "बोला", "bolun": "बोलूँ", "bolna": "बोलना", "sun": "सुन", "suno": "सुनो", "suna": "सुना",
     "poocha": "पूछा", "poocho": "पूछो", "puchho": "पूछो", "chal": "चल", "chalo": "चलो", "chala": "चला",
-    "chalega": "चलेगा", "aa": "आ", "aao": "आओ", "lao": "लाओ", "laao": "लाओ", "aaya": "आया", "aayi": "आई", "aaye": "आए", "ja": "जा",
+    "chalega": "चलेगा", "aa": "आ", "aao": "आओ", "lao": "लाओ", "laao": "लाओ", "aaya": "आया", "aayi": "आई", "aaye": "आए", "ja": "जा", "aana": "आना", "nikal": "निकल", "nikla": "निकला", "daba": "दबा", "zara": "ज़रा",
     "jao": "जाओ", "jaana": "जाना", "jayega": "जाएगा", "sakta": "सकता", "sakti": "सकती", "sakte": "सकते",
     "chahiye": "चाहिए", "chahenge": "चाहेंगे", "chahte": "चाहते", "pata": "पता", "samjha": "समझा",
     "samjho": "समझो", "khul": "खुल", "khula": "खुला", "khuli": "खुली", "band": "बंद", "rakh": "रख",

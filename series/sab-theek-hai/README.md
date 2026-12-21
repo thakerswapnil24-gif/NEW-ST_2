@@ -44,14 +44,18 @@ Write what the viewer sees: a face-to-face scene is a **meeting**, not a call; a
 ## Script format
 ```
 [[scene: meeting]]
-MEHTA (happy, point): Priya, cabin mein! Quick five-minute meeting.
+MEHTA (happy, point): Priya, zara cabin mein aana. Ek quick five-minute meeting.
 PRIYA: Haan sir, bilkul.
-[beat 1.4: Fifty minutes baad...]    # pause with a time-skip card
-PRIYA (deadpan, close): Sir, fifty minutes ho gaye.
+[beat 1.4: Fifty minute baad...]    # pause with a time-skip card
+PRIYA (deadpan, close): Sir, fifty minute ho gaye.
 BUNTY (react:deadpan): Jis pe close likha hai.
 [beat]                                # pause (0.8 s): cut to the listener's reaction
 ```
 Tags in brackets are optional; the director picks sensible defaults.
+**Punctuation is delivery** (the AI voices follow it; it also tells you how to read Priya's lines):
+`...` a pause or trailing off (`Sir, abhi numbers bhejne hain...`), `...` at the start = mid-sentence after a
+cut, `!` energy, `?!` disbelief, `,` a breath. One thought per sentence. Hindi grammar: a number keeps
+"minute" singular (`fifty minute ho gaye`); use complete spoken forms (`kar diya hai`, `daba deta hai`).
 - **emotion:** neutral happy laugh shocked angry sad smug deadpan confused nervous
 - **shot:** wide two med close
 - **pose:** rest hips point explain shrug phone facepalm cheer think hold type

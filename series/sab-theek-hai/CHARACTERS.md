@@ -176,3 +176,4 @@ by anything. He secretly fixes things fast, then logs them as tickets.
 - [ ] Priya closes the episode with "Sab theek hai" (or a variation of it).
 - [ ] Nobody acts against their "Never" list.
 - [ ] Hinglish in Roman script, except the spreadsheet (English only).
+- [ ] Read every line aloud: natural spoken Hindi (complete forms, correct gender: *file khul gayi*), and punctuation that marks the delivery (README, "Punctuation is delivery").

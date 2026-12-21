@@ -61,24 +61,22 @@ scenes:
 PRIYA (happy, med): Month-end ka pehla din. Iss baar sab plan ke hisaab se hoga.
 
 [[scene: meeting]]
-MEHTA (happy, point): Priya, cabin mein! Quick five-minute meeting.
-PRIYA (nervous): Sir, numbers bhejne hain.
-MEHTA (smug, hips): Bas five minute. Promise.
-[beat 1.4: Fifty minutes baad...]
-MEHTA (smug, explain): Isiliye coffee machine ka alag cost centre banna chahiye.
-PRIYA (deadpan, close): Sir, fifty minutes ho gaye.
-MEHTA (smug, shrug): Directionally, five hi hai.
-PRIYA (deadpan): Aur lunch bhi ho gaya.
-MEHTA (happy, point, react:deadpan): Badhiya. Toh lunch pe ek aur quick meeting karte hain.
+MEHTA (happy, point): Priya, zara cabin mein aana. Quick five-minute meeting. Promise!
+[beat 1.4: Fifty minute baad...]
+MEHTA (smug, explain): ...aur isiliye coffee machine ka alag cost centre hona chahiye.
+PRIYA (deadpan, close): Sir, fifty minute ho gaye.
+MEHTA (smug, shrug): Directionally toh five hi hai.
+PRIYA (deadpan): Aur lunch time bhi nikal gaya.
+MEHTA (happy, point, react:deadpan): Badhiya! Toh lunch pe ek aur quick meeting kar lete hain.
 [beat]
 
 [[scene: automation]]
-BUNTY (laugh, cheer): Didi, chill! Maine poora close automate kar diya!
-BUNTY (smug, point): Ek click. Sab close.
-PRIYA (confused): Dikhao.
-BUNTY (happy, explain, react:deadpan): Yeh dekho. Laal wala.
+BUNTY (laugh, cheer): Didi, chill karo! Maine poora close automate kar diya hai!
+BUNTY (smug, point): Ek click, aur sab close.
+PRIYA (confused): Achha? Dikhao.
+BUNTY (happy, explain, react:deadpan): Yeh dekho. Yeh laal wala button.
 [beat]
-PRIYA (deadpan, close): Bunty, yeh window ka X hai.
+PRIYA (deadpan, close): Bunty... yeh toh window ka cross hai.
 BUNTY (laugh, cheer): Aur har baar kaam karta hai!
 
 [[scene: end]]

@@ -64,29 +64,29 @@ scenes:
 ---
 
 [[scene: open]]
-PRIYA (nervous, med): Deadline ka din. Aur file gayab hai.
+PRIYA (nervous, med): Aaj deadline hai. Aur file gayab hai.
 
 [[scene: it]]
 RAVI (deadpan, explain): Restart karke dekha?
 PRIYA (deadpan): Haan, Ravi. Teen baar.
 RAVI (deadpan, close, react:deadpan): Khud ko restart karke dekha?
 [beat]
-PRIYA (smug, think): Sach bolun? Mann toh hai.
+PRIYA (smug, think): Sach bolun? Mann toh bahut hai.
 RAVI (neutral, type): Theek hai. Main ticket raise kar deta hoon.
 PRIYA (confused): File ke liye?
 RAVI (deadpan, close): Nahi. Aapke liye.
 
 [[scene: ping]]
-MEHTA (react:nervous): Priya, numbers ten minute mein. Urgent.
+MEHTA (react:nervous): Priya, ten minute mein numbers chahiye. Urgent!
 BUNTY (react:shocked): Didi! Backup folder check karo!
 
 [[scene: rescue]]
-BUNTY (happy, explain): Mera close button har baar Save pe Yes dabata hai.
+BUNTY (happy, explain): Mera close button har baar Save pe Yes daba deta hai.
 PRIYA (happy, cheer): Bunty, tum genius ho!
 BUNTY (smug, close, react:deadpan): Pata hai. AI se poocha tha.
 [beat]
-MEHTA (happy, point): Excellent! Celebrate karne ke liye quick five-minute meeting?
+MEHTA (happy, point): Excellent! Toh celebrate karne ke liye ek quick five-minute meeting?
 PRIYA (deadpan, close): Nahi, sir.
 
 [[scene: end]]
-PRIYA (happy, close): Books close. Sab theek hai.
+PRIYA (happy, close): Books close ho gayi. Sab theek hai.

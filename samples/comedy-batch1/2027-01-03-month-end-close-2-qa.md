@@ -18,13 +18,13 @@
 | voice | No script lines skipped | PASS | all lines read |
 | voice | Lines read as written | PASS | all lines match |
 | voice | Every scene found in the recording | PASS | ok |
-| captions | Max 2 lines per caption | PASS | 30 cues |
+| captions | Max 2 lines per caption | PASS | 29 cues |
 | captions | Caption spelling (script-verified words) | PASS | every caption word comes from the approved script |
 | video | Resolution | PASS | 1080×1920 |
 | video | Frame rate | PASS | 30.00 fps |
-| video | Duration | PASS | 58.8 s (allowed 45–60 s) |
-| audio | Integrated loudness -14 LUFS (±1) | PASS | -14.1 LUFS |
-| audio | True peak ≤ -1 dBTP | PASS | -4.4 dBTP |
+| video | Duration | PASS | 59.3 s (allowed 45–60 s) |
+| audio | Integrated loudness -14 LUFS (±1) | PASS | -14.0 LUFS |
+| audio | True peak ≤ -1 dBTP | PASS | -4.7 dBTP |
 | rules | No government topics (tax, budget, RBI, regulation) | PASS | none found |
 | rules | No buy/sell calls | PASS | none found |
 | rules | Disclaimer on screen | PASS | Educational only. Not investment advice. |
@@ -65,14 +65,14 @@
 | Scene | Line | Match | Status |
 |---|---|---|---|
 | open | Doosra din. | 100% | ok |
-| open | File khul gayi. | 100% | ok |
-| open | Sirf twenty minute mein. | 100% | ok |
+| open | File khul gayi... | 100% | ok |
+| open | sirf twenty minute mein. | 100% | ok |
 | chat | Kavita, hum books close kar rahe hain. | 100% | ok |
-| crash | Nahi. | 100% | ok |
-| crash | Nahi nahi nahi. | 100% | ok |
-| crash | Maine save nahi kiya. | 100% | ok |
-| crash | Please. | 100% | ok |
-| crash | Bas ek baar respond kar de. | 100% | ok |
+| crash | Nahi... | 100% | ok |
+| crash | nahi nahi nahi! | 100% | ok |
+| crash | Maine save hi nahi kiya! | 100% | ok |
+| crash | Please... | 100% | ok |
+| crash | bas ek baar respond kar de. | 100% | ok |
 | crash | Ravi! | 100% | ok |
 | end | Sab theek hai. | 100% | ok |
 | end | Almost. | 100% | ok |
@@ -82,6 +82,6 @@
 | Scene | Start (s) | End (s) |
 |---|---|---|
 | open | 0.00 | 4.48 |
-| chat | 4.48 | 37.38 |
-| crash | 37.38 | 55.70 |
-| end | 55.70 | 58.83 |
+| chat | 4.48 | 37.57 |
+| crash | 37.57 | 56.22 |
+| end | 56.22 | 59.35 |

@@ -96,10 +96,10 @@ def test_merge_split_numbers():
 def test_dialogue_script_parsing():
     ep = script.load(EP.parent / "2027-01-03-month-end-close-1")
     assert ep.is_dialogue and ep.lines[0]["speaker"] == "priya"
-    assert ep.lines[1]["text"] == "Priya, cabin mein! Quick five-minute meeting."
+    assert ep.lines[1]["text"] == "Priya, zara cabin mein aana. Quick five-minute meeting. Promise!"
     beats = [l["pause_after"] for l in ep.lines if l["pause_after"]]
     assert beats == [1.4, 0.8, 0.8]
-    assert ep.lines[3]["beat_card"] == "Fifty minutes baad..."
+    assert ep.lines[1]["beat_card"] == "Fifty minute baad..."
     assert ep.lines[1]["tags"] == ["happy", "point"]        # MEHTA (happy, point): ...
     assert all(t.line >= 0 for t in ep.tokens)
 
@@ -119,11 +119,11 @@ def test_hinglish_tts_and_fold():
 def test_hinglish_alignment_tolerates_spelling():
     from pipeline.transcribe import align
     ep = script.load(EP.parent / "2027-01-03-month-end-close-3")
-    line = ep.lines[0]                         # "Deadline ka din. Aur file gayab hai."
+    line = ep.lines[0]                         # "Aaj deadline hai. Aur file gayab hai."
     toks = [t for t in ep.tokens if t.line == line["idx"]]
     import dataclasses
     sub = dataclasses.replace(ep, tokens=toks)
-    heard = ["Deadline", "ka", "din.", "Or", "file", "ग़ायब", "he."]
+    heard = ["Aaj", "deadline", "he.", "Or", "file", "ग़ायब", "hai."]
     al = align(sub, [{"word": w, "start": i * .3, "end": i * .3 + .25} for i, w in enumerate(heard)])
     assert al["sentences"][0]["status"] == "ok", al["sentences"]
 
