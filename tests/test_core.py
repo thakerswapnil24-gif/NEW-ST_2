@@ -196,3 +196,35 @@ def test_speech_bounds_drops_bleed_from_neighbouring_lines(tmp_path):
                     str(wav)], check=True)
     s, e = speech_bounds(wav, 0.0, 3.4)
     assert 1.05 <= s <= 1.15 and 2.6 <= e <= 2.75, (s, e)     # tail dropped; inner pause kept
+
+
+def test_delivery_moods_and_shaping(tmp_path):
+    """Mood comes from the direction, else the character; shaping moves the pitch, not the length."""
+    import subprocess
+    from pipeline import delivery
+    from pipeline.dialogue import gap_before
+    bunty = {"mood": "happy", "voice": {"model": "in-male-2", "pitch": 2, "pace": 0.88, "formant": 1.06}}
+    assert delivery.mood(["smug", "point", "react:deadpan"], bunty) == "smug"
+    assert delivery.mood(["point"], bunty) == "happy"
+    assert delivery.mood([], {}) == "neutral"
+    d = delivery.settings(bunty["voice"], "shocked")
+    assert d["pace"] == pytest.approx(0.88 / 1.08) and d["pitch"] == pytest.approx(3.8) and d["formant"] == 1.06
+    assert delivery.settings({"pitch": -4, "range": 0.7}, "deadpan")["range"] == pytest.approx(0.95 * 0.7)
+    assert delivery.settings({"pitch": -4}, "neutral")["formant"] == pytest.approx(2 ** (-1.6 / 12))
+    # a gliding tone: range 0 flattens it, pitch +12 doubles its median, length unchanged
+    src = tmp_path / "glide.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                    "aevalsrc='0.4*sin(2*PI*(150*t+40*t*t))+0.2*sin(4*PI*(150*t+40*t*t))':d=1.5:s=24000",
+                    str(src)], check=True)
+    flat, up = tmp_path / "flat.wav", tmp_path / "up.wav"
+    delivery.shape(src, flat, 0.0, 0.0, 1.0)
+    delivery.shape(src, up, 12.0, 1.0, 1.0)
+    import parselmouth
+    from parselmouth.praat import call
+    med = lambda f: call(parselmouth.Sound(str(f)).to_pitch(), "Get quantile", 0, 0, 0.5, "Hertz")  # noqa: E731
+    assert delivery.f0_spread(flat) < 0.5 * delivery.f0_spread(src)
+    assert med(up) == pytest.approx(2 * med(src), rel=0.08)
+    assert parselmouth.Sound(str(up)).duration == pytest.approx(1.5, abs=0.02)
+    a, b = {"speaker": "mehta", "text": "Kya?"}, {"speaker": "priya", "text": "Haan."}
+    assert gap_before(None, a) == 0 and gap_before(a, b) == 0.3 and gap_before(b, a) == 0.4
+    assert gap_before(b, {"speaker": "priya", "text": "Aur."}) == 0.25

@@ -39,6 +39,17 @@ words that were not heard as written.
 Spell Hindi the common way (`hai, nahi, woh, toh, mein`); avoid Hindi words that are also English words
 (`the, to, do, me, is, use`): write `toh`, `mein`.
 
+## How the AI voices act (`pipeline/delivery.py`)
+
+Each line is said in its mood: the first mood in its direction (`MEHTA (smug, explain):`), else the
+character's `mood:`. The mood sets speed, pitch, how far the pitch moves, and energy: shocked is quick,
+high and swinging; deadpan is slower, lower and flat. So **the direction you write is how the line is
+acted**: pick it for the delivery, not only for the face. Moods: neutral, happy, laugh, smug, deadpan,
+confused, shocked, nervous, angry.
+Per character in `series.yaml`: `range:` narrows or widens every mood (Ravi 0.85, calm; the spreadsheet
+0.7, a system dialog), and `formant:` sets the timbre (Bunty 1.06, younger; Ravi 0.92, deeper; same base voice).
+Turn-taking: 0.3 s after a question or exclamation, 0.25 s when the same speaker goes on, 0.4 s otherwise.
+
 ## Picture and words must agree
 Write what the viewer sees: a face-to-face scene is a **meeting**, not a call; a phone line uses
 `pose: phone` with the other person off-screen or in `toon-chat`; a line about a screen needs one in shot

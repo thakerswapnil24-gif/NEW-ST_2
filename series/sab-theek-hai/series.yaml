@@ -25,7 +25,9 @@ hinglish_words:
 pronounce:
   "FINAL_FINAL_REAL_USE_THIS": "final final real use this"
 # voice: me  -> your recording (voice.m4a holds ONLY these lines, in script order)
-# voice: {model: <id>, pitch: semitones, pace: length scale (<1 faster)}
+# voice: {model: <id>, pitch: semitones, pace: length scale (<1 faster),
+#         formant: ratio (optional), range: x pitch movement (optional)}
+# Each line is also said in its mood (script direction or `mood:`): see pipeline/delivery.py
 # in-* = Kokoro Indian-English voices (default); Piper US voices also allowed.
 # All listed voices have commercial-use licences (pipeline/tts.py).
 characters:
@@ -50,7 +52,7 @@ characters:
     label: BUNTY
     name: Bunty
     role: Intern
-    voice: {model: in-male-2, pitch: 2, pace: 0.88}
+    voice: {model: in-male-2, pitch: 2, pace: 0.88, formant: 1.06}   # young: lighter timbre
     mood: happy
     idle_pose: rest
     look: {skin: "#D9A07A", hair: "#2A1A12", hair_style: spiky, shirt: "#FF5A5F", trouser: "#3D5A80", shoes: "#FFFFFF"}
@@ -66,7 +68,7 @@ characters:
     label: RAVI
     name: Restart Ravi
     role: IT
-    voice: {model: in-male-2, pitch: -2, pace: 1.0}
+    voice: {model: in-male-2, pitch: -2, pace: 1.0, formant: 0.92, range: 0.85}   # same base voice as Bunty: deeper timbre, calm (never panics)
     mood: deadpan
     idle_pose: rest
     look: {skin: "#A86B45", hair: "#121212", hair_style: short, shirt: "#3D7BFF", headset: true, trouser: "#2B2F3A"}
@@ -74,7 +76,7 @@ characters:
     label: SHEET
     name: "FINAL_FINAL_REAL.xlsx"
     role: A spreadsheet with feelings
-    voice: {model: in-female-1, pitch: -4, pace: 0.95}   # low and quick (CHARACTERS.md)
+    voice: {model: in-female-1, pitch: -4, pace: 0.95, range: 0.7}   # low and quick; narrow tune, like a system dialog (CHARACTERS.md)
     mood: nervous
     idle_pose: rest
     look: {kind: spreadsheet, shirt: "#1E7B45"}

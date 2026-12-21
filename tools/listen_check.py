@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT))
 
 import numpy as np  # noqa: E402
 
-from pipeline import dialogue, hinglish, script  # noqa: E402
+from pipeline import delivery, dialogue, hinglish, script  # noqa: E402
 from pipeline.script import norm  # noqa: E402
 
 _MODEL = None
@@ -64,7 +64,7 @@ def check(folder: str, report: list) -> int:
             c = chars[l["speaker"]]
             v = c["test_voice"] if c["voice"] == "me" else c["voice"]
             wav = Path(td) / f"{l['idx']}.wav"
-            dialogue.synth_line(l["text"], v, wav, ep.series)
+            dialogue.synth_line(l["text"], v, wav, ep.series, delivery.mood(l.get("tags"), c))
             hi, en = hear(wav, "hi"), hear(wav, "en")
             got = keys(hi, key) | keys(en, key)
             got |= {g[:-1] for g in got if g.endswith("s")}           # minutes / minute

@@ -22,9 +22,9 @@
 | captions | Caption spelling (script-verified words) | PASS | every caption word comes from the approved script |
 | video | Resolution | PASS | 1080×1920 |
 | video | Frame rate | PASS | 30.00 fps |
-| video | Duration | PASS | 57.2 s (allowed 45–60 s) |
+| video | Duration | PASS | 55.4 s (allowed 45–60 s) |
 | audio | Integrated loudness -14 LUFS (±1) | PASS | -14.0 LUFS |
-| audio | True peak ≤ -1 dBTP | PASS | -4.2 dBTP |
+| audio | True peak ≤ -1 dBTP | PASS | -4.5 dBTP |
 | rules | No government topics (tax, budget, RBI, regulation) | PASS | none found |
 | rules | No buy/sell calls | PASS | none found |
 | rules | Disclaimer on screen | PASS | Educational only. Not investment advice. |
@@ -80,6 +80,6 @@
 | Scene | Start (s) | End (s) |
 |---|---|---|
 | open | 0.00 | 4.65 |
-| chat | 4.65 | 38.13 |
-| crash | 38.13 | 54.07 |
-| end | 54.07 | 57.19 |
+| chat | 4.65 | 37.20 |
+| crash | 37.20 | 52.29 |
+| end | 52.29 | 55.41 |
