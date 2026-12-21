@@ -13,7 +13,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from . import audio, tts
+from . import audio, hinglish, tts
 from .transcribe import align, transcribe
 
 LEAD_IN = 0.7       # title card on screen before the first line
@@ -25,7 +25,10 @@ TAIL = 1.4          # end card hold after the last line
 def say(text: str, series: dict) -> str:
     for k, v in (series.get("pronounce") or {}).items():
         text = re.sub(re.escape(k), v, text, flags=re.I)
-    return tts.speakable(text)
+    text = tts.speakable(text)
+    if hinglish.is_hinglish(series):
+        text = hinglish.to_tts(text, hinglish.lexicon(series))
+    return text
 
 
 def _ff(*args):
@@ -51,9 +54,20 @@ def level(src: Path, dst: Path, target_mean_db: float = -21.0) -> None:
 
 
 def whisper_prompt(ep) -> str:
-    """Prime the transcriber with the series' names and Hindi phrases."""
-    names = [c["name"].split()[0] for c in ep.series["characters"].values() if c.get("label") != "SHEET"]
+    """Prime the transcriber with the series' names and Hindi phrases.
+
+    Hinglish: the episode's Hindi words in Roman script, which steers Whisper to write
+    Roman Hinglish. Only vocabulary, not the lines, so it is not handed the answer."""
+    names = [c["label"].title() for c in ep.series["characters"].values() if c.get("label") != "SHEET"]
+    if hinglish.is_hinglish(ep.series):
+        lex = hinglish.lexicon(ep.series)
+        words = dict.fromkeys(w.lower() for l in ep.lines for w in hinglish.hindi_words(l["text"], lex))
+        return "Hinglish office comedy. " + ", ".join(names) + ". " + " ".join(list(words)[:90]) + "."
     return ", ".join(list(ep.series.get("pronounce", {})) + names) + "."
+
+
+def whisper_lang(ep) -> str:
+    return "hi" if hinglish.is_hinglish(ep.series) else "en"
 
 
 def my_lines(ep) -> list[dict]:
@@ -71,7 +85,7 @@ def cut_my_lines(ep, recording: Path, work: Path) -> tuple[dict[int, Path], dict
     mine = {l["idx"] for l in my_lines(ep)}
     toks = [t for t in ep.tokens if t.line in mine]
     sub = dataclasses.replace(ep, tokens=toks)
-    words = transcribe(clean, ep.out / "my_transcript.json", whisper_prompt(ep))
+    words = transcribe(clean, ep.out / "my_transcript.json", whisper_prompt(ep), whisper_lang(ep))
     al = align(sub, words)
     clips = {}
     for li in sorted(mine):
@@ -81,7 +95,10 @@ def cut_my_lines(ep, recording: Path, work: Path) -> tuple[dict[int, Path], dict
         s = max(0.0, min(a for a, _ in times) - 0.08)
         e = max(b for _, b in times) + 0.15
         clip = work / f"line_{li:03d}.wav"
-        _ff("-i", str(clean), "-af", f"atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS", str(clip))
+        # word timings can run into the pause after a line: trim silence at both ends
+        trim = "silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.05"
+        _ff("-i", str(clean), "-af", f"atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS,{trim},areverse,{trim},areverse",
+            str(clip))
         clips[li] = clip
     # only your lines count for skipped/changed checks
     al["sentences"] = [s for s in al["sentences"] if s.get("line") in mine]

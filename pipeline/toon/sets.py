@@ -217,6 +217,7 @@ class Set:
     floor = FLOOR
     desk_top = None           # world y of the desk top (props and the spreadsheet stand on it)
     slots = (300, 780)        # default x positions for the cast, left to right
+    clock = (6, 58)           # wall-clock time shown; the scene's `clock:` sets it (layouts/toon.py)
 
     def back(self, ctx, t):
         raise NotImplementedError
@@ -226,7 +227,7 @@ class Set:
 
 
 class Cabin(Set):
-    """The finance head's cabin: skyline window, certificates, clock stuck at 6:58."""
+    """The finance head's cabin: skyline window, certificates, wall clock."""
     name = "cabin"
     desk_top = 1260
     slots = (290, 690)
@@ -244,7 +245,7 @@ class Cabin(Set):
         _window(ctx, 300, 470, 520, 420, t, blinds=0.32)
         _frame(ctx, 90, 520, 150, 120, "cert")
         _frame(ctx, 90, 680, 150, 120, "chart")
-        _clock(ctx, 920, 560, 62, t)
+        _clock(ctx, 920, 560, 62, t, *self.clock)
         _wood_floor(ctx)
         _plant(ctx, 950, 1300, 0.95, t)
         # bookshelf
@@ -321,7 +322,7 @@ class OpenOffice(Set):
             ctx.rectangle(-30, -30, 60, 60)
             fill_ink(ctx, col, 4)
             ctx.restore()
-        _clock(ctx, 540, 330, 54, t)
+        _clock(ctx, 540, 330, 54, t, *self.clock)
         _wood_floor(ctx, base="#9FA8B5", line="#8892A0")
         _plant(ctx, 70, 1310, 0.8, t)
 
@@ -333,6 +334,22 @@ class OpenOffice(Set):
         rrect(ctx, 990, 1300, 70, 100, 8)    # a sad mug on the partition
         fill_ink(ctx, "#FFFFFF", 6)
         draw_text(ctx, ":(", 1025, 1350, 30, "black", INK, "cc")
+
+
+class Workstation(OpenOffice):
+    """Priya's own desk on the open floor: monitor with the spreadsheet, nameplate."""
+    name = "desk"
+    desk_top = 1270
+    slots = (300, 800)
+
+    def front(self, ctx, t):
+        _desk(ctx, 470, 1110, 1270, colour="#A0714A")
+        _monitor(ctx, 985, 1272, w=190, h=130, glow="#BFF0C9", t=t)
+        rrect(ctx, 520, 1216, 170, 50, 6)
+        fill_ink(ctx, "#2B2B2B", 5)
+        draw_text(ctx, "PRIYA - FP&A", 605, 1241, 22, "black", "#2EC4A6", "cc")
+        rrect(ctx, 700, 1214, 56, 52, 8)        # mug
+        fill_ink(ctx, "#F4C542", 5)
 
 
 class Pantry(Set):
@@ -436,4 +453,4 @@ class ITDesk(Set):
         _monitor(ctx, 1000, 1272, w=150, h=110, glow="#2EE59D", t=t)
 
 
-SETS = {c.name: c() for c in (Cabin, OpenOffice, Pantry, ITDesk)}
+SETS = {c.name: c() for c in (Cabin, OpenOffice, Workstation, Pantry, ITDesk)}

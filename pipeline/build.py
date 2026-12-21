@@ -80,7 +80,7 @@ def _dialogue_audio(ep, out: Path, work: Path, f: dict, fps: int):
     clean = out / "voice_clean.wav"
     audio.normalize(asm["track"], clean)          # no pause trimming: comic timing stays
     total = asm["total"]
-    words = transcribe(clean, out / "transcript.json", dialogue.whisper_prompt(ep))
+    words = transcribe(clean, out / "transcript.json", dialogue.whisper_prompt(ep), dialogue.whisper_lang(ep))
     cap_words = dialogue.caption_words(ep, asm["spans"], words)
     my = asm["my_alignment"] or {}
     sentences = list(my.get("sentences", []))

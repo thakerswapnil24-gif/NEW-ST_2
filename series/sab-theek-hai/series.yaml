@@ -9,11 +9,20 @@ style: toon                   # full-screen cartoon layouts (pipeline/layouts/to
 disclaimer_on_screen: "Fictional comedy. Educational only. Not investment advice."
 overlay:
   hook: "Wait for the end 😂"
-# How the TTS should say words it gets wrong. Captions always show the script spelling.
-pronounce:
-  "Sab theek hai": "Sub teek high"
-  "Didi": "Dee dee"
-  "Mehta": "Mayta"
+# Dialogue is Hinglish in Roman script (pipeline/hinglish.py). Subtitles show the script
+# spelling; for TTS, Hindi words are swapped for Devanagari from the built-in lexicon plus
+# hinglish_words below. Any other word is read as English (qa.md lists them per episode).
+language: hinglish
+hinglish_words:
+  priya: प्रिया
+  mehta: मेहता
+  bunty: बंटी
+  kavita: कविता
+  ravi: रवि
+  khatam: ख़त्म
+  yahin: यहीं
+# How the TTS should say words it still gets wrong. Captions always show the script spelling.
+pronounce: {}
 # voice: me  -> your recording (voice.m4a holds ONLY these lines, in script order)
 # voice: {model: <id>, pitch: semitones, pace: length scale (<1 faster)}
 # in-* = Kokoro Indian-English voices (default); Piper US voices also allowed.

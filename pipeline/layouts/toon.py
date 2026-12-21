@@ -72,6 +72,19 @@ def rich_text(ctx, text, x, y, size, weight, fill, anchor="cc", stroke=0, alpha=
     return w
 
 
+def clock_times(spec) -> list[tuple[int, int]]:
+    """Scene `clock:` "9:30", or a list ["11:50", "12:40"] that advances at each time card."""
+    if not spec:
+        return [sets.Set.clock]
+    out = []
+    for v in ([spec] if isinstance(spec, str) else spec):
+        hh, mm = (int(x) for x in str(v).split(":"))
+        if not (0 <= hh < 24 and 0 <= mm < 60):
+            raise ValueError(f"clock {v!r} is not a time of day")
+        out.append((hh % 12, mm))
+    return out
+
+
 def wrap_words(words, size, max_w, weight="black"):
     lines, cur, w = [], [], 0.0
     sp = text_width(" ", size, weight)
@@ -262,6 +275,7 @@ class ToonScene(_Toon):
         self.set = sets.SETS[self.cfg.get("set", "office")]
         self.block = director.blocking(self.cfg, self.lines, self.set.slots)
         self.plan = director.plan(self.cfg, self.lines, self.block, self.chars)
+        self.clocks = clock_times(self.cfg.get("clock"))
         self.scale = 0.95 if len(self.block) <= 2 else 0.8
 
     def _floor(self, cid):
@@ -309,6 +323,9 @@ class ToonScene(_Toon):
         ctx.translate(540 + dx, 960 + dy)
         ctx.scale(z, z)
         ctx.translate(-cx, -cy)
+        # the wall clock moves on at each time card ("Fifty minutes baad...")
+        passed = sum(1 for c in self.plan.get("cards", []) if gt >= (c["t0"] + c["t1"]) / 2)
+        self.set.clock = self.clocks[min(passed, len(self.clocks) - 1)]
         self.set.back(ctx, gt)
         speaking = next((l for l in self.lines if l["start"] <= gt <= l["end"]), None)
         for k, (cid, b) in enumerate(sorted(self.block.items(), key=lambda kv: kv[1]["on"] == "desk")):
@@ -383,6 +400,7 @@ class ToonChat(_Toon):
         ctx.translate(540, 960)
         ctx.scale(1.15, 1.15)
         ctx.translate(-540, -960)
+        self.set.clock = clock_times(self.cfg.get("clock"))[0]
         self.set.back(ctx, gt)
         self.set.front(ctx, gt)
         ctx.restore()

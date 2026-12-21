@@ -9,13 +9,13 @@ layout: toon
 music_mood: playful
 title_options:
   - "Month-End Close, Day One | Sab Theek Hai Pvt. Ltd. (Part {part}/{parts})"
-  - "The Quick Five-Minute Call (Part {part}/{parts})"
+  - "Sir Ki Quick Five-Minute Meeting 😅 (Part {part}/{parts})"
 summary: >-
-  Month-end close week begins. Mehta Sir needs a quick five-minute call, and Bunty
+  Month-end close week begins. Mehta Sir calls a quick five-minute meeting, and Bunty
   has automated the entire close. With one button.
-tags: [office comedy, finance humour, month end close, corporate life, intern]
+tags: [hindi comedy, hinglish, office comedy, finance humour, month end close, corporate life, intern]
 pinned_comment: >-
-  Be honest: how long was your last "quick five-minute call"? Part {next_part} is up next.
+  Sach batao: aapki last "quick five-minute meeting" kitni lambi thi? Part {next_part} next hai.
 facts:
   model: constants
   inputs: {part: 1, parts: 3, next_part: 2}
@@ -23,19 +23,21 @@ thumbnail:
   style: comedy
   cast: [mehta, priya]
   badge: "PART {part}/{parts}"
-  hooks: ["Quick five-minute call?", "Directionally, five minutes"]
-overlay: {title: "Month-end close, Day {part} 😅"}
+  hooks: ["Bas five-minute meeting?", "Directionally, five hi hai"]
+overlay: {title: "Month-end close, Din {part} 😅"}
 scenes:
   open:
     layout: toon
     heading: "Day one"
-    set: office
+    set: desk
+    clock: "9:30"
     cast: [priya]
-    stamp: {kicker: "PART {part} OF {parts}", title: "MONTH-END CLOSE", sub: "Nothing can go wrong 🙂"}
-  call:
+    stamp: {kicker: "PART {part} OF {parts}", title: "MONTH-END CLOSE", sub: "Kya hi galat hoga 🙂"}
+  meeting:
     layout: toon
-    heading: "The quick call"
+    heading: "The quick meeting"
     set: cabin
+    clock: ["11:50", "12:40"]       # moves on at the "Fifty minutes baad..." card
     cast: [priya, mehta]
     blocking: {priya: {prop: paper, pose: hold}}
   automation:
@@ -43,39 +45,40 @@ scenes:
     heading: "Bunty automates"
     set: pantry
     cast: [priya, bunty]
+    blocking: {bunty: {prop: laptop, pose: hold}}   # the laptop shows the window and its X
   end:
     layout: toon
     end: true
     heading: "Sab theek hai"
     set: office
+    clock: "6:58"
     cast: [priya]
-    stamp: {title: "SAB THEEK HAI.", sub: "Tomorrow: the file 📁"}
+    stamp: {title: "SAB THEEK HAI.", sub: "Kal: woh file 📁"}
     end_kicker: "PART {next_part} NEXT →"
 ---
 
 [[scene: open]]
-PRIYA (happy, med): It's month-end close week. Day one. Nothing can go wrong.
+PRIYA (happy, med): Month-end ka pehla din. Kya hi galat hoga?
 
-[[scene: call]]
-MEHTA (happy, point): Priya! Quick five-minute call?
-PRIYA (neutral): Of course, sir.
-[beat 1.4: Fifty minutes later...]
-MEHTA (smug, explain): And that is why the coffee machine should be its own cost centre.
-PRIYA (deadpan, close): Sir, that was fifty minutes.
-MEHTA (smug, shrug): Directionally, five.
-MEHTA (point): Also, send me the numbers before lunch.
-PRIYA (deadpan): Sir, it is lunch.
-MEHTA (laugh): Then directionally, breakfast.
+[[scene: meeting]]
+MEHTA (happy, point): Priya, cabin mein! Quick five-minute meeting.
+PRIYA (neutral): Haan sir, bilkul.
+[beat 1.4: Fifty minutes baad...]
+MEHTA (smug, explain): Isiliye coffee machine ka alag cost centre chahiye.
+PRIYA (deadpan, close): Sir, fifty minutes ho gaye.
+MEHTA (smug, shrug): Directionally, five hi hai.
+MEHTA (point): Lunch se pehle numbers bhejna.
+PRIYA (deadpan): Sir, lunch ho chuka hai.
+MEHTA (laugh): Toh directionally, breakfast.
 
 [[scene: automation]]
-BUNTY (laugh, cheer): Didi, relax. I automated the entire close last night!
-PRIYA (shocked): The entire close?
-BUNTY (smug, point): Every click. One button.
-PRIYA (confused): Which button, Bunty?
-BUNTY (happy, explain, react:deadpan): The one that says close.
+BUNTY (laugh, cheer): Didi, chill! Maine poora close automate kar diya!
+BUNTY (smug, point): Har click. Bas ek button.
+PRIYA (confused): Kaunsa button, Bunty?
+BUNTY (happy, explain, react:deadpan): Jis pe close likha hai.
 [beat]
-PRIYA (deadpan, close): That's the X on the window.
-BUNTY (laugh, cheer): And it works every single time!
+PRIYA (deadpan, close): Woh window ka X hai.
+BUNTY (laugh, cheer): Aur har baar kaam karta hai!
 
 [[scene: end]]
-PRIYA (deadpan, close): Day one. Sab theek hai.
+PRIYA (deadpan, close): Pehla din. Sab theek hai.

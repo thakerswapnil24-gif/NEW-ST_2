@@ -96,12 +96,42 @@ def test_merge_split_numbers():
 def test_dialogue_script_parsing():
     ep = script.load(EP.parent / "2027-01-03-month-end-close-1")
     assert ep.is_dialogue and ep.lines[0]["speaker"] == "priya"
-    assert ep.lines[1]["text"] == "Priya! Quick five-minute call?"
+    assert ep.lines[1]["text"] == "Priya, cabin mein! Quick five-minute meeting."
     beats = [l["pause_after"] for l in ep.lines if l["pause_after"]]
     assert beats == [1.4, 0.8]
-    assert ep.lines[2]["beat_card"] == "Fifty minutes later..."
+    assert ep.lines[2]["beat_card"] == "Fifty minutes baad..."
     assert ep.lines[1]["tags"] == ["happy", "point"]        # MEHTA (happy, point): ...
     assert all(t.line >= 0 for t in ep.tokens)
+
+
+def test_hinglish_tts_and_fold():
+    from pipeline import hinglish
+    lex = hinglish.LEXICON
+    assert hinglish.to_tts("Sir, fifty minutes ho gaye.", lex) == "Sir, fifty minutes हो गए."
+    assert hinglish.english_words("Maine save nahi kiya.", lex) == ["save"]
+    # Hinglish has no fixed spelling; Whisper may also write Devanagari
+    for a, b in [("woh", "wo"), ("theek", "thik"), ("nahin", "नहीं"), ("mein", "में"), ("maine", "मैंने"),
+                 ("chahiye", "चाहिए"), ("button", "बटन"), ("fifty", "फिफ्टी")]:
+        assert hinglish.fold(a) == hinglish.fold(b), (a, b)
+    assert hinglish.fold("kal") != hinglish.fold("close")
+
+
+def test_hinglish_alignment_tolerates_spelling():
+    from pipeline.transcribe import align
+    ep = script.load(EP.parent / "2027-01-03-month-end-close-3")
+    line = ep.lines[0]                         # "Deadline ka din. Aur file gayab hai."
+    toks = [t for t in ep.tokens if t.line == line["idx"]]
+    import dataclasses
+    sub = dataclasses.replace(ep, tokens=toks)
+    heard = ["Deadline", "ka", "din.", "Or", "file", "ग़ायब", "he."]
+    al = align(sub, [{"word": w, "start": i * .3, "end": i * .3 + .25} for i, w in enumerate(heard)])
+    assert al["sentences"][0]["status"] == "ok", al["sentences"]
+
+
+def test_scene_clock():
+    from pipeline.layouts.toon import clock_times
+    assert clock_times(None) == [(6, 58)]
+    assert clock_times(["11:50", "12:40"]) == [(11, 50), (0, 40)]
 
 
 def test_toon_director_plan():

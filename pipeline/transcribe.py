@@ -10,6 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
+from . import hinglish
 from .script import Episode, norm
 
 
@@ -27,10 +28,17 @@ def merge_split_numbers(words: list[dict]) -> list[dict]:
     return out
 
 
-def transcribe(audio: Path, cache: Path, prompt: str = "") -> list[dict]:
-    """Word list [{word, start, end, prob}]; cached next to the outputs."""
+def transcribe(audio: Path, cache: Path, prompt: str = "", language: str = "en") -> list[dict]:
+    """Word list [{word, start, end, prob}]; cached next to the outputs (per language and prompt).
+
+    Hinglish is transcribed as language "hi" with a Roman-script Hinglish prompt, which
+    makes Whisper write Roman Hinglish rather than Devanagari (tested 21 Dec 2026, small).
+    """
+    key = f"{language}|{prompt}"
     if cache.exists() and cache.stat().st_mtime > audio.stat().st_mtime:
-        return merge_split_numbers(json.loads(cache.read_text()))
+        cached = json.loads(cache.read_text())
+        if isinstance(cached, dict) and cached.get("key") == key:
+            return merge_split_numbers(cached["words"])
     from faster_whisper import WhisperModel
 
     model = WhisperModel(os.getenv("WHISPER_MODEL", "small"),
@@ -38,13 +46,13 @@ def transcribe(audio: Path, cache: Path, prompt: str = "") -> list[dict]:
                          compute_type=os.getenv("WHISPER_COMPUTE_TYPE", "int8"))
     pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(audio), "-f", "f32le", "-ac", "1",
                           "-ar", "16000", "-"], capture_output=True, check=True).stdout
-    segments, _info = model.transcribe(np.frombuffer(pcm, dtype=np.float32), language="en", word_timestamps=True,
+    segments, _info = model.transcribe(np.frombuffer(pcm, dtype=np.float32), language=language, word_timestamps=True,
                                        vad_filter=False, beam_size=5,
                                        initial_prompt=prompt or "Rupees, lakh, crore, SIP, compounding.")
     words = [{"word": w.word.strip(), "start": round(w.start, 3), "end": round(w.end, 3),
               "prob": round(w.probability, 3)}
              for seg in segments for w in (seg.words or [])]
-    cache.write_text(json.dumps(words, indent=1))
+    cache.write_text(json.dumps({"key": key, "words": words}, indent=1, ensure_ascii=False))
     return merge_split_numbers(words)
 
 
@@ -54,10 +62,11 @@ def align(ep: Episode, words: list[dict]) -> dict:
     Returns caption words (script spelling where matched, spoken word where the
     reader changed something), per-sentence status and scene start times.
     """
+    key = hinglish.fold if hinglish.is_hinglish(ep.series) else (lambda w: w)
     s_idx = [i for i, t in enumerate(ep.tokens) if t.norm]
     w_idx = [j for j, w in enumerate(words) if norm(w["word"])]
-    a = [ep.tokens[i].norm for i in s_idx]
-    b = [norm(words[j]["word"]) for j in w_idx]
+    a = [key(ep.tokens[i].norm) for i in s_idx]
+    b = [key(norm(words[j]["word"])) for j in w_idx]
     sm = SequenceMatcher(None, a, b, autojunk=False)
 
     tok_time: dict[int, tuple[float, float]] = {}

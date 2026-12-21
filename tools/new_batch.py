@@ -113,6 +113,8 @@ def main():
         (folder / "script.md").write_text(
             "---\n" + f"# Batch {batch}, Part {part}/3 ({p['beat']}). Running gag: TODO. "
             "Callback planted in Part 1, paid off in Part 3: TODO.\n"
+            + (f"# Write to series/{a.series}/CHARACTERS.md: looks, address forms, catchphrases, 'Never' lists.\n"
+               if (ROOT / "series" / a.series / "CHARACTERS.md").exists() else "")
             + yaml.safe_dump(meta, sort_keys=False, allow_unicode=True, width=100) + "---\n\n" + "\n".join(body),
             encoding="utf-8")
         print(folder.relative_to(ROOT))
