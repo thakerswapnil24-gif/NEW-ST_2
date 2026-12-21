@@ -1,5 +1,6 @@
 """Scaffold a 3-part comedy batch: three episode folders on the series' publish day(s),
-with layouts already rotated (Part 1 desk, Part 2 chat, Part 3 desk + chat).
+with layouts and sets already rotated (toon style: Part 1 office/cabin/pantry, Part 2 chat + IT,
+Part 3 IT/chat/office/cabin).
 
     python tools/new_batch.py --theme "Appraisal season" --week-of 2027-01-11 [--series sab-theek-hai]
 """
@@ -15,6 +16,16 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
+# toon style: (scene id, layout, set); sets rotate so no two parts share a structure
+TOON_PLAN = {
+    1: {"hero": "toon", "beat": "Setup", "scenes": [("open", "toon", "office"), ("setup", "toon", "cabin"),
+                                                    ("twist", "toon", "pantry"), ("end", "toon", "office")]},
+    2: {"hero": "toon-chat", "beat": "Escalation", "scenes": [("open", "toon", "office"), ("chat", "toon-chat", "office"),
+                                                              ("worse", "toon", "it"), ("end", "toon", "it")]},
+    3: {"hero": "toon", "beat": "Payoff", "scenes": [("open", "toon", "office"), ("crisis", "toon", "it"),
+                                                     ("ping", "toon-chat", "office"), ("payoff", "toon", "office"),
+                                                     ("end", "toon", "cabin")]},
+}
 PLAN = {
     1: {"hero": "desk", "beat": "Setup", "scenes": [("open", "title-card"), ("setup", "desk"),
                                                     ("twist", "desk"), ("end", "title-card")]},
@@ -48,11 +59,25 @@ def main():
         if folder.exists():
             raise SystemExit(f"{folder} exists; not overwriting")
         folder.mkdir(parents=True)
-        p = PLAN[part]
+        toon = series.get("style") == "toon"
+        p = TOON_PLAN[part] if toon else PLAN[part]
         scenes = {}
-        for sid, lay in p["scenes"]:
+        for sc in p["scenes"]:
+            sid, lay = sc[0], sc[1]
             cfg = {"layout": lay, "heading": f"TODO {sid}"}
-            if lay == "title-card":
+            if toon:
+                cfg["set"] = sc[2]
+                if lay == "toon-chat":
+                    cfg.update(group="Finance Fam", me="priya")
+                elif sid == "open":
+                    cfg.update(cast=["priya"], stamp={"kicker": "PART {part} OF {parts}", "title": a.theme.upper(),
+                                                      "sub": "TODO one-line sub"})
+                elif sid == "end":
+                    cfg.update(end=True, cast=["priya"], stamp={"title": "SAB THEEK HAI.", "sub": "TODO"},
+                               **({"end_kicker": "PART {next_part} NEXT →"} if part < 3 else {}))
+                else:
+                    cfg["cast"] = ["priya", "mehta"]
+            elif lay == "title-card":
                 cfg.update(title=a.theme.upper(),
                            kicker="PART {part} OF {parts}" if sid == "open" else
                            ("PART {next_part} NEXT" if part < 3 else "SAB THEEK HAI"),
@@ -74,14 +99,22 @@ def main():
                           "hooks": ["TODO three word hook", "TODO second hook here"]},
             "scenes": scenes,
         }
+        if toon:
+            meta["thumbnail"]["emotions"] = ["shocked", "deadpan"]
+            meta["overlay"] = {"title": "TODO short hook with emoji 😅"}
         body = []
-        for sid, lay in p["scenes"]:
+        for sc in p["scenes"]:
+            sid, lay = sc[0], sc[1]
             body.append(f"[[scene: {sid}]]")
-            body.append("PRIYA: TODO." if lay == "title-card" else "MEHTA: TODO.\nPRIYA: TODO.\n[beat]")
+            solo = lay == "title-card" or (toon and sid in ("open", "end"))
+            body.append("PRIYA (deadpan, close): TODO." if solo else
+                        "MEHTA (smug, point): TODO.\nPRIYA (deadpan): TODO.\n[beat]")
             body.append("")
         (folder / "script.md").write_text(
             "---\n" + f"# Batch {batch}, Part {part}/3 ({p['beat']}). Running gag: TODO. "
             "Callback planted in Part 1, paid off in Part 3: TODO.\n"
+            + (f"# Write to series/{a.series}/CHARACTERS.md: looks, address forms, catchphrases, 'Never' lists.\n"
+               if (ROOT / "series" / a.series / "CHARACTERS.md").exists() else "")
             + yaml.safe_dump(meta, sort_keys=False, allow_unicode=True, width=100) + "---\n\n" + "\n".join(body),
             encoding="utf-8")
         print(folder.relative_to(ROOT))

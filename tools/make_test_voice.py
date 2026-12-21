@@ -41,14 +41,8 @@ def main():
         from pipeline.dialogue import my_lines
         mine = my_lines(ep)
         v = ep.series["characters"][mine[0]["speaker"]]["test_voice"]["model"] if mine else a.voice
-        import re
-        pron = ep.series.get("pronounce") or {}
-
-        def said(t):  # same respelling the AI characters get (dialogue.say)
-            for k, rep in pron.items():
-                t = re.sub(re.escape(k), rep, t, flags=re.I)
-            return t
-        sents = [{"text": said(l["text"]), "scene": f"line{l['idx']}"} for l in mine]
+        from pipeline.dialogue import say as said   # same text the AI characters get (Hinglish too)
+        sents = [{"text": said(l["text"], ep.series), "scene": f"line{l['idx']}"} for l in mine]
         tts.synthesize(sents, out, voice=v, tag="synthetic-test-voice", scene_gap=1.0)
     else:
         tts.synthesize(ep.sentences, out, voice=a.voice, tag="synthetic-test-voice")

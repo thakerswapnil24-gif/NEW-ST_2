@@ -2,8 +2,9 @@
 
 * Characters with `voice: me` come from your recording. voice.m4a holds only
   those lines, in script order; they are found by transcribing and aligning it.
-* Other characters are read by local TTS (Kokoro, Indian accent; or Piper) with their own pitch and pace.
-* Clips are levelled, then joined with comic-timing gaps and [beat] pauses.
+* Other characters are read by local TTS (Kokoro, Indian accent; or Piper) with their own pitch and pace,
+  and each line is said in its mood (pipeline/delivery.py): speed, pitch, pitch range and energy.
+* Clips are levelled, then joined with conversational gaps and [beat] pauses.
 Returns each line's exact start/end in the assembled track.
 """
 from __future__ import annotations
@@ -13,11 +14,13 @@ import re
 import subprocess
 from pathlib import Path
 
-from . import audio, tts
+from . import audio, delivery, hinglish, tts
 from .transcribe import align, transcribe
 
 LEAD_IN = 0.7       # title card on screen before the first line
 GAP = 0.4           # between lines
+QUICK_GAP = 0.3     # a comeback to a question or an exclamation
+SAME_GAP = 0.25     # the same speaker carrying on
 SCENE_GAP = 0.35    # extra at a scene change
 TAIL = 1.4          # end card hold after the last line
 
@@ -25,35 +28,91 @@ TAIL = 1.4          # end card hold after the last line
 def say(text: str, series: dict) -> str:
     for k, v in (series.get("pronounce") or {}).items():
         text = re.sub(re.escape(k), v, text, flags=re.I)
-    return tts.speakable(text)
+    text = tts.speakable(text)
+    if hinglish.is_hinglish(series):
+        text = hinglish.to_tts(text, hinglish.lexicon(series))
+    return text
 
 
 def _ff(*args):
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *args], check=True)
 
 
-def synth_line(text: str, v: dict, out: Path, series: dict) -> None:
+def synth_line(text: str, v: dict, out: Path, series: dict, mood: str = "neutral") -> dict:
+    """Voice one line in its mood; returns the delivery settings used (gain goes to level())."""
+    d = delivery.settings(v, mood)
     raw = out.with_suffix(".raw.wav")
-    sr = tts.raw_synth(say(text, series), v["model"], raw, v.get("pace", 1.0))
-    k = 2 ** (float(v.get("pitch", 0)) / 12)
-    chain = f"asetrate={sr * k:.0f},aresample={sr},atempo={1 / k:.4f}," if k != 1 else ""
-    _ff("-i", str(raw), "-af", chain + "aresample=48000", "-ac", "1", str(out))
+    shaped = out.with_suffix(".shaped.wav")
+    tts.raw_synth(say(text, series), v["model"], raw, d["pace"])
+    delivery.shape(raw, shaped, d["pitch"], d["range"], d["formant"])
+    _ff("-i", str(shaped), "-af", "aresample=48000", "-ac", "1", str(out))
     raw.unlink()
+    shaped.unlink()
+    return d
 
 
-def level(src: Path, dst: Path, target_mean_db: float = -21.0) -> None:
+def gap_before(prev: dict | None, line: dict) -> float:
+    """Turn-taking: people answer a question or an exclamation quickly, and a speaker who
+    carries on pauses less than one who hands over."""
+    if prev is None:
+        return 0.0
+    if prev["speaker"] == line["speaker"]:
+        return SAME_GAP
+    return QUICK_GAP if prev["text"].rstrip().endswith(("?", "!")) else GAP
+
+
+def level(src: Path, dst: Path, target_mean_db: float = -21.0, gain: float = 0.0) -> None:
     """Even out loudness between clips (mean RMS), with gentle clean-up."""
     p = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(src), "-af", "volumedetect", "-f", "null", "-"],
                        capture_output=True, text=True)
     mean = float(re.search(r"mean_volume:\s*(-?[\d.]+) dB", p.stderr).group(1))
-    _ff("-i", str(src), "-af", f"highpass=f=80,volume={target_mean_db - mean:.2f}dB", "-ar", "48000",
+    _ff("-i", str(src), "-af", f"highpass=f=80,volume={target_mean_db + gain - mean:.2f}dB", "-ar", "48000",
         "-ac", "1", str(dst))
 
 
 def whisper_prompt(ep) -> str:
-    """Prime the transcriber with the series' names and Hindi phrases."""
-    names = [c["name"].split()[0] for c in ep.series["characters"].values() if c.get("label") != "SHEET"]
+    """Prime the transcriber with the series' names and Hindi phrases.
+
+    Hinglish: the episode's Hindi words in Roman script, which steers Whisper to write
+    Roman Hinglish. Only vocabulary, not the lines, so it is not handed the answer."""
+    names = [c["label"].title() for c in ep.series["characters"].values() if c.get("label") != "SHEET"]
+    if hinglish.is_hinglish(ep.series):
+        lex = hinglish.lexicon(ep.series)
+        words = dict.fromkeys(w.lower() for l in ep.lines for w in hinglish.hindi_words(l["text"], lex))
+        return "Hinglish office comedy. " + ", ".join(names) + ". " + " ".join(list(words)[:90]) + "."
     return ", ".join(list(ep.series.get("pronounce", {})) + names) + "."
+
+
+def whisper_lang(ep) -> str:
+    return "hi" if hinglish.is_hinglish(ep.series) else "en"
+
+
+def speech_bounds(wav: Path, s: float, e: float, frag: float = 0.3) -> tuple[float, float]:
+    """Tighten [s, e] to this line's speech. Whisper's word times stretch across pauses, so a
+    cut can begin with the tail of the previous line, then silence, then the line itself
+    (or end with the start of the next). Short speech fragments cut off by silence at either
+    end are dropped; pauses inside the line are kept."""
+    p = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(wav), "-af",
+                        f"atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS,silencedetect=n=-40dB:d=0.25",
+                        "-f", "null", "-"], capture_output=True, text=True).stderr
+    starts = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", p)]
+    ends = [float(x) for x in re.findall(r"silence_end: (-?[\d.]+)", p)]
+    dur = e - s
+    sil = [(max(0.0, a), ends[k] if k < len(ends) else dur) for k, a in enumerate(starts)]
+    speech, t = [], 0.0
+    for a, b in sil:
+        if a > t:
+            speech.append([t, a])
+        t = b
+    if t < dur:
+        speech.append([t, dur])
+    while len(speech) > 1 and speech[0][1] - speech[0][0] < frag:
+        speech.pop(0)
+    while len(speech) > 1 and speech[-1][1] - speech[-1][0] < frag:
+        speech.pop()
+    if not speech:
+        return s, e
+    return s + max(0.0, speech[0][0] - 0.05), s + min(dur, speech[-1][1] + 0.1)
 
 
 def my_lines(ep) -> list[dict]:
@@ -71,7 +130,7 @@ def cut_my_lines(ep, recording: Path, work: Path) -> tuple[dict[int, Path], dict
     mine = {l["idx"] for l in my_lines(ep)}
     toks = [t for t in ep.tokens if t.line in mine]
     sub = dataclasses.replace(ep, tokens=toks)
-    words = transcribe(clean, ep.out / "my_transcript.json", whisper_prompt(ep))
+    words = transcribe(clean, ep.out / "my_transcript.json", whisper_prompt(ep), whisper_lang(ep))
     al = align(sub, words)
     clips = {}
     for li in sorted(mine):
@@ -80,8 +139,12 @@ def cut_my_lines(ep, recording: Path, work: Path) -> tuple[dict[int, Path], dict
             continue
         s = max(0.0, min(a for a, _ in times) - 0.08)
         e = max(b for _, b in times) + 0.15
+        s, e = speech_bounds(clean, s, e)
         clip = work / f"line_{li:03d}.wav"
-        _ff("-i", str(clean), "-af", f"atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS", str(clip))
+        # word timings can run into the pause after a line: trim silence at both ends
+        trim = "silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.05"
+        _ff("-i", str(clean), "-af", f"atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS,{trim},areverse,{trim},areverse",
+            str(clip))
         clips[li] = clip
     # only your lines count for skipped/changed checks
     al["sentences"] = [s for s in al["sentences"] if s.get("line") in mine]
@@ -104,27 +167,31 @@ def assemble(ep, work: Path) -> dict:
     for l in ep.lines:
         c = chars[l["speaker"]]
         raw = work / f"line_{l['idx']:03d}.tts.wav"
+        m = delivery.mood(l.get("tags"), c)
+        gain = 0.0
         if c["voice"] == "me":
             if l["idx"] in my_clips:
                 raw = my_clips[l["idx"]]
             elif recording is None:
-                synth_line(l["text"], c["test_voice"], raw, series)
+                gain = synth_line(l["text"], c["test_voice"], raw, series, m)["gain"]
             else:
                 clips.append(None)      # missing from your recording: QA fails it
                 continue
         else:
-            synth_line(l["text"], c["voice"], raw, series)
+            gain = synth_line(l["text"], c["voice"], raw, series, m)["gain"]
         lv = work / f"line_{l['idx']:03d}.lvl.wav"
-        level(raw, lv)
+        level(raw, lv, gain=gain)
         clips.append(lv)
 
     # place clips on a timeline
     spans, t, inputs, chain = [], LEAD_IN, [], []
-    prev_scene = None
+    prev_scene, prev = None, None
     for l, clip in zip(ep.lines, clips):
         if prev_scene and l["scene"] != prev_scene:
             t += SCENE_GAP
         prev_scene = l["scene"]
+        t += gap_before(prev, l)
+        prev = l
         if clip is None:
             spans.append({"line": l["idx"], "start": None, "end": None})
             continue
@@ -132,8 +199,8 @@ def assemble(ep, work: Path) -> dict:
         spans.append({"line": l["idx"], "start": round(t, 3), "end": round(t + d, 3)})
         inputs += ["-i", str(clip)]
         chain.append(f"[{len(inputs)//2 - 1}:a]adelay={int(t * 1000)}:all=1[a{len(chain)}]")
-        t += d + GAP + l["pause_after"]
-    total = round(t - GAP + TAIL, 3)
+        t += d + l["pause_after"]
+    total = round(t + TAIL, 3)
     track = work / "dialogue.wav"
     fc = ";".join(chain) + ";" + "".join(f"[a{k}]" for k in range(len(chain))) + \
         f"amix=inputs={len(chain)}:duration=longest:normalize=0,apad=whole_dur={total}[out]"

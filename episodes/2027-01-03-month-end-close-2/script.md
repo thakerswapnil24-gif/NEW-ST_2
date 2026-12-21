@@ -5,17 +5,17 @@ series: sab-theek-hai
 batch: 1
 voice: ai
 pillar: office-comedy
-layout: chat
+layout: toon-chat
 music_mood: playful
 title_options:
   - "Month-End Close, Day Two | Sab Theek Hai Pvt. Ltd. (Part {part}/{parts})"
   - "FINAL_FINAL_REAL.xlsx (Part {part}/{parts})"
 summary: >-
   Day two. The team group chat shares the final file. Then the final final file.
-  Kavita announces mandatory fun. The spreadsheet stops responding.
-tags: [office comedy, excel humour, group chat, month end close, corporate life]
+  Kavita announces compulsory fun. The spreadsheet stops responding.
+tags: [hindi comedy, hinglish, office comedy, excel humour, group chat, month end close, corporate life]
 pinned_comment: >-
-  What is the worst file name you have seen at work? Part {next_part} is up next.
+  Office mein sabse worst file name kaunsa dekha hai? Part {next_part} next hai.
 facts:
   model: constants
   inputs: {part: 2, parts: 3, next_part: 3}
@@ -23,54 +23,63 @@ thumbnail:
   style: comedy
   cast: [sheet, priya]
   badge: "PART {part}/{parts}"
-  hooks: ["Final final REAL", "I didn't save"]
+  hooks: ["Final final REAL", "Save nahi kiya!"]
+overlay: {title: "File. Final file. Final final file. 😩"}
 scenes:
   open:
-    layout: title-card
+    layout: toon
     heading: "Day two"
-    kicker: "PART {part} OF {parts}"
-    title: "MONTH-END CLOSE"
-    sub: "Day two. The file has opened. Mostly."
+    set: desk
+    clock: "9:30"
+    cast: [priya]
+    stamp: {kicker: "PART {part} OF {parts}", title: "MONTH-END CLOSE", sub: "File khul gayi. Twenty minute mein 🐢"}
   chat:
-    layout: chat
+    layout: toon-chat
     heading: "Finance Fam"
     group: "Finance Fam"
     me: priya
+    set: desk
+    clock: "11:15"
   crash:
-    layout: desk
+    layout: toon
     heading: "Not responding"
+    set: desk                   # Priya's own desk; she shouts across the floor for IT
+    clock: "4:40"
     cast: [priya, sheet]
+    blocking: {sheet: {on: desk, x: 800}}
   end:
-    layout: title-card
-    style: end
+    layout: toon
+    end: true
     heading: "Sab theek hai"
-    title: "SAB THEEK HAI."
-    kicker: "PART {next_part} NEXT"
-    sub: "Mostly."
+    set: desk
+    clock: "7:10"
+    cast: [priya, sheet]
+    blocking: {sheet: {on: desk, x: 800}}
+    stamp: {title: "SAB THEEK HAI.", sub: "Almost 🫠"}
+    end_kicker: "PART {next_part} NEXT →"
 ---
 
 [[scene: open]]
-PRIYA: Month-end close. Day two. The file has opened. Mostly.
+PRIYA (happy, med): Doosra din. File khul gayi... sirf twenty minute mein.
 
 [[scene: chat]]
-MEHTA: Team, please share the final file.
-BUNTY: Sharing final file.
-BUNTY: Sorry, that was final final.
-BUNTY: Okay, this one is final final real.
-MEHTA: Why are there three final files?
-BUNTY: Backup, sir.
-KAVITA: Reminder! Fun Friday is mandatory. Attendance is optional. It is also tracked.
-PRIYA: Kavita, we are closing the books.
-KAVITA: Perfect. Close them at the karaoke.
+MEHTA: Team, final file bhejo.
+BUNTY: Bhej di, sir.
+BUNTY: Sorry sir, woh final final thi.
+BUNTY (react:shocked): Yeh wali final final real hai.
+BUNTY: Aur yeh FINAL_FINAL_REAL_USE_THIS.
+MEHTA: Chaar final files?! Chaaron print karke lao.
+KAVITA (react:deadpan): Reminder! Fun Friday compulsory hai. Attendance optional, par track hogi.
+PRIYA (deadpan): Kavita, hum books close kar rahe hain.
+KAVITA (react:deadpan): Perfect! Closing ceremony karenge. Attendance lagegi.
 
 [[scene: crash]]
-SHEET: Not responding.
-PRIYA: No. No, no, no. I didn't save.
-PRIYA: Please. Just respond.
-SHEET: I heard you. I am choosing not to respond.
+SHEET (nervous): Not responding.
+PRIYA (shocked, close): Nahi... nahi nahi nahi! Maine save hi nahi kiya!
+SHEET (smug, close, react:shocked): I heard you. I am choosing not to respond.
 [beat]
-SHEET: Would you like to send feedback?
-PRIYA: Ravi!
+SHEET (happy): Would you like to send feedback?
+PRIYA (angry, close): Ravi!
 
 [[scene: end]]
-PRIYA: Sab theek hai. Mostly.
+PRIYA (deadpan, close): Sab theek hai. Almost.

@@ -5,17 +5,17 @@ series: sab-theek-hai
 batch: 1
 voice: ai
 pillar: office-comedy
-layout: desk
+layout: toon
 music_mood: playful
 title_options:
   - "Month-End Close, Deadline Day | Sab Theek Hai Pvt. Ltd. (Part {part}/{parts})"
-  - "Have You Tried Restarting Yourself? (Part {part}/{parts})"
+  - "Khud Ko Restart Karke Dekha? (Part {part}/{parts})"
 summary: >-
   Deadline day. The file is gone, Ravi suggests a restart, and the intern's
   one-button automation turns out to be the hero nobody expected.
-tags: [office comedy, it support humour, deadline day, intern, corporate life]
+tags: [hindi comedy, hinglish, office comedy, it support humour, deadline day, intern, corporate life]
 pinned_comment: >-
-  Who is the Bunty in your office? Tag them. That's the end of batch one.
+  Aapke office ka Bunty kaun hai? Tag karo. Batch one yahin khatam.
 facts:
   model: constants
   inputs: {part: 3, parts: 3}
@@ -23,62 +23,70 @@ thumbnail:
   style: comedy
   cast: [ravi, priya]
   badge: "PART {part}/{parts}"
-  hooks: ["Tried restarting yourself?", "The intern saved us"]
+  hooks: ["Khud ko restart kiya?", "Intern ne bacha liya"]
+overlay: {title: "Deadline ka din. File gayab. 😱"}
 scenes:
   open:
-    layout: title-card
+    layout: toon
     heading: "Deadline day"
-    kicker: "PART {part} OF {parts}"
-    title: "MONTH-END CLOSE"
-    sub: "Deadline day. The file is gone."
+    set: desk
+    clock: "9:30"
+    cast: [priya]
+    stamp: {kicker: "PART {part} OF {parts}", title: "DEADLINE DAY", sub: "File gayab hai 😱"}
   it:
-    layout: desk
+    layout: toon
     heading: "Restart Ravi"
+    set: it
     cast: [priya, ravi]
+    blocking: {priya: {x: 330}, ravi: {x: 760}}
   ping:
-    layout: chat
+    layout: toon-chat
     heading: "The ping"
     group: "Finance Fam"
     me: priya
+    set: it
+    clock: "5:50"
   rescue:
-    layout: desk
+    layout: toon
     heading: "The rescue"
+    set: office
+    clock: "5:52"
     cast: [bunty, priya, mehta]
   end:
-    layout: title-card
-    style: end
+    layout: toon
+    end: true
     heading: "Books closed"
-    title: "BOOKS CLOSED."
-    kicker: "SAB THEEK HAI"
-    sub: "See you next month."
+    set: cabin
+    clock: "6:00"
+    cast: [priya, mehta]
+    blocking: {priya: {prop: paper, pose: hold}}   # she hands over the numbers
+    stamp: {kicker: "SAB THEEK HAI", title: "BOOKS CLOSED.", sub: "Agle mahine milte hain 🎉"}
 ---
 
 [[scene: open]]
-PRIYA: Deadline day. The file is gone.
+PRIYA (nervous, med): Aaj deadline hai. Aur file gayab hai.
 
 [[scene: it]]
-RAVI: Have you tried restarting it?
-PRIYA: Yes, Ravi.
-RAVI: Have you tried restarting yourself?
+RAVI (deadpan, explain): Restart karke dekha?
+PRIYA (deadpan): Haan, Ravi. Teen baar.
+RAVI (deadpan, close, react:deadpan): Khud ko restart karke dekha?
 [beat]
-PRIYA: Honestly? Tempting.
-RAVI: Okay. I will raise a ticket.
-PRIYA: For the file?
-RAVI: For you. Restarting yourself.
+PRIYA (smug, think): Sach bolun? Mann toh bahut hai.
+RAVI (neutral, type): Theek hai. Main ticket raise kar deta hoon.
+PRIYA (confused): File ke liye?
+RAVI (deadpan, close): Nahi. Aapke liye.
 
 [[scene: ping]]
-MEHTA: Priya, numbers in ten minutes. Directionally.
-BUNTY: Didi! Check the backup folder!
+MEHTA (react:nervous): Priya, ten minute mein numbers chahiye. Urgent!
+BUNTY (react:shocked): Didi! Backup folder check karo!
 
 [[scene: rescue]]
-BUNTY: My automation saves a copy every time it closes the file.
-PRIYA: Bunty. You saved the file?
-BUNTY: I automated the close. Saving was a side effect.
-PRIYA: Bunty, you are a genius.
-BUNTY: I know. I asked the AI.
+BUNTY (happy, explain): Mera close button har baar Save pe Yes daba deta hai.
+PRIYA (happy, cheer): Bunty, tum genius ho!
+BUNTY (smug, close, react:deadpan): Pata hai. AI se poocha tha.
 [beat]
-MEHTA: Excellent work. Quick five-minute call to celebrate?
-PRIYA: No, sir.
+MEHTA (happy, point): Excellent! Toh celebrate karne ke liye ek quick five-minute meeting?
+PRIYA (deadpan, close): Nahi, sir.
 
 [[scene: end]]
-PRIYA: Books closed. Sab theek hai.
+PRIYA (happy, close): Books close ho gayi. Sab theek hai.

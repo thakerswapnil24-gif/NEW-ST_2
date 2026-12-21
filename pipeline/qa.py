@@ -9,7 +9,7 @@ import subprocess
 from datetime import date, timedelta
 from pathlib import Path
 
-from . import audio, qa_models, qa_numbers
+from . import audio, hinglish, qa_models, qa_numbers
 from .layouts import REGISTRY
 
 DISCLAIMER = "Educational only. Not investment advice."
@@ -208,6 +208,14 @@ def check_rules(r: Report, ep, pack: dict, log: dict, brand: dict, thumbs: list[
                   "AI voices: " + ", ".join(ai_chars))
         r.add("rules", "Fictional-characters note in description",
               ep.series.get("fictional_note", "") in pack["description"], ep.series.get("fictional_note", ""))
+        if hinglish.is_hinglish(ep.series):
+            lex = hinglish.lexicon(ep.series)
+            ai_lines = [l["text"] for l in ep.lines if ep.series["characters"][l["speaker"]]["voice"] != "me"
+                        or log.get("test_voice")]
+            eng = sorted({w.lower() for t in ai_lines for w in hinglish.english_words(t, lex)})
+            r.add("voice", "Hinglish TTS: every word has a pronunciation", True if not eng else None,
+                  "all words covered" if not eng else
+                  "read with British English rules, add a spelling to hinglish_words: " + ", ".join(eng))
     if meta["voice"] == "ai":
         r.add("rules", "AI voice only for Shorts", meta["format"] == "short", meta["format"])
         r.add("rules", "AI voice disclosed in description",
@@ -234,11 +242,16 @@ def check_rules(r: Report, ep, pack: dict, log: dict, brand: dict, thumbs: list[
               "typed digits: " + ", ".join(pack["literal_digits"]))
 
 
+def _sig(cfg: dict) -> str:
+    """A scene's structural identity: its layout, plus the set for illustrated scenes."""
+    return cfg["layout"] + (f":{cfg['set']}" if cfg.get("set") else "")
+
+
 def check_variety(r: Report, ep):
     meta = ep.meta
-    sig = [meta["scenes"][s]["layout"] for s in ep.scenes]
+    sig = [_sig(meta["scenes"][s]) for s in ep.scenes]
     r.add("variety", "At least 4 layouts available", len(REGISTRY) >= 4, ", ".join(sorted(REGISTRY)))
-    r.add("variety", "Hero layout used in the video", meta["layout"] in sig, meta["layout"])
+    r.add("variety", "Hero layout used in the video", meta["layout"] in [x.split(":")[0] for x in sig], meta["layout"])
     try:
         d0 = date.fromisoformat(ep.date)
     except ValueError:
@@ -259,7 +272,7 @@ def check_variety(r: Report, ep):
         if other.meta["format"] != meta["format"] or not (d0 - timedelta(days=14) <= od and (od, part_of(other)) < k0):
             continue
         prev_same.append(((od, part_of(other)), other))
-    same = [o.slug for _, o in prev_same if [o.meta["scenes"][s]["layout"] for s in o.scenes] == sig]
+    same = [o.slug for _, o in prev_same if [_sig(o.meta["scenes"][s]) for s in o.scenes] == sig]
     r.add("variety", "Script structure not reused within 14 days", not same,
           "structure: " + " → ".join(sig) + ("" if not same else f"; same as {', '.join(same)}"))
     if prev_same:

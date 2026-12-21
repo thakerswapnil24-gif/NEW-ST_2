@@ -9,8 +9,8 @@ import yaml
 
 SCENE_RE = re.compile(r"\[\[\s*scene\s*:\s*([A-Za-z0-9_-]+)\s*\]\]")
 SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
-LINE_RE = re.compile(r"^([A-Z][A-Z ]{1,15}):\s*(.+)$")
-BEAT_RE = re.compile(r"\[beat(?:\s+([\d.]+))?\]", re.I)
+LINE_RE = re.compile(r"^([A-Z][A-Z ]{1,15}?)\s*(?:\(([^)]*)\))?:\s*(.+)$")   # SPEAKER (tags): text
+BEAT_RE = re.compile(r"\[beat(?:\s+([\d.]+))?(?:\s*:\s*([^\]]+))?\]", re.I)   # [beat 1.2: Fifty minutes later]
 ROOT = Path(__file__).resolve().parent.parent
 
 NUM_WORDS = {
@@ -128,15 +128,18 @@ def load(folder: str | Path) -> Episode:
                     if not ep.lines:
                         raise ValueError("[beat] cannot come before the first line")
                     ep.lines[-1]["pause_after"] += float(b.group(1) or 0.8)
+                    if b.group(2):
+                        ep.lines[-1]["beat_card"] = b.group(2).strip()
                     continue
                 d = LINE_RE.match(para)
                 if not d or d.group(1) not in labels:
                     raise ValueError(f"dialogue line needs a known SPEAKER: prefix "
                                      f"({', '.join(labels)}): {para[:60]}")
-                speaker, para = labels[d.group(1)], d.group(2).strip()
+                speaker, para = labels[d.group(1)], d.group(3).strip()
+                tags = [x.strip() for x in (d.group(2) or "").split(",") if x.strip()]
                 li = len(ep.lines)
                 ep.lines.append({"idx": li, "speaker": speaker, "text": para, "scene": sid,
-                                 "pause_after": 0.0, "sentences": []})
+                                 "pause_after": 0.0, "sentences": [], "tags": tags})
             for sent in SENTENCE_END.split(para):
                 if not sent.strip():
                     continue

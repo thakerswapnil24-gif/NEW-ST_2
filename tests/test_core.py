@@ -96,10 +96,66 @@ def test_merge_split_numbers():
 def test_dialogue_script_parsing():
     ep = script.load(EP.parent / "2027-01-03-month-end-close-1")
     assert ep.is_dialogue and ep.lines[0]["speaker"] == "priya"
-    assert ep.lines[1]["text"] == "Priya! Quick five-minute call?"
+    assert ep.lines[1]["text"] == "Priya, zara cabin mein aana. Quick five-minute meeting. Promise!"
     beats = [l["pause_after"] for l in ep.lines if l["pause_after"]]
-    assert beats == [1.0, 0.8]
+    assert beats == [1.4, 0.8, 0.8]
+    assert ep.lines[1]["beat_card"] == "Fifty minute baad..."
+    assert ep.lines[1]["tags"] == ["happy", "point"]        # MEHTA (happy, point): ...
     assert all(t.line >= 0 for t in ep.tokens)
+
+
+def test_hinglish_tts_and_fold():
+    from pipeline import hinglish
+    lex = hinglish.LEXICON
+    # Hindi from the lexicon, English in its Indian spelling (British rules said "ka-bin")
+    assert hinglish.to_tts("Sir, fifty minute ho gaye.", lex) == "सर, फ़िफ़्टी मिनट हो गए."
+    assert hinglish.to_tts("Zara cabin mein aana.", lex) == "ज़रा केबिन में आना."
+    assert "ख़" not in hinglish.to_tts("Khud ko restart karke dekha?", lex)   # voice drops ख़
+    assert hinglish.english_words("Maine save nahi kiya, xyzzy.", lex) == ["xyzzy"]
+    # Hinglish has no fixed spelling; Whisper may also write Devanagari
+    for a, b in [("woh", "wo"), ("theek", "thik"), ("nahin", "नहीं"), ("mein", "में"), ("maine", "मैंने"),
+                 ("chahiye", "चाहिए"), ("button", "बटन"), ("fifty", "फिफ्टी")]:
+        assert hinglish.fold(a) == hinglish.fold(b), (a, b)
+    assert hinglish.fold("kal") != hinglish.fold("close")
+
+
+def test_hinglish_alignment_tolerates_spelling():
+    from pipeline.transcribe import align
+    ep = script.load(EP.parent / "2027-01-03-month-end-close-3")
+    line = ep.lines[0]                         # "Aaj deadline hai. Aur file gayab hai."
+    toks = [t for t in ep.tokens if t.line == line["idx"]]
+    import dataclasses
+    sub = dataclasses.replace(ep, tokens=toks)
+    heard = ["Aaj", "deadline", "he.", "Or", "file", "ग़ायब", "hai."]
+    al = align(sub, [{"word": w, "start": i * .3, "end": i * .3 + .25} for i, w in enumerate(heard)])
+    assert al["sentences"][0]["status"] == "ok", al["sentences"]
+
+
+def test_scene_clock():
+    from pipeline.layouts.toon import clock_times
+    assert clock_times(None) == [(6, 58)]
+    assert clock_times(["11:50", "12:40"]) == [(11, 50), (0, 40)]
+
+
+def test_toon_director_plan():
+    from pipeline.toon import director
+    ep = script.load(EP.parent / "2027-01-03-month-end-close-1")
+    chars = ep.series["characters"]
+    t, lines = 0.0, []
+    for l in ep.lines:
+        lines.append({**l, "start": t, "end": t + 2.0})
+        t += 2.4 + l["pause_after"]
+    cfg = ep.meta["scenes"]["automation"]
+    sl = [l for l in lines if l["scene"] == "automation"]
+    cast = director.blocking(cfg, sl, (610, 910))
+    plan = director.plan(cfg, sl, cast, chars)
+    assert plan["shots"][0]["kind"] == "wide"
+    beat = next(l for l in sl if l["pause_after"])
+    react = [s for s in plan["shots"] if abs(s["t"] - (beat["end"] + 0.15)) < 1e-6]
+    assert react and react[0]["who"] == "priya" and react[0]["kind"] == "close"
+    assert any(c["kind"] == "sting" for c in plan["sfx"])     # deadpan reaction gets the sting
+    with pytest.raises(ValueError):
+        director.parse_tags(["furious"])
 
 
 def test_readable_names_on_dark():
@@ -128,3 +184,47 @@ def test_number_words_for_indian_tts():
     assert number_words(speakable("76%")) == "seventy six percent"
     assert number_words(speakable("₹1,49,905")) == "one lakh forty nine thousand nine hundred five rupees"
     assert number_words("2,50,00,000") == "two crore fifty lakh"
+
+
+def test_speech_bounds_drops_bleed_from_neighbouring_lines(tmp_path):
+    """A cut that starts with the tail of the previous line, then silence, then the line."""
+    import subprocess
+    from pipeline.dialogue import speech_bounds
+    wav = tmp_path / "t.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                    "aevalsrc='if(lt(t,0.15)+between(t,1.15,1.75)+between(t,2.0,2.6),0.5*sin(2*PI*440*t),0)':d=3.4:s=48000",
+                    str(wav)], check=True)
+    s, e = speech_bounds(wav, 0.0, 3.4)
+    assert 1.05 <= s <= 1.15 and 2.6 <= e <= 2.75, (s, e)     # tail dropped; inner pause kept
+
+
+def test_delivery_moods_and_shaping(tmp_path):
+    """Mood comes from the direction, else the character; shaping moves the pitch, not the length."""
+    import subprocess
+    from pipeline import delivery
+    from pipeline.dialogue import gap_before
+    bunty = {"mood": "happy", "voice": {"model": "in-male-2", "pitch": 2, "pace": 0.88, "formant": 1.06}}
+    assert delivery.mood(["smug", "point", "react:deadpan"], bunty) == "smug"
+    assert delivery.mood(["point"], bunty) == "happy"
+    assert delivery.mood([], {}) == "neutral"
+    d = delivery.settings(bunty["voice"], "shocked")
+    assert d["pace"] == pytest.approx(0.88 / 1.08) and d["pitch"] == pytest.approx(3.8) and d["formant"] == 1.06
+    assert delivery.settings({"pitch": -4, "range": 0.7}, "deadpan")["range"] == pytest.approx(0.95 * 0.7)
+    assert delivery.settings({"pitch": -4}, "neutral")["formant"] == pytest.approx(2 ** (-1.6 / 12))
+    # a gliding tone: range 0 flattens it, pitch +12 doubles its median, length unchanged
+    src = tmp_path / "glide.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                    "aevalsrc='0.4*sin(2*PI*(150*t+40*t*t))+0.2*sin(4*PI*(150*t+40*t*t))':d=1.5:s=24000",
+                    str(src)], check=True)
+    flat, up = tmp_path / "flat.wav", tmp_path / "up.wav"
+    delivery.shape(src, flat, 0.0, 0.0, 1.0)
+    delivery.shape(src, up, 12.0, 1.0, 1.0)
+    import parselmouth
+    from parselmouth.praat import call
+    med = lambda f: call(parselmouth.Sound(str(f)).to_pitch(), "Get quantile", 0, 0, 0.5, "Hertz")  # noqa: E731
+    assert delivery.f0_spread(flat) < 0.5 * delivery.f0_spread(src)
+    assert med(up) == pytest.approx(2 * med(src), rel=0.08)
+    assert parselmouth.Sound(str(up)).duration == pytest.approx(1.5, abs=0.02)
+    a, b = {"speaker": "mehta", "text": "Kya?"}, {"speaker": "priya", "text": "Haan."}
+    assert gap_before(None, a) == 0 and gap_before(a, b) == 0.3 and gap_before(b, a) == 0.4
+    assert gap_before(b, {"speaker": "priya", "text": "Aur."}) == 0.25

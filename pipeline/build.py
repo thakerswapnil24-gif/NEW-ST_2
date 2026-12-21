@@ -11,7 +11,7 @@ from pathlib import Path
 
 import yaml
 
-from . import audio, dialogue, finance, qa, script, thumbnail, upload_pack
+from . import audio, dialogue, finance, qa, script, sfx, thumbnail, upload_pack
 from . import captions as cap
 from .draw import set_brand
 from .render import render_video, scene_manifest
@@ -80,7 +80,7 @@ def _dialogue_audio(ep, out: Path, work: Path, f: dict, fps: int):
     clean = out / "voice_clean.wav"
     audio.normalize(asm["track"], clean)          # no pause trimming: comic timing stays
     total = asm["total"]
-    words = transcribe(clean, out / "transcript.json", dialogue.whisper_prompt(ep))
+    words = transcribe(clean, out / "transcript.json", dialogue.whisper_prompt(ep), dialogue.whisper_lang(ep))
     cap_words = dialogue.caption_words(ep, asm["spans"], words)
     my = asm["my_alignment"] or {}
     sentences = list(my.get("sentences", []))
@@ -103,9 +103,31 @@ def _dialogue_audio(ep, out: Path, work: Path, f: dict, fps: int):
         by_line.setdefault(w["line"], []).append(w)
     lines = [{**l, "start": sp["start"], "end": sp["end"], "words": by_line.get(l["idx"], [])}
              for l, sp in zip(ep.lines, asm["spans"]) if sp["start"] is not None]
+    ov = dict(ep.series.get("overlay", {}), **(ep.meta.get("overlay") or {}))
     extras = {sc["id"]: {"lines": lines, "characters": ep.series["characters"],
-                         "caption_box": f["caption_box"], "scene_start": sc["start"]} for sc in tl}
+                         "caption_box": f["caption_box"], "scene_start": sc["start"],
+                         "scene_end": sc["end"], "overlay": ov, "tag": ep.series.get("tag", ""),
+                         "disclaimer": ep.series.get("disclaimer_on_screen", "")} for sc in tl}
     return clean, total, words, al, cues, cap_words, tl, extras, log
+
+
+def sfx_cues(ep, facts, brand, extras) -> list[dict]:
+    """Sound cues from every full-screen (toon) scene, using the layouts' own shot plans."""
+    from .layouts import REGISTRY
+    fmt_name = ep.meta["format"]
+    box = tuple(brand["formats"][fmt_name]["visual_box"])
+    cues = []
+    for sid, cfg in ep.meta["scenes"].items():
+        cls = REGISTRY[cfg["layout"]]
+        if not getattr(cls, "full_bleed", False) or sid not in extras:
+            continue
+        lay = cls(sid, cfg, facts, box, fmt_name, extras[sid])
+        cues += lay.plan.get("sfx", [])
+        if lay.stamp:
+            ex = extras[sid]
+            t = ex["scene_start"] + (0.05 if not cfg.get("end") else max(0.0, ex["scene_end"] - ex["scene_start"] - 2.6))
+            cues.append({"t": t, "kind": "pop"})
+    return cues
 
 
 def build(folder: str | Path, workers: int = 4) -> dict:
@@ -147,6 +169,15 @@ def build(folder: str | Path, workers: int = 4) -> dict:
         cues = cap.build_cues(cap_words, tuple(f["caption_box"]), f["caption_size"])
         extras = None
     (out / f"{ep.slug}.srt").write_text(cap.to_srt(cues), encoding="utf-8")
+
+    # 5b. comedy sound effects, timed by the same director that cuts the picture
+    if extras:
+        cues_sfx = sfx_cues(ep, facts, brand, extras)
+        if cues_sfx:
+            with_fx = work / "voice_sfx.wav"
+            sfx.overlay(clean, sfx.track(cues_sfx, total, work / "sfx.wav"), with_fx)
+            clean = with_fx
+            log["sfx"] = sorted({c["kind"] for c in cues_sfx})
 
     # 6. music
     music_dir = ROOT / os.getenv("MUSIC_DIR", "music")

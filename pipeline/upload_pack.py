@@ -102,7 +102,11 @@ def write(ep, pack: dict, report: dict, out) -> None:
     status = report["status"]
     L = [f"# Upload pack: {ep.slug}", "",
          f"QA status: **{status}**" + ("" if status == "PASS" else " — do not upload until fixed (see qa.md)"), "",
-         f"- Video: `{ep.slug}.mp4`", f"- Captions: `{ep.slug}.srt` (upload as English subtitles)",
+         f"- Video: `{ep.slug}.mp4`",
+         (f"- Captions: `{ep.slug}.srt` (Roman-script Hinglish: upload as Hindi subtitles). "
+          "In Studio set the video language to Hindi."
+          if (ep.series or {}).get("language") == "hinglish"
+          else f"- Captions: `{ep.slug}.srt` (upload as English subtitles)"),
          "- Thumbnails: `thumbnail_a.png`, `thumbnail_b.png` (pick one, or A/B test with Studio's Test & Compare)",
          f"- Suggested publish time: **{pack['publish_at_ist']}** (default slot from channel.yaml; "
          "an assumption, not data — update it from YouTube Analytics once you have viewers)",
